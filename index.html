@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>廖万如 | 作品集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ===== Dark Theme (Default) ===== */
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #12122a;
+            --bg-card: rgba(18, 18, 42, 0.85);
+            --bg-card-hover: rgba(25, 25, 55, 0.9);
+            --text-primary: #e8e8f0;
+            --text-secondary: #b0b0c8;
+            --text-muted: #6a6a8a;
+            --accent: #8b5cf6;
+            --accent-light: #a78bfa;
+            --accent-soft: rgba(139, 92, 246, 0.12);
+            --accent-border: rgba(139, 92, 246, 0.25);
+            --accent-tag: rgba(139, 92, 246, 0.18);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            --border: rgba(139, 92, 246, 0.1);
+            --shadow: 0 2px 8px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.15);
+            --shadow-hover: 0 4px 20px rgba(139,92,246,0.2), 0 12px 40px rgba(0,0,0,0.25);
+            --nav-bg: rgba(10, 10, 26, 0.8);
+            --nav-bg-scrolled: rgba(10,10,26,0.95);
+            --nav-mobile-bg: rgba(10,10,26,0.98);
+            --video-wrap-bg: #0a0a1a;
+            --overlay-bg: rgba(10, 10, 26, 0.5);
+            --overlay-bg-hover: rgba(10, 10, 26, 0.25);
+            --orb-opacity: 0.15;
+        }
+
+        /* ===== Light Theme ===== */
+        [data-theme="light"] {
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --bg-card-hover: rgba(255, 255, 255, 0.98);
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a6a;
+            --text-muted: #8888a8;
+            --accent: #7c3aed;
+            --accent-light: #8b5cf6;
+            --accent-soft: rgba(124, 58, 237, 0.08);
+            --accent-border: rgba(124, 58, 237, 0.15);
+            --accent-tag: rgba(124, 58, 237, 0.1);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+            --border: rgba(124, 58, 237, 0.08);
+            --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+            --shadow-hover: 0 4px 20px rgba(124,58,237,0.12), 0 12px 40px rgba(0,0,0,0.08);
+            --nav-bg: rgba(247, 247, 248, 0.85);
+            --nav-bg-scrolled: rgba(247, 247, 248, 0.97);
+            --nav-mobile-bg: rgba(247, 247, 248, 0.98);
+            --video-wrap-bg: #eeeef2;
+            --overlay-bg: rgba(247, 247, 248, 0.4);
+            --overlay-bg-hover: rgba(247, 247, 248, 0.15);
+            --orb-opacity: 0.08;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* Ambient background orbs */
+        body::before, body::after {
+            content: ''; position: fixed; border-radius: 50%; pointer-events: none;
+            filter: blur(120px); opacity: var(--orb-opacity); z-index: 0;
+            transition: opacity 0.4s ease;
+        }
+        body::before {
+            width: 600px; height: 600px; top: -200px; left: -100px;
+            background: radial-gradient(circle, #8b5cf6, transparent 70%);
+        }
+        body::after {
+            width: 500px; height: 500px; bottom: -150px; right: -100px;
+            background: radial-gradient(circle, #ec4899, transparent 70%);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 0.8rem 2rem;
+            backdrop-filter: blur(20px);
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        nav.scrolled { padding: 0.5rem 2rem; background: var(--nav-bg-scrolled); }
+
+        .nav-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: center; align-items: center; }
+        .nav-logo {
+            font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700;
+            background: var(--gradient-3); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: 2px; margin-right: 2.5rem; flex-shrink: 0;
+        }
+        .nav-links { display: flex; gap: 0.4rem; list-style: none; align-items: center; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.82rem;
+            font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+            transition: all 0.3s; position: relative; padding: 0.5rem 1rem; border-radius: 8px;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 2px; left: 50%; width: 0;
+            height: 2px; background: var(--gradient-3); transition: width 0.3s, left 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-primary); background: var(--accent-soft); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 60%; left: 20%; }
+        .nav-links li:last-child { margin-left: 1rem; }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            background: radial-gradient(ellipse at 30% 20%, rgba(139,92,246,0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(236,72,153,0.1) 0%, transparent 50%),
+                        var(--bg-primary);
+        }
+        .hero-content { position: relative; z-index: 1; text-align: center; padding: 2rem; }
+        .hero-tag {
+            display: inline-block; font-size: 0.72rem; letter-spacing: 4px;
+            text-transform: uppercase; color: var(--accent-light); margin-bottom: 1.5rem; font-weight: 500;
+        }
+        .hero-name {
+            font-family: 'Noto Serif SC', serif; font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700; line-height: 1.1; margin-bottom: 1rem;
+            background: var(--gradient-3); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: var(--text-muted); font-style: italic; margin-bottom: 2.5rem;
+        }
+        .hero-stats { display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+        .stat-item { text-align: center; }
+        .stat-num {
+            display: block; font-family: 'Playfair Display', serif; font-size: 2.4rem;
+            font-weight: 700; background: var(--gradient-3); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; line-height: 1.2;
+        }
+        .stat-label { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 1px; }
+        .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 0.75rem 2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 500;
+            letter-spacing: 1px; text-decoration: none; transition: all 0.3s; cursor: pointer; border: none;
+        }
+        .btn-primary {
+            background: var(--gradient-3); color: white;
+            box-shadow: 0 4px 16px rgba(139,92,246,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(139,92,246,0.45); }
+        .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--accent-border); }
+        .btn-outline:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+        /* Section */
+        section { padding: 5rem 2rem; max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-tag {
+            font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+            color: var(--accent-light); margin-bottom: 1rem; display: block;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif; font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);
+        }
+        .section-title span {
+            background: var(--gradient-3); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .section-line { width: 50px; height: 3px; background: var(--gradient-3); margin: 0 auto; border-radius: 2px; }
+
+        /* Resume */
+        .resume-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+        .resume-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.8rem; transition: all 0.3s; box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        .resume-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); border-color: var(--accent-border); }
+        .resume-card-icon {
+            width: 44px; height: 44px; border-radius: 10px; background: var(--accent-soft);
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1rem;
+        }
+        .resume-card h3 { font-size: 1.05rem; margin-bottom: 0.3rem; font-weight: 600; color: var(--text-primary); }
+        .resume-card .org {
+            background: var(--gradient-3); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-size: 0.82rem; margin-bottom: 0.3rem; font-weight: 500;
+        }
+        .resume-card .period { color: var(--text-muted); font-size: 0.76rem; margin-bottom: 0.8rem; }
+        .resume-card p { color: var(--text-secondary); font-size: 0.83rem; line-height: 1.7; }
+
+        .edu-timeline { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+        .edu-item {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.5rem 2rem; flex: 1; min-width: 300px; max-width: 500px;
+            box-shadow: var(--shadow); backdrop-filter: blur(10px);
+        }
+        .edu-item .school { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text-primary); }
+        .edu-item .major {
+            background: var(--gradient-3); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-size: 0.82rem; margin-bottom: 0.2rem;
+        }
+        .edu-item .time { color: var(--text-muted); font-size: 0.76rem; }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .skill-category { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+        .skill-category h4 { font-size: 0.88rem; margin-bottom: 0.8rem; color: var(--text-primary); }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .skill-tag {
+            background: var(--accent-soft); border: 1px solid var(--accent-border);
+            color: var(--text-secondary); padding: 0.3rem 0.7rem; border-radius: 20px;
+            font-size: 0.76rem; transition: all 0.3s;
+        }
+        .skill-tag:hover { background: var(--accent-tag); color: var(--accent-light); }
+        .skill-tag.expert { background: var(--accent-tag); border-color: var(--accent-border); color: var(--accent-light); font-weight: 500; }
+
+        .awards-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; margin-top: 2rem; }
+        .award-item {
+            display: flex; align-items: flex-start; gap: 0.8rem; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.4rem;
+            box-shadow: var(--shadow); backdrop-filter: blur(10px);
+        }
+        .award-icon { flex-shrink: 0; font-size: 1.1rem; margin-top: 2px; }
+        .award-item .award-text { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+        .award-item .award-text strong { color: var(--text-primary); font-weight: 600; }
+
+        /* Works */
+        .works-filter { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 0.45rem 1.1rem; border-radius: 20px; font-size: 0.78rem;
+            background: transparent; color: var(--text-muted); border: 1px solid var(--border);
+            cursor: pointer; transition: all 0.3s; font-family: 'Noto Sans SC', sans-serif;
+        }
+        .filter-btn:hover, .filter-btn.active { color: var(--accent-light); border-color: var(--accent); background: var(--accent-soft); }
+
+        .works-grid {
+            display: grid; grid-template-columns: 1fr; gap: 0.8rem;
+            max-width: 900px; margin: 0 auto;
+        }
+        .work-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            overflow: hidden; transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: var(--shadow); backdrop-filter: blur(10px);
+            display: flex; flex-direction: row; align-items: stretch;
+            opacity: 0; transform: translateX(-30px);
+        }
+        .work-card.visible { opacity: 1; transform: translateX(0); }
+        .work-card:hover {
+            box-shadow: var(--shadow-hover); transform: translateY(-2px) scale(1.005);
+            border-color: var(--accent-border);
+        }
+        .work-card:hover .work-thumb img { transform: scale(1.08); }
+        .work-card:hover .work-play-icon { transform: scale(1.15); opacity: 1; }
+
+        .work-thumb {
+            position: relative; width: 180px; min-width: 180px; aspect-ratio: 16/10;
+            overflow: hidden; flex-shrink: 0; cursor: pointer;
+        }
+        .work-thumb img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .work-play-icon {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.3); opacity: 0.7; transition: all 0.3s;
+        }
+        .work-play-icon::after {
+            content: ''; width: 0; height: 0; border-style: solid;
+            border-width: 8px 0 8px 14px; border-color: transparent transparent transparent white;
+            margin-left: 2px; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.3));
+        }
+
+        .work-info {
+            padding: 1rem 1.2rem; display: flex; flex-direction: column; justify-content: center;
+            flex: 1; min-width: 0;
+        }
+        .work-meta { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+        .work-role {
+            background: var(--gradient-3); color: white; font-size: 0.65rem;
+            padding: 0.12rem 0.5rem; border-radius: 4px; font-weight: 500;
+        }
+        .work-type { color: var(--text-muted); font-size: 0.7rem; }
+        .work-title {
+            font-family: 'Noto Serif SC', serif; font-size: 0.95rem; font-weight: 600;
+            margin-bottom: 0.25rem; color: var(--text-primary);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .work-desc {
+            color: var(--text-secondary); font-size: 0.75rem; line-height: 1.5;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .work-awards { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--border); }
+        .work-award-tag {
+            display: inline-block; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.3);
+            color: #fbbf24; font-size: 0.65rem; padding: 0.1rem 0.4rem; border-radius: 4px;
+            margin-right: 0.3rem; margin-bottom: 0.15rem;
+        }
+
+        /* Thesis */
+        .thesis-container { max-width: 900px; margin: 0 auto; }
+        .thesis-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            overflow: hidden; margin-bottom: 2rem; box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        .thesis-header {
+            padding: 2rem 2.5rem; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center; transition: background 0.2s;
+        }
+        .thesis-header:hover { background: var(--bg-card-hover); }
+        .thesis-header-left { flex: 1; }
+        .thesis-badge {
+            display: inline-block; background: var(--gradient-3); color: white;
+            font-size: 0.7rem; padding: 0.2rem 0.7rem; border-radius: 4px; font-weight: 500; margin-bottom: 0.8rem;
+        }
+        .thesis-title { font-family: 'Noto Serif SC', serif; font-size: 1.3rem; font-weight: 700; line-height: 1.5; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .thesis-meta { color: var(--text-muted); font-size: 0.8rem; }
+        .thesis-toggle { font-size: 1.5rem; color: var(--text-muted); transition: transform 0.3s; flex-shrink: 0; margin-left: 1rem; }
+        .thesis-card.open .thesis-toggle { transform: rotate(180deg); }
+        .thesis-body {
+            max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .thesis-card.open .thesis-body { max-height: 5000px; }
+        .thesis-body-inner { padding: 0 2.5rem 2rem; }
+        .thesis-body-inner h4 { font-size: 0.88rem; margin: 1.5rem 0 0.8rem; color: var(--accent-light); font-weight: 600; }
+        .thesis-body-inner h4:first-child { margin-top: 0; }
+        .thesis-body-inner p { color: var(--text-secondary); font-size: 0.85rem; line-height: 2; text-indent: 2em; margin-bottom: 0.8rem; }
+        .thesis-body-inner p.no-indent { text-indent: 0; }
+        .thesis-keywords { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+        .thesis-keyword {
+            background: var(--accent-soft); border: 1px solid var(--accent-border);
+            color: var(--accent-light); padding: 0.25rem 0.7rem; border-radius: 20px; font-size: 0.76rem;
+        }
+        .thesis-divider { border: none; border-top: 1px solid var(--border); margin: 0.5rem 0 1rem; }
+
+        /* Contact */
+        .contact-section { text-align: center; padding: 5rem 2rem; position: relative; z-index: 1; }
+        .contact-info { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-top: 2rem; }
+        .contact-item { text-align: center; }
+        .contact-item .label { color: var(--text-muted); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.3rem; }
+        .contact-item .value { color: var(--text-primary); font-size: 0.88rem; }
+        .contact-item a { color: var(--accent-light); text-decoration: none; }
+        .contact-item a:hover { text-decoration: underline; }
+
+        footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.76rem; position: relative; z-index: 1; }
+
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        .sub-heading { text-align:center; margin:2.5rem 0 1.5rem; color:var(--text-muted); font-size:0.82rem; letter-spacing:2px; text-transform:uppercase; }
+
+        /* Video Modal */
+        .video-modal {
+            display: none; position: fixed; inset: 0; z-index: 200;
+            background: rgba(0,0,0,0.92); backdrop-filter: blur(10px);
+            align-items: center; justify-content: center; padding: 2rem;
+        }
+        .video-modal.active { display: flex; }
+        .video-modal-inner { width: 100%; max-width: 1100px; position: relative; }
+        .video-modal video { width: 100%; border-radius: 12px; outline: none; }
+        .video-modal-close {
+            position: absolute; top: -40px; right: 0; background: none; border: none;
+            color: white; font-size: 2rem; cursor: pointer; opacity: 0.7; transition: opacity 0.3s;
+        }
+        .video-modal-close:hover { opacity: 1; }
+        .video-modal-title { position: absolute; top: -40px; left: 0; color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+        .nav-toggle { display: none; background: none; border: none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer; }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none; border: 1px solid var(--border); cursor: pointer;
+            width: 36px; height: 36px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; padding: 0;
+            transition: all 0.3s; color: var(--text-muted); font-size: 1rem;
+        }
+        .theme-toggle:hover { border-color: var(--accent); color: var(--accent-light); background: var(--accent-soft); }
+        .theme-toggle .icon-sun, .theme-toggle .icon-moon { transition: opacity 0.3s, transform 0.3s; }
+        [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+        [data-theme="light"] .theme-toggle .icon-sun { display: inline; }
+        :root .theme-toggle .icon-sun { display: none; }
+        :root .theme-toggle .icon-moon { display: inline; }
+        .theme-toggle {
+            background: none; border: 1px solid var(--border); cursor: pointer;
+            width: 36px; height: 36px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; padding: 0;
+            transition: all 0.3s; color: var(--text-muted); font-size: 1rem;
+        }
+        .theme-toggle:hover { border-color: var(--accent); color: var(--accent-light); background: var(--accent-soft); }
+        .theme-toggle .icon-sun, .theme-toggle .icon-moon { transition: opacity 0.3s, transform 0.3s; }
+        [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+        [data-theme="light"] .theme-toggle .icon-sun { display: inline; }
+        :root .theme-toggle .icon-sun { display: none; }
+        :root .theme-toggle .icon-moon { display: inline; }
+
+        /* Light theme specific overrides */
+        [data-theme="light"] .hero {
+            background: radial-gradient(ellipse at 30% 20%, rgba(124,58,237,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(219,39,119,0.06) 0%, transparent 50%),
+                        var(--bg-primary);
+        }
+        [data-theme="light"] .video-modal { background: rgba(255,255,255,0.92); }
+        [data-theme="light"] .video-modal-close { color: #333; }
+        [data-theme="light"] .video-modal-title { color: rgba(0,0,0,0.5); }
+        [data-theme="light"] .work-award-tag { background: rgba(250, 204, 21, 0.12); border-color: rgba(202, 138, 4, 0.3); color: #b45309; }
+        [data-theme="light"] .thesis-badge[style*="b45309"] { background: #b45309 !important; }
+        [data-theme="light"] .play-btn { background: rgba(124, 58, 237, 0.85); box-shadow: 0 4px 16px rgba(124,58,237,0.3); }
+
+        @media (max-width: 768px) {
+            .nav-inner { flex-wrap: wrap; justify-content: center; }
+            .nav-logo { margin-right: 0; margin-bottom: 0.3rem; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 0.2rem; }
+            .nav-links a { font-size: 0.76rem; padding: 0.4rem 0.7rem; }
+            .work-card { flex-direction: column; }
+            .work-thumb { width: 100%; min-width: unset; aspect-ratio: 16/8; }
+            .resume-grid { grid-template-columns: 1fr; }
+            .awards-list { grid-template-columns: 1fr; }
+            section { padding: 3rem 1rem; }
+            .thesis-header { padding: 1.5rem; }
+            .thesis-body-inner { padding: 0 1.5rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav id="navbar">
+    <div class="nav-inner">
+        <div class="nav-logo">LOVISA</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero" class="active">首页</a></li>
+            <li><a href="#resume">简历</a></li>
+            <li><a href="#works">作品</a></li>
+            <li><a href="#thesis">论文</a></li>
+            <li><a href="#contact">联系</a></li>
+            <li><a href="nav.html" title="导航目录">☰ 目录</a></li>
+            <li><button class="theme-toggle" onclick="toggleTheme()" title="切换主题"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <div class="hero-tag">Multimedia Creative Designer</div>
+        <h1 class="hero-name">廖万如</h1>
+        <p class="hero-title">Film · Design · Digital Narrative</p>
+        <div class="hero-stats">
+            <div class="stat-item"><span class="stat-num">7+</span><span class="stat-label">获奖作品</span></div>
+            <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">短片作品</span></div>
+            <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">论文</span></div>
+            <div class="stat-item"><span class="stat-num">3年+</span><span class="stat-label">运营经验</span></div>
+        </div>
+        <div class="hero-cta">
+            <a href="#works" class="btn btn-primary">浏览作品</a>
+            <a href="#resume" class="btn btn-outline">了解更多</a>
+        </div>
+    </div>
+</section>
+
+<!-- Resume -->
+<section id="resume">
+    <div class="section-header fade-in">
+        <span class="section-tag">Resume</span>
+        <h2 class="section-title">关于<span>我</span></h2>
+        <div class="section-line"></div>
+    </div>
+    <div class="edu-timeline fade-in" style="margin-bottom:2.5rem;">
+        <div class="edu-item">
+            <div class="school">🎓 重庆大学</div>
+            <div class="major">戏剧与影视学 · 研究生</div>
+            <div class="time">2025.09 - 2028.06 ｜ GPA: 3.85/4.0</div>
+        </div>
+        <div class="edu-item">
+            <div class="school">🎬 广西艺术学院</div>
+            <div class="major">影视摄影与制作、艺术设计学 · 本科</div>
+            <div class="time">2021.09 - 2025.06</div>
+        </div>
+    </div>
+    <div class="sub-heading fade-in">Work Experience</div>
+    <div class="resume-grid">
+        <div class="resume-card fade-in">
+            <div class="resume-card-icon">🤖</div>
+            <h3>大模型视频标注 / 采集</h3>
+            <div class="org">阶跃星辰 & StepFun</div>
+            <div class="period">2026.01 - 2026.03</div>
+            <p>完成人像、动物、静物等多场景视频素材采集与筛选，依据摄影美学标准进行构图、光影、色彩质量打分。对运镜、景别、光影、色调等维度进行数据标注。</p>
+        </div>
+        <div class="resume-card fade-in">
+            <div class="resume-card-icon">🎨</div>
+            <h3>Creative Team 实习生</h3>
+            <div class="org">Plaud.AI</div>
+            <div class="period">2025.06 - 2025.09</div>
+            <p>负责PlaudNote与PlaudNote Pin落地页与亚马逊首图等渠道电商项目、品牌项目设计；参与Plaud Coffee logo设计并独立摄制宣传片；参与Plaud Note Pro项目主视觉与APP3.0设计。</p>
+        </div>
+        <div class="resume-card fade-in">
+            <div class="resume-card-icon">📱</div>
+            <h3>新媒体市场专员</h3>
+            <div class="org">好未来教育集团 · 深圳学而思</div>
+            <div class="period">2025.03 - 2025.06</div>
+            <p>独立运营深圳学而思高中三平台（公众号/视频号/小红书），原创视频播放超10万+，协助完成6661条资源，资源目标完成率159%；新签543人，新签目标完成比109%。</p>
+        </div>
+        <div class="resume-card fade-in">
+            <div class="resume-card-icon">📺</div>
+            <h3>B站账号运营</h3>
+            <div class="org">10w+粉丝知识类博主「文思不冻」</div>
+            <div class="period">2024.12 - 2025.03</div>
+            <p>剪辑直播高光切片，制作视频原创封面与公众号首图。</p>
+        </div>
+        <div class="resume-card fade-in">
+            <div class="resume-card-icon">🎬</div>
+            <h3>联合策展人 & 展映主持人</h3>
+            <div class="org">木圭影展广艺站</div>
+            <div class="period">2024.03 - 2024.12</div>
+            <p>策划"见山见海"广西本土单元；主持韦永垚导演《山狗》映后。</p>
+        </div>
+        <div class="resume-card fade-in">
+            <div class="resume-card-icon">📹</div>
+            <h3>新媒体运营</h3>
+            <div class="org">阿维塔 · 南京</div>
+            <div class="period">2023.04 - 2023.09</div>
+            <p>负责阿维塔官方抖音/小红书账号运营，策划制作车型解读短视频43条，策划并执行新车发布、门店探访等主题直播28场，场均观看量5.8w+。</p>
+        </div>
+        <div class="resume-card fade-in">
+            <div class="resume-card-icon">🎞️</div>
+            <h3>选片执行 & 文案策划</h3>
+            <div class="org">异乡人青年影像展</div>
+            <div class="period">2023.01 - 2023.05</div>
+            <p>初审193部青年导演作品，基于"异乡人"主题完成分类评估，筛选出15部入围影片；撰写展映手册及公众号推文，助力影展触达高校艺术社群。</p>
+        </div>
+    </div>
+    <div class="sub-heading fade-in">Skills</div>
+    <div class="skills-grid fade-in">
+        <div class="skill-category">
+            <h4>💻 软件工具</h4>
+            <div class="skill-tags">
+                <span class="skill-tag expert">Photoshop</span><span class="skill-tag expert">Premiere Pro</span>
+                <span class="skill-tag expert">Kling</span><span class="skill-tag expert">Word</span>
+                <span class="skill-tag expert">Excel</span><span class="skill-tag">Midjourney</span>
+                <span class="skill-tag">After Effects</span><span class="skill-tag">DaVinci Resolve</span>
+                <span class="skill-tag">Figma</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h4>🎥 影视制作</h4>
+            <div class="skill-tags">
+                <span class="skill-tag expert">ARRI / RED / BMD</span><span class="skill-tag">镝灯 / LED 布光</span>
+                <span class="skill-tag">GFM / Panther 移动设备</span><span class="skill-tag">DJI 无人机航拍</span>
+                <span class="skill-tag">黑白胶片冲洗</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h4>🌐 语言资质</h4>
+            <div class="skill-tags">
+                <span class="skill-tag">CET-6</span><span class="skill-tag">普通话二级甲等</span><span class="skill-tag">C1 驾驶证</span>
+            </div>
+        </div>
+    </div>
+    <div class="sub-heading fade-in">Awards & Honors</div>
+    <div class="awards-list fade-in">
+        <div class="award-item"><div class="award-icon">🏆</div><div class="award-text"><strong>《曼婷》</strong> 入围2024年棕榈泉国际短片电影节、2024年好莱坞短片电影节（制片助理）</div></div>
+        <div class="award-item"><div class="award-icon">🏆</div><div class="award-text"><strong>《鱼刺》</strong> 提名第26届上海国际电影节金爵奖亚洲新人奖最佳影片，入围第18届FIRST青年电影展（制片助理）</div></div>
+        <div class="award-item"><div class="award-icon">🏆</div><div class="award-text"><strong>《今夜还吹着风》</strong> 入围2024年平遥国际摄影展（导演）</div></div>
+        <div class="award-item"><div class="award-icon">🏆</div><div class="award-text"><strong>《失能》</strong> 入围2023年温哥华国际电影节四分之一决赛（执行导演）</div></div>
+        <div class="award-item"><div class="award-icon">🏆</div><div class="award-text"><strong>《红联映粤》</strong> 入围2024丝路国家青少年国际摄影大展（制片）</div></div>
+        <div class="award-item"><div class="award-icon">🏆</div><div class="award-text"><strong>《谎》</strong> 获2023广西壮族自治区高校安全教育微电影二等奖（录音）</div></div>
+        <div class="award-item"><div class="award-icon">🏆</div><div class="award-text"><strong>《笑在生长》</strong> 获广西艺术学院纪录片创作课优秀作品（导演）</div></div>
+        <div class="award-item"><div class="award-icon">🏆</div><div class="award-text"><strong>学术论文</strong>《数字技术驱动下的电影接受机制转型》获新时代广西高等教育改革与发展论坛(2025年)一等奖（第一作者）</div></div>
+    </div>
+</section>
+
+<!-- Works -->
+<section id="works">
+    <div class="section-header fade-in">
+        <span class="section-tag">Portfolio</span>
+        <h2 class="section-title">影像<span>作品</span></h2>
+        <div class="section-line"></div>
+    </div>
+    <div class="works-filter fade-in">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="director">导演</button>
+        <button class="filter-btn" data-filter="producer">制片</button>
+        <button class="filter-btn" data-filter="ad">广告</button>
+        <button class="filter-btn" data-filter="design">设计</button>
+    </div>
+    <div class="works-grid" id="worksGrid">
+
+        <div class="work-card" data-category="director">
+            <div class="work-thumb" onclick="openVideoModal('videos/今夜还吹着风.mp4','今夜还吹着风')">
+                <img src="thumbnails/今夜还吹着风.jpg" alt="今夜还吹着风">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">导演</span><span class="work-type">短片</span></div>
+                <h3 class="work-title">今夜还吹着风</h3>
+                <p class="work-desc">入围2024年平遥国际摄影展。以细腻的镜头语言探索人际间隐秘的情感流动。</p>
+                <div class="work-awards"><span class="work-award-tag">🏆 平遥国际摄影展 入围</span></div>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="director">
+            <div class="work-thumb" onclick="openVideoModal('videos/笑在生长.mp4','笑在生长')">
+                <img src="thumbnails/笑在生长.jpg" alt="笑在生长">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">导演</span><span class="work-type">纪录片</span></div>
+                <h3 class="work-title">笑在生长</h3>
+                <p class="work-desc">获广西艺术学院纪录片创作课优秀作品。记录生活中那些不被注意的笑声与生命力。</p>
+                <div class="work-awards"><span class="work-award-tag">🏆 广艺优秀作品</span></div>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="director">
+            <div class="work-thumb" onclick="openVideoModal('videos/故事开始以前.mp4','故事开始以前')">
+                <img src="thumbnails/故事开始以前.jpg" alt="故事开始以前">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">导演</span><span class="work-type">短片</span></div>
+                <h3 class="work-title">故事开始以前</h3>
+                <p class="work-desc">在故事尚未开始的时刻，一切已暗暗铺陈。</p>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="producer">
+            <div class="work-thumb" onclick="openVideoModal('videos/曼婷.mp4','曼婷')">
+                <img src="thumbnails/曼婷.jpg" alt="曼婷">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">制片助理</span><span class="work-type">短片</span></div>
+                <h3 class="work-title">曼婷</h3>
+                <p class="work-desc">入围2024年棕榈泉国际短片电影节、2024年好莱坞短片电影节。一部关于女性内心世界的深刻影像叙事。</p>
+                <div class="work-awards"><span class="work-award-tag">🏆 棕榈泉国际短片电影节 入围</span><span class="work-award-tag">🏆 好莱坞短片电影节 入围</span></div>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="producer">
+            <div class="work-thumb" onclick="openVideoModal('videos/鱼刺杀青花絮.mov','鱼刺 · 杀青花絮')">
+                <img src="thumbnails/鱼刺杀青花絮.jpg" alt="鱼刺">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">制片助理</span><span class="work-type">长片 · 杀青花絮</span></div>
+                <h3 class="work-title">鱼刺</h3>
+                <p class="work-desc">提名第26届上海国际电影节金爵奖亚洲新人奖最佳影片，入围第18届FIRST青年电影展。此为杀青花絮。</p>
+                <div class="work-awards"><span class="work-award-tag">🏆 上海国际电影节金爵奖 提名</span><span class="work-award-tag">🏆 FIRST青年电影展 入围</span></div>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="producer">
+            <div class="work-thumb" onclick="openVideoModal('videos/红联映粤.mp4','红联映粤')">
+                <img src="thumbnails/红联映粤.jpg" alt="红联映粤">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">制片</span><span class="work-type">纪录片</span></div>
+                <h3 class="work-title">红联映粤</h3>
+                <p class="work-desc">入围2024丝路国家青少年国际摄影大展。记录粤地红联的映照与传承。</p>
+                <div class="work-awards"><span class="work-award-tag">🏆 丝路国家青少年国际摄影大展 入围</span></div>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="producer">
+            <div class="work-thumb" onclick="openVideoModal('videos/方兴未艾.mp4','方兴未艾')">
+                <img src="thumbnails/方兴未艾.jpg" alt="方兴未艾">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">场记</span><span class="work-type">短片</span></div>
+                <h3 class="work-title">方兴未艾</h3>
+                <p class="work-desc">入围平遥国际电影节。</p>
+                <div class="work-awards"><span class="work-award-tag">🏆 平遥国际电影节 入围</span></div>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="producer">
+            <div class="work-thumb" onclick="openVideoModal('videos/无限.mp4','无限∞')">
+                <img src="thumbnails/无限.jpg" alt="无限">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">制片</span><span class="work-type">科幻短片</span></div>
+                <h3 class="work-title">无限∞</h3>
+                <p class="work-desc">科幻短片。</p>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="other">
+            <div class="work-thumb" onclick="openVideoModal('videos/谎.mp4','谎')">
+                <img src="thumbnails/谎.jpg" alt="谎">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">录音</span><span class="work-type">短片</span></div>
+                <h3 class="work-title">谎</h3>
+                <p class="work-desc">获2023广西壮族自治区高校安全教育微电影二等奖。在谎言的缝隙中，真相如何显现？</p>
+                <div class="work-awards"><span class="work-award-tag">🏆 广西高校安全教育微电影 二等奖</span></div>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="director">
+            <div class="work-thumb" onclick="openVideoModal('videos/Herbar.mp4','Herbar')">
+                <img src="thumbnails/Herbar.jpg" alt="Herbar">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">导演</span><span class="work-type">短片</span></div>
+                <h3 class="work-title">Herbar</h3>
+                <p class="work-desc">无对话短片实验。</p>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="director">
+            <div class="work-thumb" onclick="openVideoModal('videos/被淹没与被拯救的.mp4','被淹没与被拯救的')">
+                <img src="thumbnails/被淹没与被拯救的.jpg" alt="被淹没与被拯救的">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">导演</span><span class="work-type">短片</span></div>
+                <h3 class="work-title">被淹没与被拯救的</h3>
+                <p class="work-desc">在淹没与拯救之间，影像记录那些挣扎与微光。</p>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="director">
+            <div class="work-thumb" onclick="openVideoModal('videos/深海.mp4','深海')">
+                <img src="thumbnails/深海.jpg" alt="深海">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">导演</span><span class="work-type">短片 · AI创作</span></div>
+                <h3 class="work-title">深海</h3>
+                <p class="work-desc">全流程AI创作短片。媒介考古学视域下的历史题材影像实践。</p>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="director">
+            <div class="work-thumb" onclick="openVideoModal('videos/光明.mov','光明症漫记')">
+                <img src="thumbnails/光明.jpg" alt="光明症漫记">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">导演</span><span class="work-type">短片 · 调色成片</span></div>
+                <h3 class="work-title">光明症漫记</h3>
+                <p class="work-desc">在光影交错中，追寻那一缕穿透黑暗的明亮。</p>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="ad">
+            <div class="work-thumb" onclick="openVideoModal('videos/德芙广告.mp4','德芙「她学院」')">
+                <img src="thumbnails/德芙广告.jpg" alt="德芙·她学院">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">外联制片</span><span class="work-type">广告</span></div>
+                <h3 class="work-title">德芙「她学院」</h3>
+                <p class="work-desc">Dove "她学院"品牌广告。以外联制片身份参与，传递女性力量与温柔。</p>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="director ad">
+            <div class="work-thumb" onclick="openVideoModal('videos/plaud_coffee.mp4','Plaud Coffee')">
+                <img src="thumbnails/plaud_coffee.jpg" alt="Plaud Coffee">
+                <div class="work-play-icon"></div>
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">导演 / 摄影 / 剪辑</span><span class="work-type">广告</span></div>
+                <h3 class="work-title">Plaud Coffee</h3>
+                <p class="work-desc">Plaud.AI品牌咖啡宣传片，独立完成导演、摄影与剪辑全流程。</p>
+            </div>
+        </div>
+
+        <!-- Design Works -->
+        <div class="work-card" data-category="design">
+            <div class="work-thumb" onclick="openImageModal('thumbnails/design-portfolio-dark.png?v=2','Portfolio · 暗色主题')">
+                <img src="thumbnails/design-portfolio-dark.png?v=2" alt="Portfolio 暗色主题">
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">UI设计 · 前端开发</span><span class="work-type">网站</span></div>
+                <h3 class="work-title">Portfolio 暗色主题</h3>
+                <p class="work-desc">个人作品集网站，蓝紫配色暗色主题，纯HTML/CSS/JS实现，支持暗/亮主题切换。</p>
+            </div>
+        </div>
+
+        <div class="work-card" data-category="design">
+            <div class="work-thumb" onclick="openImageModal('thumbnails/design-portfolio-light.png?v=2','Portfolio · 亮色主题')">
+                <img src="thumbnails/design-portfolio-light.png?v=2" alt="Portfolio 亮色主题">
+            </div>
+            <div class="work-info">
+                <div class="work-meta"><span class="work-role">UI设计 · 前端开发</span><span class="work-type">网站</span></div>
+                <h3 class="work-title">Portfolio 亮色主题</h3>
+                <p class="work-desc">同一作品集的亮色主题呈现，蓝紫渐变配色体系下的视觉一致性设计。</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Thesis -->
+<section id="thesis">
+    <div class="section-header fade-in">
+        <span class="section-tag">Research</span>
+        <h2 class="section-title">学术<span>论文</span></h2>
+        <div class="section-line"></div>
+    </div>
+    <div class="thesis-container">
+
+        <!-- Paper 1: 陌生来电 -->
+        <div class="thesis-card fade-in">
+            <div class="thesis-header" onclick="toggleThesis(this)">
+                <div class="thesis-header-left">
+                    <div class="thesis-badge">精神分析电影理论</div>
+                    <h3 class="thesis-title">陌生来电凝视：齐泽克理论视域下泰国恐怖片的他者欲望入侵</h3>
+                    <div class="thesis-meta">齐泽克 · 拉康 · 2025</div>
+                </div>
+                <span class="thesis-toggle">▾</span>
+            </div>
+            <div class="thesis-body"><div class="thesis-body-inner">
+                <hr class="thesis-divider">
+                <h4>摘要</h4>
+                <p>泰国恐怖片频繁以陌生来电为核心叙事元素，通过电话铃声、语音信息等听觉符号与视觉呈现的联动，构建起独特的陌生来电凝视。该凝视模式是他者欲望通过技术媒介对主体的反向入侵，其运作机制体现为"听觉召唤"与"视觉缺席"的辩证统一。铃声作为超验的召唤信号，强行闯入主体的日常生活，宣告他者欲望的降临；而通话另一端的视觉未知性，构成了无法定位的客体凝视，持续引发主体的焦虑与探寻。</p>
+                <p>本文以齐泽克的客体凝视理论为核心框架，依托其"小对形"、"实在界"入侵等概念，对《13骇人游戏》、《咒信999》及《连体阴》等代表性泰国恐怖片进行文本分析。旨在通过分析陌生来电凝视的建构方式，探索他者欲望如何通过技术媒介实现由日常打破到实在界暴露的入侵。陌生来电作为他者欲望的载体，映射出现代技术社会中主体的深层孤独、欲望匮乏以及符号认同的脆弱性。这一母题根植于泰国本土的佛教业报伦理、万物有灵观念及地缘政治焦虑，也折射出全球化背景下个体在都市异化、人际关系疏离与技术依赖中的普遍生存困境。</p>
+                <h4>关键词</h4>
+                <div class="thesis-keywords">
+                    <span class="thesis-keyword">客体凝视</span><span class="thesis-keyword">他者欲望</span>
+                    <span class="thesis-keyword">实在界入侵</span><span class="thesis-keyword">泰国恐怖片</span>
+                    <span class="thesis-keyword">技术媒介</span><span class="thesis-keyword">听觉召唤</span>
+                </div>
+                <h4>第一章 引言</h4>
+                <p>恐怖片作为一种独特的电影类型，始终围绕"恐惧"这一核心情绪展开叙事。在泰国恐怖片的创作实践中，一个引人注目的现象是：陌生来电——包括电话铃声、语音信息、未接来电等——频繁成为核心叙事元素。从《13骇人游戏》中推动剧情的关键来电，到《咒信999》中以短信与电话为媒介的诅咒传播，再到《连体阴》中来自彼岸的神秘通话，泰国恐怖片构建了一种独特的"陌生来电凝视"模式。这种凝视并非传统意义上的"看"，而是一种由技术媒介承载的他者欲望对主体的反向入侵。</p>
+                <p>齐泽克的客体凝视理论为分析这一现象提供了有力的理论框架。在齐泽克的解读中，拉康的"凝视"并非主体的主动观看，而是客体对主体的"回视"——是主体在观看过程中遭遇的裂缝与创伤。凝视属于客体而非主体，它标志着实在界的入侵，暴露了符号秩序的不完整性。陌生来电恰恰是这一逻辑的绝佳隐喻：电话铃声作为他者欲望的召唤信号，强行闯入主体的日常生活；而通话另一端的视觉缺席，构成了无法定位的客体凝视，持续引发主体的焦虑与探寻。</p>
+                <p>本文旨在通过齐泽克的客体凝视理论，系统分析泰国恐怖片中陌生来电凝视的建构方式与运作机制，探索他者欲望如何通过技术媒介实现由日常打破到实在界暴露的入侵，并揭示这一母题所折射的深层文化逻辑与生存困境。</p>
+                <h4>第二章 客体凝视与他者欲望：齐泽克凝视理论的核心内涵</h4>
+                <p>齐泽克对拉康凝视概念的阐发，构成了本文分析的理论基石。在拉康的凝视理论中，凝视并非主体的视觉行为，而是客体领域的一个要素——它是主体在观看过程中遭遇的"斑点"（tache），是标志着实在界入侵的创伤性残余。齐泽克在此基础上进一步强调：凝视属于客体而非主体，它是"他者欲望的凝视"，是客体对主体存在的质询与扰动。</p>
+                <p>与"小对形"（objet petit a）的关联是理解客体凝视的关键。小对形是欲望的客体成因，它并非欲望的对象，而是引发欲望的不可名状之物。在凝视的结构中，小对形呈现为主体视野中的"污点"——它无法被整合进符号秩序，却恰恰因此成为欲望的发动机。齐泽克指出，凝视与欲望之间存在一种根本性的辩证关系：欲望总是对他者欲望的欲望，而凝视正是他者欲望在客体层面的显现。当主体"被凝视"时，他遭遇的不是某个确定的他者，而是他者欲望的不可确定性——这种不确定性恰恰构成了焦虑的根源。</p>
+                <p>实在界入侵是客体凝视运作的最终后果。齐泽克强调，实在界并非"现实"，而是符号秩序的裂缝与不可能性。当客体凝视通过某种媒介（如电话、影像、镜子）侵入主体的符号世界时，它所引发的不是简单的恐惧，而是一种更深层的本体论焦虑——主体意识到符号秩序的脆弱性，意识到自身的存在建立在一个裂缝之上。泰国恐怖片中的陌生来电，正是实在界入侵的典型载体：铃声撕裂了日常的平静，宣告了符号秩序之外"某种东西"的存在；而电话另一端的沉默或怪声，则是实在界在符号层面的回响。</p>
+                <h4>第三章 陌生来电凝视的建构：听觉召唤与视觉缺席</h4>
+                <h4>第一节 听觉召唤：铃声作为他者欲望的信号</h4>
+                <p>电话铃声在泰国恐怖片中构成了一种独特的"听觉召唤"。这种召唤具有三个核心特征：突发性、不可拒斥性与来源的不确定性。铃声总是在最日常的时刻响起——深夜的卧室、独处的公寓、空旷的走廊——它的突发性打破了主体对日常生活的符号性掌控，宣告了一种外在于符号秩序的力量正在强行闯入。</p>
+                <p>在《13骇人游戏》中，主人公收到一通神秘来电，电话那头的声音要求他完成一系列越来越极端的任务。铃声在此成为一种绝对的召唤：它不容拒绝，拒绝即意味着死亡；它不解释原因，原因属于他者欲望的不透明领域。这种"不容拒绝的召唤"恰恰对应了齐泽克所描述的"超验他者"的质询——主体被一个不认识的、无法定位的声音所召唤，被迫在毫无准备的情况下做出回应。铃声的本质在于：它不是"信息的传递"，而是"欲望的降临"——他者的欲望通过声音媒介强行闯入主体的存在。</p>
+                <p>《咒信999》将这种听觉召唤推至极端：诅咒通过手机短信与电话传播，铃声不再是"可能有人找你"的日常信号，而变成了"死亡正在逼近"的绝对命令。每一次铃声的响起，都是他者欲望对主体的又一次入侵，迫使主体在恐惧中直面自身存在的脆弱性。</p>
+                <h4>第二节 视觉缺席：未知性作为客体凝视的核心</h4>
+                <p>陌生来电凝视的核心悖论在于：凝视的力量恰恰来自"看的不可能性"。在泰国恐怖片中，电话的另一端始终是一个视觉的黑洞——主角无法看到来电者，无法确定声音的来源，无法将"他者"纳入视觉认知的框架。这种视觉缺席并非叙事的疏漏，而是陌生来电凝视的本质特征：凝视之所以具有震慑力，恰恰因为它无法被定位、无法被对象化。</p>
+                <p>这与齐泽克对凝视的阐释高度一致。齐泽克指出，凝视的真正力量不在于"我看见了他者"，而在于"我意识到他者在看我，但我无法看见他者的凝视"。这种"不可见的凝视"才是最根本的焦虑来源——因为它意味着他者的欲望是不透明的、不可把握的，主体永远无法确定自己在他者欲望中的位置。在《连体阴》中，主人公反复接到已故亲人的来电，电话那端的声音既熟悉又陌生，既亲近又异化。这种"熟悉之物的陌生化"构成了客体凝视的经典运作方式：最日常的事物——亲人的声音——突然成为他者欲望的载体，暴露了符号秩序内部的裂缝。</p>
+                <h4>第三节 主体回应：欲望的暴露与符号秩序的危机</h4>
+                <p>面对陌生来电凝视的入侵，泰国恐怖片中的主体呈现出三种典型的回应模式：其一，探寻——主体试图追踪来电的来源，将不可见的凝视对象化，以恢复对符号秩序的掌控（如《13骇人游戏》中主人公对来电者的追查）；其二，逃避——主体试图切断与来电的联系，拒绝凝视的质询，以维护日常生活的完整性（如《咒信999》中角色试图删除诅咒短信）；其三，屈从——主体接受凝视的召唤，在恐惧中承认他者欲望的不可抗拒性。</p>
+                <p>然而，这三种回应模式都无法真正化解焦虑，因为焦虑的根源不在于"他者是谁"或"他者想要什么"，而在于主体自身欲望的暴露。齐泽克指出，凝视的真正恐怖不在于我们看到了可怕的东西，而在于我们意识到"我们正在被看"——这暴露了主体对凝视的欲望。主体之所以无法抗拒陌生来电的召唤，不是因为来电本身的威胁，而是因为来电回应了主体深处某种未被承认的欲望：对被召唤、被注视、被承认的渴望。这正是"他者欲望的欲望"——主体不仅渴望他者，更渴望知道"他者从我这里欲望什么"。</p>
+                <h4>第四章 他者欲望的入侵机制：从日常打破到实在界暴露</h4>
+                <p>陌生来电凝视的入侵遵循一个清晰的逻辑链条：日常打破→符号动摇→实在界暴露。首先，铃声作为他者欲望的信号，强行撕裂日常生活的符号秩序，制造出一种"异常时刻"——在《13骇人游戏》中，一通电话将普通上班族推入一场生死游戏，日常与异常之间的界限在一瞬间崩塌。其次，来电引发主体的符号性认同危机——当主角发现电话那端的"他者"无法被纳入任何已有的认知框架时，符号秩序的缝合点开始松动，主体对自身存在的确定性产生动摇。最终，当符号秩序的裂缝无法被弥合时，实在界从裂缝中涌出——在泰国恐怖片的叙事高潮中，他者欲望的入侵达到顶点，主角被迫直面实在界的恐怖：死亡的逼近、鬼魂的现身、超自然力量的不可抗拒。</p>
+                <p>值得注意的是，这种入侵机制与泰国本土的文化逻辑深度交织。泰国恐怖片中的陌生来电母题，根植于佛教业报伦理（来电是对过去业力的清算）、万物有灵观念（电话作为通灵媒介）以及地缘政治焦虑（全球化进程中本土身份的脆弱性）。这种文化嵌入性使得泰国恐怖片的陌生来电凝视具有独特的情感质地：它不仅是对个体心理的扰动，更是对集体文化记忆的激活。</p>
+                <p>在全球化背景下，陌生来电凝视所折射的生存困境具有普遍性。现代技术社会中，电话、短信、社交媒体等技术媒介构成了主体间性的基本架构，但这种技术中介化在带来便利的同时，也制造了一种根本性的异化：主体永远无法确定技术媒介另一端的"他者"是否如其所呈现的那样存在。电话诈骗、网络暴力、身份盗用等现实现象，印证了陌生来电凝视所揭示的焦虑并非纯粹的虚构——它恰恰指向了技术社会中主体存在的深层困境：孤独、欲望匮乏与符号认同的脆弱性。</p>
+                <h4>第五章 结语</h4>
+                <p>本文以齐泽克的客体凝视理论为框架，系统分析了泰国恐怖片中陌生来电凝视的建构方式与入侵机制。研究表明：陌生来电凝视是一种由技术媒介承载的"他者欲望的反向入侵"，其核心在于"听觉召唤"与"视觉缺席"的辩证统一——铃声作为他者欲望的信号强行闯入主体的日常生活，而通话另一端的视觉未知性构成了无法定位的客体凝视，持续引发主体的焦虑与探寻。</p>
+                <p>陌生来电凝视的入侵遵循从"日常打破"到"实在界暴露"的逻辑链条，其深层动力源于主体对凝视的欲望——对被召唤、被注视、被承认的渴望。这一母题既根植于泰国本土的佛教业报伦理、万物有灵观念与地缘政治焦虑，也折射出全球化背景下个体在都市异化、人际关系疏离与技术依赖中的普遍生存困境。陌生来电之所以令人恐惧，不在于电话那端"有什么"，而在于它暴露了主体自身的欲望匮乏——我们恐惧的不是他者的入侵，而是发现自己一直在等待这个入侵。</p>
+            </div></div>
+        </div>
+
+        <!-- Paper 2: 数字技术驱动 -->
+        <div class="thesis-card fade-in">
+            <div class="thesis-header" onclick="toggleThesis(this)">
+                <div class="thesis-header-left">
+                    <div class="thesis-badge" style="background:#b45309;">一等奖论文</div>
+                    <h3 class="thesis-title">数字技术驱动下的电影接受机制转型：基于情动理论的影像阐释研究</h3>
+                    <div class="thesis-meta">新时代广西高等教育改革与发展论坛(2025年) ｜ 第一作者</div>
+                </div>
+                <span class="thesis-toggle">▾</span>
+            </div>
+            <div class="thesis-body"><div class="thesis-body-inner">
+                <hr class="thesis-divider">
+                <h4>摘要</h4>
+                <p>数字技术的迭代正深刻重塑电影的感知维度与接受结构。从银幕扩展到沉浸式装置、从线性叙事到交互式影像，电影的存在形态正在经历根本性转变。传统电影理论以"再现—认同"为核心框架，已难以充分解释数字时代影像所激发的多元感知体验。情动理论（Affect Theory）的引入，为理解数字技术驱动下电影接受机制的转型提供了新的理论切口：情动先于意识、超越表征，强调身体与影像之间的直觉性共振，而非符号层面的意义解码。</p>
+                <p>本文以情动理论为核心分析框架，结合马苏米"情动—情感"二元结构、德勒兹"情动—运动"理论及罗萨"共鸣"理论，系统考察数字技术如何在影像生产、传播与接受三个层面重塑观众的情动体验。研究指出：在影像生产层，AI生成、虚拟制片与实时渲染等技术拓展了影像的情动潜力；在传播层，流媒体平台的算法推荐与弹幕社交构建了新的情动回路；在接受层，沉浸式观影与多感官刺激使观众的观影体验从"视觉认知"转向"身体共振"。</p>
+                <p>本文认为，数字技术驱动下电影接受机制的转型，其核心并非简单的技术迭代，而是从"意义解读"向"情动体验"的范式迁移——观众不再仅是叙事的解码者，更成为情动的参与者和影像的共作者。</p>
+                <h4>关键词</h4>
+                <div class="thesis-keywords">
+                    <span class="thesis-keyword">情动理论</span><span class="thesis-keyword">电影接受机制</span>
+                    <span class="thesis-keyword">数字技术</span><span class="thesis-keyword">身体共振</span>
+                    <span class="thesis-keyword">范式迁移</span>
+                </div>
+                <h4>第一章 绪论</h4>
+                <h4>第一节 研究背景与问题提出</h4>
+                <p>21世纪以来，数字技术对电影产业的渗透已从制作端延伸至接受端，深刻重塑了观众与影像之间的关系。从传统银幕到沉浸式装置、从线性叙事到交互式影像、从院线放映到流媒体算法推荐，电影的存在形态与接受结构正在经历根本性转变。这一转变的核心问题在于：数字技术驱动下，观众与影像之间的"情动关系"发生了何种变迁？传统电影理论以"再现—认同"为核心框架，已难以充分解释数字时代影像所激发的多元感知体验——从VR影像中的身体沉浸，到弹幕社交中的集体情动，再到AI生成影像的不可预期性，这些新现象迫切要求一种超越认知主义的理论视角。</p>
+                <p>情动理论（Affect Theory）的引入，为理解这一转型提供了新的理论切口。情动先于意识、超越表征，强调身体与影像之间的直觉性共振，而非符号层面的意义解码。本文的核心问题是：情动理论如何重构我们对数字时代电影接受机制的理解？数字技术在影像生产、传播与接受三个层面如何重塑观众的情动体验？</p>
+                <h4>第二节 文献综述</h4>
+                <p>电影接受研究经历了从精神分析到认知主义再到情动理论的范式演进。经典电影理论以梅茨的"想象的能指"与鲍德里的"基本电影装置"为代表，将观众视为被装置所捕获的"先验主体"；认知主义电影理论则以波德维尔、卡罗尔为代表，强调观众作为理性的"意义建构者"，通过图式、推论等认知策略理解影片。然而，这两种范式分别面临"主体过度被动"与"主体过度理性"的困境，难以解释数字时代影像所激发的前意识的、身体性的感知体验。</p>
+                <p>情动理论的兴起为电影接受研究提供了第三条路径。马苏米将情动定义为"身体被触动的能力"，强调情动先于情感、先于意识，是一种强度的流动而非内容的编码。德勒兹在《电影1：运动-影像》中提出的"情动-影像"概念，为理解影像的情动维度提供了本体论基础——影像的本质不是再现现实，而是传递运动的强度与情动的张力。罗萨的"共鸣"理论则从社会哲学层面指出，现代性的困境在于"异化"——人与世界之间共鸣关系的断裂，而数字影像可能构成新的共鸣界面。</p>
+                <h4>第三节 研究思路与方法</h4>
+                <p>本文以情动理论为核心分析框架，采用理论阐释与案例分析法相结合的研究策略。首先系统梳理情动理论的核心谱系，建立分析电影接受机制的理论工具；然后从影像生产、传播、接受三个层面，分别考察数字技术如何重塑观众的情动体验；最终提出从"意义解读"到"情动体验"的范式迁移命题。</p>
+                <h4>第二章 情动理论：电影接受研究的理论重构</h4>
+                <h4>第一节 情动的理论谱系：从斯宾诺莎到马苏米</h4>
+                <p>情动（affect）的概念源自斯宾诺莎在《伦理学》中的界定：情动是"身体的情状"，即身体受外物触动而产生的能力之增减。斯宾诺莎的核心洞见在于：情动不属于心灵，而属于身体——它是一种先于意识判断的存在状态。这一思路在德勒兹那里得到了本体论化发展：德勒兹将斯宾诺莎的"情动"推向一种"存在之力"的流变，强调情动不是"关于某物的感觉"，而是身体与世界之间的强度性关联。</p>
+                <p>马苏米在《情动的政治》中将情动与情感严格区分：情感（emotion）是情动被社会-语言框架捕获后的产物，具有确定的内容与指向；情动（affect）则是前个人的、前语言的强度流动，无法被完全纳入符号秩序。马苏米强调，情动是"过渡"而非"状态"——它不是某种固定的情感体验，而是身体从一个状态向另一个状态的转变过程。这一"过渡性"使得情动与运动影像之间具有本质的亲和性：影像的运动本身就是情动的传递。</p>
+                <h4>第二节 情动与影像：德勒兹的运动—情动理论</h4>
+                <p>德勒兹在《电影1：运动-影像》中提出了"情动-影像"（affection-image）概念，将其界定为"特写与任意空间的结合"。特写不是"放大面部表情"的技术手段，而是将面容从叙事功能中解放出来，使其成为"情动的纯表面"——面容不再表达某种确定的情感，而是呈现情动的强度本身。任意空间则指脱离了具体时空坐标的纯粹空间，它是情动流动的场域，不受叙事逻辑的约束。</p>
+                <p>在德勒兹的电影哲学中，运动-影像、时间-影像与情动-影像构成了影像本体论的三重维度。情动-影像的特殊性在于：它既不像运动-影像那样服务于叙事的感官-运动链条，也不像时间-影像那样直接呈现时间的纯粹流逝，而是停留在"感觉"本身——影像不再"说"什么，而是"让感觉流动"。这一思路为理解数字影像的情动维度提供了理论基础：数字特效、VR沉浸、AI生成等新型影像实践，其核心特征恰恰是打破叙事的感官-运动链条，使影像从"讲故事"转向"传递情动"。</p>
+                <h4>第三节 从认知到共振：情动理论对电影接受研究的重构</h4>
+                <p>情动理论对电影接受研究的重构，核心在于将"理解"（understanding）的问题转化为"共振"（resonance）的问题。传统接受研究关注"观众如何理解影片"，情动理论则追问"影片如何触动观众"——不是在认知层面，而是在身体层面。这一转向并非否定认知，而是揭示认知之前还有一个更基础的"情动层"：观众对影片的任何理解，都以情动的共振为前提。</p>
+                <p>罗萨的"共鸣"理论为这一重构提供了社会哲学的维度。罗萨将"共鸣"界定为"主体与世界之间的一种响应性关系"——在这种关系中，主体被世界所触动，并能够对世界做出回应。共鸣的对立面是"异化"——主体与世界之间响应关系的断裂，表现为"不被触动"或"无法回应"的状态。罗萨指出，现代性的困境恰恰在于共鸣关系的普遍萎缩：在加速社会中，人与物、人与人、人与自然之间的响应性联结不断被技术-经济系统所侵蚀，导致普遍的异化体验。</p>
+                <p>数字影像在此语境中呈现出双重性：一方面，它可能加剧异化——算法推荐使观众陷入"情动茧房"，沉浸式技术使身体与现实脱钩；另一方面，它也可能创造新的共鸣——弹幕社交中的集体情动共振、VR影像中的身体性在场、AI生成影像的不可预期性对感知框架的冲击，都可能成为新的共鸣界面。</p>
+                <h4>第三章 数字技术驱动下电影接受机制的三重转型</h4>
+                <h4>第一节 生产层：AI生成与虚拟制片中的情动拓展</h4>
+                <p>在影像生产层面，数字技术对情动体验的重塑首先体现为"情动潜力"的拓展。AI生成影像的核心特征在于其"涌现性"（emergence）：模型生成的画面并非创作者预设的结果，而是从海量数据中涌现的不可预期之物。这种不可预期性与情动的"前个人"特征高度吻合——情动之所以超越认知，恰恰因为它无法被预先计算与控制。AI生成影像的"失控"时刻，正是情动突破符号秩序的瞬间。</p>
+                <p>虚拟制片技术则从空间维度拓展了情动的可能性。传统电影拍摄中，演员面对绿幕表演，情动的生成依赖于后期特效的"补全"；虚拟制片通过实时渲染的LED墙，为演员与导演提供了"在场"的视觉环境，使情动可以在拍摄现场即时生成。这种从"延迟的情动"到"即时的情动"的转变，深刻改变了影像生产的情动逻辑。</p>
+                <h4>第二节 传播层：流媒体算法与弹幕社交的情动回路</h4>
+                <p>在影像传播层面，数字技术构建了全新的"情动回路"。流媒体平台的算法推荐机制并非简单的"内容匹配"，而是一种"情动调控"：算法通过追踪用户的观看行为、停留时间、互动频率等数据，捕捉用户的情动模式，并据此推送能够引发情动共振的内容。这种"情动调控"具有双重效应：它既使观众更容易接触到与自身情动模式共振的内容，也可能将观众困入"情动茧房"——只被同质性的情动所环绕，丧失了遭遇异质性情动的机会。</p>
+                <p>弹幕社交则构建了一种"集体情动"的传播模式。弹幕的本质不是"信息交流"，而是"情动共振"——弹幕用户通过实时的文字评论，将个人的情动反应转化为公共可见的符号，这些符号在屏幕上流动、叠加、碰撞，形成一种集体的情动场域。在这种场域中，观众不再孤独地体验影片，而是被裹入一种"情动的洪流"——个人的情动被集体的情动所放大、所引导、所矫正。</p>
+                <h4>第三节 接受层：沉浸式观影与多感官的情动体验</h4>
+                <p>在影像接受层面，数字技术使观影体验从"视觉认知"转向"身体共振"。沉浸式影像（VR、IMAX、4DX等）的核心特征在于：它不再是"看"影像，而是"进入"影像——观众的整个身体被影像所包裹，视觉、听觉、触觉、嗅觉同时被激活，形成一种多感官的情动体验。这种"身体性在场"使情动从"被看"转为"被感受"——影像不再通过视觉符号传递意义，而是通过感官强度直接触动身体。</p>
+                <p>这种从视觉到身体的转向，对电影接受研究提出了根本性的挑战：传统的"凝视—认同"模式无法解释沉浸式观影中身体的情动反应，因为后者的核心不是"认同某个角色"，而是"被影像的感官强度所触动"。情动理论在此展现出其解释力：它将观影从"意义的解码"重新界定为"身体与影像之间的情动共振"——一种先于意识、超越表征的存在性关联。</p>
+                <h4>第四章 从"意义解读"到"情动体验"：接受机制的范式迁移</h4>
+                <h4>第一节 传统接受模式的局限：再现—认同框架的困境</h4>
+                <p>传统电影接受研究建立在"再现—认同"框架之上：电影再现现实，观众认同角色。这一框架在经典好莱坞叙事电影中具有强大的解释力，但在面对数字时代的影像实践时日益显现出局限性。AI生成影像不再"再现"现实，而是"生成"可能性；VR影像不再要求观众"认同"某个角色，而是要求观众"沉浸"于某个环境；弹幕社交中的观影体验不再是孤独的"凝视"，而是集体的"情动共振"。</p>
+                <p>再现—认同框架的根本困境在于：它假设观众是理性的认知主体，其与影像的关系是"理解"的关系。然而，情动理论揭示，观众与影像之间更基础的关系是"共振"——在理解之前，身体已经被触动；在认同之前，情动已经在流动。数字技术不是"破坏"了再现—认同模式，而是"暴露"了这一模式的局限性——它从来都不是观影体验的全部，而只是被理论所"选择"的那个层面。</p>
+                <h4>第二节 情动体验的核心特征：身体性、直觉性与参与性</h4>
+                <p>情动体验具有三个核心特征，它们共同构成了对传统接受模式的范式性超越。首先是身体性：情动体验不以意识为中介，而是直接作用于身体——心跳加速、肌肉紧绷、呼吸变化、皮肤反应，这些都是情动在身体层面的即时呈现。数字技术通过多感官刺激强化了这种身体性，使观影从"看"变为"感受"。</p>
+                <p>其次是直觉性：情动体验先于理性判断，无法被"选择"或"拒绝"。观众可以在理性层面否定一部影片的价值观，但无法阻止身体被影像的情动强度所触动。这种"不可选择"的直觉性，使得情动体验具有一种"被动性"——不是主体主动地去感受，而是情动"降临"于主体之上。数字技术通过算法推荐、自动播放等机制强化了这种被动性：观众甚至不需要"选择"观看，内容就已经在情动层面开始运作。</p>
+                <p>第三是参与性：情动体验不是单向的"接受"，而是双向的"共振"——观众的情动反应不仅是对影像的回应，也构成影像意义的一部分。在弹幕社交中，这一参与性最为明显：观众的情动反应（弹幕）成为影像的组成部分，改变了后续观众的观影体验。在VR影像中，参与性则体现为观众的身体动作对影像叙事的影响——观众不再只是"看"，而是"做"。</p>
+                <h4>第三节 观众的重新定位：从解码者到共作者</h4>
+                <p>基于上述分析，本文提出数字时代电影接受机制的核心变迁：观众从"意义的解码者"重新定位为"情动的共作者"。这一重新定位并非否定观众的理解能力，而是揭示在理解之前、在解码之前，观众已经以一种更根本的方式参与了影像——通过情动。情动不是被动接受的产物，而是观众与影像共同创造的：影像提供情动的可能性条件（强度、节奏、氛围），观众以自身的身体性与记忆性对这些条件做出情动回应，二者在共振中共同生成一种独特的"情动事件"。</p>
+                <p>这种"共作者"的定位，在交互式影像中得到了最明确的体现：观众的选择直接影响叙事走向，每一次选择都是一次情动的投注。但即使在传统线性叙事影像中，"共作者"的维度同样存在——观众的情动反应（笑、哭、惊、惧）并非对影片的"忠实再现"，而是观众与影片在情动层面的"创造性协作"。</p>
+                <h4>第五章 结论与展望</h4>
+                <p>本文以情动理论为核心框架，系统考察了数字技术驱动下电影接受机制的三重转型。研究表明：在影像生产层，AI生成与虚拟制片拓展了影像的情动潜力，使影像从"再现现实的工具"转变为"传递情动的媒介"；在传播层，流媒体算法与弹幕社交构建了新的情动回路，使观影从"孤独的凝视"转变为"集体的共振"；在接受层，沉浸式观影与多感官刺激使观影体验从"视觉认知"转向"身体共振"。</p>
+                <p>基于上述三重转型，本文提出电影接受机制正在经历从"意义解读"到"情动体验"的范式迁移。这一迁移的核心并非简单的技术迭代，而是认识论层面的根本性转变：观众不再仅是叙事的解码者，更成为情动的参与者和影像的共作者。情动理论为理解这一转变提供了有力的概念工具，但同时也提出了新的理论挑战：如何在"情动的自主性"与"主体的能动性"之间建立辩证关系？如何避免将情动浪漫化为一种新的"自然化"意识形态？这些问题有待后续研究进一步探索。</p>
+            </div></div>
+        </div>
+
+        <!-- Paper 3: 滨口龙介读书报告 -->
+        <div class="thesis-card fade-in">
+            <div class="thesis-header" onclick="toggleThesis(this)">
+                <div class="thesis-header-left">
+                    <div class="thesis-badge">电影表演美学</div>
+                    <h3 class="thesis-title">身体在场与情感共振：滨口龙介"吟味表演"</h3>
+                    <div class="thesis-meta">海德格尔 · 萨特 · 布列松 · 2025</div>
+                </div>
+                <span class="thesis-toggle">▾</span>
+            </div>
+            <div class="thesis-body"><div class="thesis-body-inner">
+                <hr class="thesis-divider">
+                <h4>摘要</h4>
+                <p>当代电影表演美学面临"真实性"与"戏剧性"的二元对立困境，滨口龙介在《欢乐时光》中发展出的"吟味表演"方法论，通过身体感知训练、语言解构实践与文本互文策略，突破了传统表演的演绎逻辑，构建以去表演化为核心的情感表达体系。本文以《欢乐时光》为核心案例，从理论溯源、方法论拆解的维度，探讨"吟味表演"的内在机制。"吟味表演"以布列松"模特儿"理论为基础，融合存在主义哲学与日本"幽玄"美学，将演员的身体双重性转化为艺术表达的核心载体，在"吟味表演"方法的指导下，滨口龙介影像中的演员身体化约为了纯粹生命力的展示。</p>
+                <h4>关键词</h4>
+                <div class="thesis-keywords">
+                    <span class="thesis-keyword">吟味表演</span><span class="thesis-keyword">去表演化</span>
+                    <span class="thesis-keyword">身体感知</span><span class="thesis-keyword">幽玄美学</span>
+                    <span class="thesis-keyword">布列松"模特儿"</span>
+                </div>
+                <h4>一、"吟味表演"的理论溯源：从"模特儿"到"幽玄"</h4>
+                <p>电影中的"身体"是什么?它既是剧中角色的身体,也是演员自身的身体。滨口龙介的"吟味表演"理论源头可归纳为三个核心维度：布列松的"模特儿"理论、存在主义的"身体存在论"，以及日本美学中的"幽玄"与"物哀"思想。一方面,他通过借鉴与融合创新演员指导方法,使其电影人物真诚而坦率地表露自己的内心,形成了独特的方法论,也拓展了电影声音的深度。另一方面,滨口电影在影像上表现出对日本传统电影的回归,并形成了鲜明的作者风格。</p>
+                <p>布列松反对传统戏剧中演员的演绎式表演，提出"模特儿"（modèle）概念——即演员不应"扮演"角色，而应作为"身体载体"，通过自身的感知与反应，呈现角色的存在状态。在《欢乐时光》的创作中，他拒绝让演员提前背诵台词或设计动作，而是通过"对视练习""身体沟通游戏"等工作坊形式，引导演员回归本能的身体感知。这种自由的表达被滨口龙介定义为"用肺腑反应"，希望演员的表演来自"自身深处"。</p>
+                <p>海德格尔"此在"理论与萨特"存在先于本质"思想，为"吟味表演"提供了哲学支撑。存在主义强调，人的"存在"并非预设的"本质"，而是通过"在世活动"不断生成的。滨口将这一逻辑引入表演：演员的"存在"与角色的"存在"并非对立，而是通过身体实践相互渗透、共同生成。</p>
+                <p>滨口的"吟味表演"还深植于日本传统美学土壤，尤其是"幽玄"与"物哀"思想。"幽玄"强调"含蓄、深邃的美感"，主张通过"留白""暗示"传递情感；"物哀"则注重对"瞬间美""哀愁感"的感知。影片中，当四名女主角因矛盾陷入沉默时，滨口并未用台词或配乐推动情绪，而是通过长镜头捕捉演员的微表情。</p>
+                <h4>二、"吟味表演"该怎么做？</h4>
+                <p>结合影片文本与滨口的创作访谈，可将其拆解为"身体感知训练""语言解构实践""文本互文策略"三个核心维度，三者相互支撑，共同构建了"去表演化"的情感表达机制。</p>
+                <p>"对视练习"是最基础的训练：滨口让四名演员两两一组，在无对话、无配乐的环境中对视1分钟。"环境沉浸训练"则更进一步：滨口将演员带入影片的实际场景，让她们在无剧本的情况下"生活"。滨口强调聆听与吟味，他认为："听的行为本身就是通过对话的对象来吟味自身……听就是一种自我的变革与舍弃。"</p>
+                <p>在语言解构实践中，滨口在排练时采用反复训练演员用一种近似机器人朗读的方式去朗读剧本——让演员不带任何感情地朗读，去掉语调中的起伏。当演员不再纠结如何说对台词，身体会自然前倾，手不自觉地绞在一起，这些身体动作成为情感的直接语义。</p>
+                <h4>三、"吟味表演"在艺术研究中的真实性维度</h4>
+                <p>"吟味表演"在艺术研究中的"真实性"维度，体现在两个核心层面：对"表演真实性"的重构、以及对"身体美学"的拓展。表演的"真实性"不再依赖对角色的模仿，而是源于演员身体感知的在场生成。这种"生成的真实"，比"模仿的真实"更具感染力，因为它是情感的在场体验，而非对情感的再现。</p>
+                <p>"吟味表演"将身体从"视觉对象"提升为"感知主体"，拓展了"身体美学"的范畴。身体不仅是"表达情感的工具"，更是"情感生成的源头"——情感并非"先于身体存在"，而是"身体感知情境后的自然反应"。</p>
+                <h4>四、"吟味表演"的应用前景</h4>
+                <p>滨口龙介的"吟味表演"在跨文化电影创作、VR/沉浸式影像、艺术教育、纪录片创作等领域均有广阔的应用前景。在跨文化创作中，"吟味表演"的"身体沟通"策略可有效解决语言障碍与文化差异问题；在表演教学中，"身体训练"可弥补传统教学忽视演员"身体感知能力"的缺陷；在纪录片领域，去表演化训练可用于引导非职业受访者自然呈现真实状态。</p>
+            </div></div>
+        </div>
+
+        <!-- Paper 4: 媒介考古学 -->
+        <div class="thesis-card fade-in">
+            <div class="thesis-header" onclick="toggleThesis(this)">
+                <div class="thesis-header-left">
+                    <div class="thesis-badge">媒介考古学</div>
+                    <h3 class="thesis-title">媒介考古学视域下AI赋能历史题材影视的实践路径——以短片《深海》为例</h3>
+                    <div class="thesis-meta">基特勒 · 帕里卡 · 2025</div>
+                </div>
+                <span class="thesis-toggle">▾</span>
+            </div>
+            <div class="thesis-body"><div class="thesis-body-inner">
+                <hr class="thesis-divider">
+                <h4>摘要</h4>
+                <p>在数字技术深刻重塑历史叙事语境的今天，历史题材影视创作正站在一个关键的十字路口。面对历史场景还原困难、人物内心表达有限、全球化传播存在障碍等问题，传统影视创作亟待寻找新的突破口，而人工智能的出现，为历史题材影视的实践路径提供了前所未有的可能性。本文引入媒介考古学（Media Archaeology）作为核心理论框架，该理论主张打破线性的历史进步史观，转而关注那些被主流叙事所遮蔽的媒介实践、物质遗存与技术原型，强调通过复原媒介物的物质性、寻访其异质性踪迹，来激活被遗忘的历史记忆与感知层。</p>
+                <p>人工智能（AI）视频生成技术的迅猛发展，特别是其展现出的从机械复现到涌现创造的能力，为历史叙事提供了前所未有的技术工具。本文以短片《深海》这一全流程AI创作实践为切口，试图探寻一条在媒介考古学理论指引下，AI赋能历史叙事的理论与技术的协同机制。</p>
+                <h4>关键词</h4>
+                <div class="thesis-keywords">
+                    <span class="thesis-keyword">媒介考古学</span><span class="thesis-keyword">AI视频生成</span>
+                    <span class="thesis-keyword">历史叙事</span><span class="thesis-keyword">人机协同</span>
+                    <span class="thesis-keyword">涌现创造</span>
+                </div>
+                <h4>第一章 引言</h4>
+                <p>历史题材影视创作长期面临一个根本性困境：如何在媒介物质性的限制下，尽可能忠实地还原那些已经消逝的历史场景与人物内心世界？传统影视依靠布景、化妆、特效等手段进行历史再现，但这种再现始终受制于当下媒介的物质条件与创作者的认知框架，难以真正触达被主流叙事遮蔽的历史记忆。与此同时，人工智能（AI）视频生成技术的迅猛发展，为历史题材影视提供了一条全新的实践路径——从机械复现走向涌现创造。</p>
+                <p>本文引入媒介考古学（Media Archaeology）作为核心理论框架。媒介考古学源自基特勒（Friedrich Kittler）的媒介物质性理论与帕里卡（Jussi Parikka）的"媒介地质学"方法论，主张打破线性的历史进步史观，转而关注那些被主流叙事所遮蔽的媒介实践、物质遗存与技术原型，强调通过复原媒介物的物质性、寻访其异质性踪迹，来激活被遗忘的历史记忆与感知层。本文以短片《深海》——一部全流程AI创作的历史题材短片——为实践案例，试图探寻在媒介考古学理论指引下，AI赋能历史叙事的理论与技术的协同机制。</p>
+                <h4>第二章 从机械到涌现：历史题材影视的AI驱动</h4>
+                <h4>第一节 理论转向：为历史叙事提供新框架的媒介考古学与AI</h4>
+                <p>媒介考古学对线性历史观的批判，为历史题材影视创作提供了重要的理论启示。基特勒在《留声机、电影、打字机》中指出，媒介并非历史的透明载体，而是深刻地塑造着历史叙事的可能性条件。每一种媒介技术都内置了特定的"认识论装置"（epistemological apparatus），决定了哪些历史经验可以被记录、传播与感知，而哪些则被系统性地排除在外。传统历史题材影视所依赖的光学-化学影像技术，其物质性决定了它只能以"再现"的方式接近历史——即基于现存史料与想象进行二次建构，而无法直接触及那些未被记录的历史经验。</p>
+                <p>帕里卡进一步将基特勒的媒介物质性分析推向"深层时间"（deep time）维度，提出媒介不仅是当下的技术装置，更是地质-物质长期演化的产物。在《媒介考古学》中，帕里卡主张将媒介视为一种"物质-能量的异质性集合"，其运作逻辑并非线性的技术进步，而是断裂、折叠与回溯的动态过程。这种"非线性历史观"为AI赋能历史叙事提供了理论支撑：AI生成影像并非简单的技术升级，而是一种根本性的媒介范式转换——从"再现历史"转向"生成历史"。</p>
+                <p>AI视频生成技术的核心特征在于其"涌现性"（emergence）。不同于传统影视的"指令-执行"模式（导演发出创作指令，技术手段执行再现），AI生成建立在深度学习模型对海量历史影像数据的模式识别与概率推断之上。当模型生成一段从未存在过的历史场景影像时，它并非在"再现"某个确定的历史事实，而是在"涌现"一种潜在的历史可能性——这种可能性扎根于历史数据的物质痕迹之中，却超越了任何单一史料的限定。这正是媒介考古学所追求的"激活被遗忘的感知层"的技术实现。</p>
+                <h4>第二节 实践路径：《深海》中AI赋能历史记忆的考古与生成</h4>
+                <p>短片《深海》的创作实践，为上述理论框架提供了具体的验证案例。该片以1940年代的中国历史为叙事背景，全流程采用AI视频生成技术完成影像制作。创作团队并未将AI视为简单的"视觉工具"，而是将其定位为"历史记忆的考古者与生成者"。</p>
+                <p>在素材准备阶段，团队首先进行了系统性的"媒介考古"：收集大量1940年代的历史照片、纪录片片段、报刊插图、口述史录音等媒介遗存，这些材料构成了AI模型的"考古地层"。与传统的史料考证不同，这一过程并非为了确立"历史真相"，而是为了提取历史媒介的物质性特征——光影模式、构图习惯、色调倾向、运动轨迹——这些特征构成了历史影像的"深层语法"。</p>
+                <p>在影像生成阶段，AI模型将这些"深层语法"转化为新的影像。这一过程呈现出明显的"涌现"特征：模型生成的画面中，人物的面部表情、环境的光影氛围、镜头的运动方式，都既不是对任何一张历史照片的直接复制，也不是凭空的虚构，而是从历史媒介的物质痕迹中"生长"出来的。这种"生长"逻辑与帕里卡所描述的媒介"深层时间"高度吻合——历史并非线性地从过去流向现在，而是在媒介的折叠与回溯中不断被重新激活。</p>
+                <h4>第三章 协同机制：AI与历史题材影视的双轨融合</h4>
+                <p>基于上述理论与实践的分析，本文提出AI与历史题材影视的"双轨融合"协同机制。所谓"双轨"，一轨是"考古轨"——通过对历史媒介遗存的系统性发掘与物质性分析，提取历史影像的深层语法；另一轨是"生成轨"——借助AI模型的涌现能力，将深层语法转化为新的影像可能性。两条轨道并非独立运行，而是持续交互、相互校正：考古轨为生成轨提供物质性约束，防止AI生成脱离历史语境的"幻觉影像"；生成轨为考古轨拓展感知边界，激活那些被传统再现模式所遮蔽的历史经验。</p>
+                <p>这一协同机制的深层逻辑，根植于媒介考古学对"媒介即环境"的理解。基特勒指出，媒介不是传递信息的工具，而是构成感知环境的"先验框架"。AI作为新型媒介，其先验框架并非人类主体的意识结构，而是从海量数据中习得的统计-概率结构。这种结构既是限制——它决定了AI能够"看见"什么、生成什么；也是可能性——它使得那些不在人类感知框架内的历史经验得以被触及。</p>
+                <p>因此，双轨融合并非简单的"人机协作"，而是一种更根本的"认识论重构"：在AI的参与下，历史题材影视创作从"人类主体的再现实践"转向"人-媒介的协同生成实践"。历史不再是人类单方面"再现"的对象，而是人类与AI在媒介物质性层面共同"生成"的过程。这一转向，正是媒介考古学在AI时代最有力的理论贡献。</p>
+                <h4>第四章 结论</h4>
+                <p>本文以媒介考古学为理论框架，以短片《深海》为实践案例，系统考察了AI赋能历史题材影视的实践路径与协同机制。研究指出：AI视频生成技术的核心价值不在于"更逼真地再现历史"，而在于"涌现式地生成历史可能性"。这种涌现能力与媒介考古学对"深层时间"和"非线性历史"的理论追求高度契合，使得AI不仅是一种技术工具，更是一种"考古-生成"的新型媒介。</p>
+                <p>双轨融合机制的提出，旨在超越"AI替代人类"或"AI辅助人类"的二元框架，转而将人-媒介的协同关系置于认识论的核心。在这一机制中，人类的考古实践提供物质性约束与历史责任，AI的生成实践提供感知拓展与可能性空间，二者在持续交互中共同构成一种新的历史叙事范式。这一范式不仅适用于历史题材影视创作，也为更广泛的数字人文实践提供了理论参照。</p>
+            </div></div>
+        </div>
+
+        <!-- Paper 5: 情动经济 -->
+        <div class="thesis-card fade-in">
+            <div class="thesis-header" onclick="toggleThesis(this)">
+                <div class="thesis-header-left">
+                    <div class="thesis-badge">情动经济研究</div>
+                    <h3 class="thesis-title">情动经济视角下中国电影产业与同人二创的合作模式与动力机制研究——以《罗小黑战记》IP为例</h3>
+                    <div class="thesis-meta">马苏米 · 德勒兹 · 柯林斯 · 2025</div>
+                </div>
+                <span class="thesis-toggle">▾</span>
+            </div>
+            <div class="thesis-body"><div class="thesis-body-inner">
+                <hr class="thesis-divider">
+                <h4>关键词</h4>
+                <div class="thesis-keywords">
+                    <span class="thesis-keyword">情动经济</span><span class="thesis-keyword">同人二创</span>
+                    <span class="thesis-keyword">参与式文化</span><span class="thesis-keyword">IP共创</span>
+                    <span class="thesis-keyword">情感能量循环</span>
+                </div>
+                <h4>选题背景与意义</h4>
+                <p>在近几年中国电影市场的发展中，一个显著的趋势是产业与观众之间关系的重新配置。过去被简单视为消费终端的观众，尤其是活跃于社交平台的同人创作者，正逐步介入内容的生产与传播过程，甚至开始影响产业自身的创作决策与IP开发路径。这种变化挑战了传统的生产与消费二分法，促使我们重新审视电影产业与创造性受众之间的互动本质。</p>
+                <p>从情动经济的视角来看，这种"共谋"关系本质上是一种情感价值的共同生产与循环增值过程。情动经济强调情感不仅是个体的内在体验，更是一种可流动、可积累、可转化为文化资本与社会连结的资源。观众通过二次创作、社群互动、情感投注等实践，将私人情感转化为公共可共享的情动符号，这些符号在传播中不断凝聚共识、增强认同，进而反哺作品的情感内涵与市场活力。</p>
+                <p>《罗小黑战记》系列的发展轨迹为此提供了一个极具分析价值的窗口。与许多依靠集中式大规模营销的国产动画项目不同，该系列的生长在很大程度上与其忠实粉丝社群的培育相伴相生。官方在维持叙事主导权的同时，为二次创作留出了异常宽松的文化空间，而粉丝则以其持续的创作热情、细节考据和社群推广，反哺着IP的生命力与影响力。</p>
+                <h4>研究目标</h4>
+                <p>本研究尝试以《罗小黑战记》这一发展历程独特的国漫IP为观察窗口，来审视中国电影产业与同人创作之间一种正在成形的新型关系。我们关注的不再是粉丝单方面的热情或产业单方面的收编，而是两者如何在长期的互动中，逐渐摸索出一套彼此嵌入、相互依存的协作方式。</p>
+                <h4>理论应用</h4>
+                <p>本研究融合传播学中的参与式文化理论、影迷文化理论、以及情动理论，特别是情动经济的分析框架，来共同解释这种协作关系背后情感与经济的交织逻辑、意义共建的过程与维系机制。</p>
+                <h4>研究命题</h4>
+                <p>情动经济是驱动中国电影产业与同人二创从"参与"走向"共谋"的核心动力机制。它通过情感能量的流动、转化与价值循环，构建了一种双向嵌入、协同演进的IP共创生态。</p>
+                <h4>研究假设</h4>
+                <p class="no-indent">1. 关系演进假设：官方团队与同人社群之间的互动呈现出从松散参与到紧密共谋的阶段性演进。</p>
+                <p class="no-indent">2. 情感动力假设：同人创作者的深度投入主要由情感驱动，这些情感能量通过作品传播、社群互动和数据反馈，被产业方识别并转化为IP发展的可持续资源。</p>
+                <p class="no-indent">3. 产业吸纳假设：产业方对同人创作的吸纳不仅是短期策略，更是基于培育长效IP生态、构建情感护城河的战略考量。</p>
+                <h4>研究方法</h4>
+                <p>采用以质性研究为主导、量化分析为辅助的混合研究方法策略。质性研究采用深度访谈法，邀请5位《罗小黑战记》的同人创作者进行深度访谈；量化研究采用问卷访谈法，通过微博超话、lofter、小红书、B站专栏等渠道投放。</p>
+            </div></div>
+        </div>
+
+        <!-- Paper 6: 拉康三界学说与《飞屋环游记》空间符号 -->
+        <div class="thesis-card fade-in">
+            <div class="thesis-header" onclick="toggleThesis(this)">
+                <div class="thesis-header-left">
+                    <div class="thesis-badge" style="background:#7c3aed;">欧美电影专题</div>
+                    <h3 class="thesis-title">幻象依赖・真实介入・主体重构——拉康三界学说与欲望辩证法视域下《飞屋环游记》中的空间符号</h3>
+                    <div class="thesis-meta">拉康 · 黑格尔 · 吴琼 · 2025</div>
+                </div>
+                <span class="thesis-toggle">▾</span>
+            </div>
+            <div class="thesis-body"><div class="thesis-body-inner">
+                <hr class="thesis-divider">
+                <h4>摘要</h4>
+                <p>精神分析电影理论是欧美电影研究的核心批评范式，本文选取后精神分析代表人物拉康的三界结构、欲望辩证法为核心工具，以皮克斯动画《飞屋环游记》为研究对象，聚焦卡尔的主体成长轨迹，运用文本细读法、理论分析法与文献研究法，探索老房子、飞屋、仙境瀑布等核心空间符号在拉康理论框架下的表意机制与演变逻辑。研究发现，影片通过空间符号的递进式建构与解构呈现了主体从幻象依赖到真实介入，再到象征重构的辩证过程：老房子作为想象界幻象的固化载体，承载着卡尔对过往的哀悼与完美自我的误认；飞屋以象征界缝合点的身份，成为固定未竟约定欲望意义的流动空间；仙境瀑布的虚无暴露与冒险手册的意义反转，标志着实在界创伤的闯入与原有空间符号幻象的破裂。最终卡尔对飞屋的放弃与新的主体间空间互动，完成了象征界的意义重构与成熟主体的生成。本文突破现有研究多聚焦动画美学或表层情感的局限，将拉康后期核心理论与动画空间符号深度结合，不仅揭示了《飞屋环游记》动画场景背后的心理逻辑，也探索了空间符号与主体心理的对应分析范式。</p>
+                <h4>关键词</h4>
+                <div class="thesis-keywords">
+                    <span class="thesis-keyword">《飞屋环游记》</span><span class="thesis-keyword">欲望辩证法</span>
+                    <span class="thesis-keyword">拉康精神分析</span><span class="thesis-keyword">三界学说</span>
+                    <span class="thesis-keyword">空间符号</span>
+                </div>
+                <h4>第一章 引言</h4>
+                <h4>第一节 研究背景与意义</h4>
+                <p>拉康后期理论在前期三界学说基础上，进一步深化了对实在界的创伤性内核、象征界的缝合机制与欲望辩证法的阐释，为解读主体的成长与欲望建构提供了深刻的理论视角。拉康并未直接提出欲望辩证法的表述，但其关于欲望源于匮乏、欲望投射于幻象、主体在实在界介入下重构欲望的理论脉络，可以被归纳为拉康欲望辩证法，构成本文解读卡尔主体成长的核心理论工具。其理论体系中，"实在界作为无法符号化的创伤内核""缝合点对象征界意义的固定""欲望从幻象依赖到接受实在界缺失的辩证过程"等核心观点，揭示了主体如何在想象界的幻象与象征界的规训中形成，又如何在实在界的介入下完成主体重构。本文尝试将拉康三界学说与欲望辩证法应用于《飞屋环游记》的空间符号解读，探索动画文本中空间叙事与主体成长之间的逻辑与内在关联。</p>
+                <p>在电影的精神分析研究领域，拉康理论多被应用于成人向电影的主体解构与欲望分析；动画电影常常因温情叙事、奇幻设定的特质，其深层的主体心理逻辑易被简单理解。《飞屋环游记》以老人与飞屋的奇幻空间叙事为外壳，暗藏着细腻的主体成长轨迹：影片通过卡尔对老房子的坚守、飞屋冒险的践行、与罗素等人在不同空间中的情感联结，完整呈现了主体从"幻象依赖"到"真实介入"再到"主体间重构"的过程。其中，老房子、飞屋、仙境瀑布等空间符号不仅是叙事场景的载体，更成为主体心理状态的外化呈现，这一特质为拉康三界学说与欲望辩证法理论的应用提供了较为适配的文本样本。</p>
+                <h4>第二节 国内外研究现状</h4>
+                <p>通过"拉康""动画电影""主体""欲望""空间符号"为关键词检索，结合相关专著，笔者发现国内相关研究可归纳为三个方向：第一，拉康理论的译介与基础梳理。国内对拉康理论的系统引介始于21世纪初，核心成果集中于理论框架的阐释与普及。汤春华的《拉康欲望理论及其在文学批评中的应用》（2022）从主体理论视角拓展了理论的应用维度；刘宸的《精神分析马克思主义艺术理想中的爱欲困境——兼论拉康对齐泽克的启示》（2024）等文章也对拉康及相关理论的核心观点进行了深入解析。这类研究为理论的本土化学习与应用奠定了基础。</p>
+                <p>第二，拉康理论与电影的结合研究。国内学者多将该理论应用于成人向电影的主体解构、欲望分析等议题，部分研究涉及空间维度，但聚焦动画空间的较少。例如，王钦、崔东赫的《拉康欲望理论视角下科幻电影中人类未来变身符号探究——以电影〈太空漫游2001〉和〈黑客帝国〉为例》（2025）运用拉康的欲望理论剖析了科幻电影如何呈现人类的进化渴望和恐惧；黄璟的《后人类科幻电影〈银翼杀手2049〉的主体性焦虑辨析——以拉康三界理论为视角》（2023）基于拉康三界理论，提出在后人类电影中，想象界的镜像误认、象征界的秩序颠覆、实在界的断裂冲突三者相互作用，共同导致了人类主体性的焦虑。这类研究为拉康理论的电影应用提供了参考范式，但从学习与探索的角度看，仍存在研究对象集中于成人电影，未充分关注动画电影的特殊性。</p>
+                <p>国内《飞屋环游记》的研究多聚焦于叙事学、美学或情感心理学视角，虽有部分涉及空间符号，但未结合拉康后期理论展开深层心理解读。夏博的《论3D动画电影〈飞屋环游记〉的视觉语言》（2013）分析了影片如何通过逼真的3D立体技术效果为观众带来了一场视觉盛宴，但未深入挖掘其与主体欲望建构的关联；陈柏茵的《试论动画电影〈飞屋环游记〉的美学特征》（2023）关注影片的视听设计与情感共鸣。从学习与探索的角度而言，现有研究尚未充分借助拉康后期理论，对卡尔主体成长中"幻象依赖""真实介入""主体重构"的逻辑与空间符号演变的内在关联展开解读。</p>
+                <p>近年来国外部分学者开始关注动画电影的主体心理维度与空间叙事，但聚焦拉康后期理论的研究较少。约翰森（Johansen, Maja）的《动画化失落》（Animating Loss, 2022）研究了皮克斯《飞屋环游记》《头脑特工队》与《寻梦环游记》如何作为向儿童介绍失落情绪的工具；沃兹尼（Michaela Wozny）的《在无对白情况下制造情感冲击：皮克斯〈飞屋环游记〉的个案研究》（2014）探讨了动画长片中形式与意义的关系，尤其关注在不使用对白的情况下如何实现情感冲击。但这些研究未深入挖掘主体情感的实在界介入与象征界重构在空间中的呈现，难以呈现主体成长的深层心理逻辑。</p>
+                <h4>第三节 研究方法与研究思路</h4>
+                <p>研究方法以文本细读法为核心，聚焦《飞屋环游记》中与空间相关的镜头语言、核心空间符号及角色在空间中的行为，进行逐场景、逐符号的微观解析，挖掘不同空间符号的心理内涵及演变逻辑；同时采用理论分析法，以拉康后期理论为核心框架，围绕"三界结构的深化""缝合点""欲望辩证法"三大核心概念，构建从空间符号编码（幻象建构）到空间符号破裂（真实介入）最后到空间符号重构（主体成熟）的分析路径；此外还借助文献研究法，梳理拉康后期理论、动画电影空间研究、精神分析电影批评相关的中外文献。</p>
+                <h4>第二章 拉康三界学说与欲望辩证法的核心观点及与《飞屋环游记》空间符号的对应关系</h4>
+                <h4>第一节 理论框架：三界学说与欲望辩证法</h4>
+                <p>拉康认为，"想象界"（Imaginary）、"象征界"（Symbolic）和"实在界"（Real）是人类现实的基本辖域，三者"相互依赖、相互转换，从多个维度建构起一个完整的主体"。首先想象界是主体最早进入的心理维度，大约形成于镜像阶段。在这一阶段主体通过在镜中识别自己的统一形象，形成最初的自我意识。然而，这种统一感本质上是一种误认，是主体将外在形象内化为自我的结果。因此，想象界的核心特征是误认、认同与形象建构。主体在想象界中追求的是一种虚幻的完整性，通过与他人形象的比较与认同来构建自我。但这种完整性始终是想象性的，无法真正填补主体内部的缺失。象征界是主体进入语言与社会秩序之后形成的维度，是拉康理论中最重要的部分。象征界由语言、规则、文化符号与他者构成，主体通过进入象征界获得社会身份与意义框架。在象征界中，主体的欲望并非自己的欲望，而是他者的欲望，即主体总是在他者的目光与语言中确认自己的需求与价值。象征界为主体提供了稳定的意义结构，但同时也带来了异化，因为主体必须服从语言与社会规则，无法完全表达真实的自我。</p>
+                <p>最后，实在界是拉康理论中最难以定义的维度，它并非现实世界，而是象征界无法同化、语言无法表达的剩余。实在界是一种创伤性的、不可象征化的硬核，它不断冲击象征界的秩序，使主体意识到象征界的不完整性。实在界无法被直接呈现，只能通过象征界的裂缝、失败与崩溃被间接感知。主体在遭遇实在界时会产生焦虑，因为它暴露了象征界意义框架的缺失，迫使主体重新面对自身的空洞与欲望的不可能性。</p>
+                <p>拉康在后期思想中进一步强化了想象界、象征界与实在界之间的动态关系，尤其突出实在界的创伤性与象征界的不稳定性。想象界作为主体早期通过镜像误认形成的领域，使主体在视觉与形象中构建自我统一的幻象，但这种统一始终是误认的产物。象征界则是主体进入语言与社会秩序之后形成的意义世界，通过符号链条组织经验并提供身份位置，然而象征界并非完整无缺，其中始终存在无法被符号化的裂缝。实在界正是象征界无法同化的剩余，它不直接呈现为现实，却会在象征界的裂缝处闯入，迫使主体重新面对自身的缺失并重构意义。三界是同时运作的心理维度，共同构成主体的存在方式。</p>
+                <p>在电影文本中，空间往往承担着呈现心理结构的功能。想象界的幻象可以通过具有情感色彩的空间被具象化，象征界的意义体系也可以通过空间符号的组织方式得以固定，而实在界的创伤则常常通过空间的破裂冲突或意外变化显现。这种空间化的呈现方式，使得拉康的三界结构能够与《飞屋环游记》中的空间符号形成对应。拉康认为主体的初始欲望是对"小他者"的追求，试图通过占有小他者填补内心的缺失，但这种追求本质上是对幻象的依赖；当实在界的创伤闯入，主体会发现小他者的虚无本质与欲望的幻象性，经历欲望的崩塌；而主体的成熟是在直面实在界创伤的基础上，放弃对完美幻象的追求，接受象征界的缺失，并通过与他者的联结重构象征界的意义框架，实现主体的真正成长。</p>
+                <p>黑格尔认为"自我意识只有通过扬弃它的对方（独立的生命体）才能确认它的存在；自我意识就是欲望。"拉康后期提出的欲望辩证法，核心便是主体的欲望从依赖想象界幻象到接受实在界缺失再到重构象征界的过程。这一辩证过程是主体从封闭的幻象自我，走向开放的主体间自我的路径。拉康认为"欲望实际上是欲望满足根本的不可能性与在不可能性中寻找可能性的辩证法。"在空间叙事中这一辩证过程可通过主体与空间符号的关系变化得以呈现：从对特定空间符号的执着坚守，到核心空间符号的意义破裂，再到脱离原有空间符号的束缚、在新的空间关系中建立联结。</p>
+                <h4>第二节 文本适配：《飞屋环游记》中的缝合点与空间符号</h4>
+                <p>《飞屋环游记》是皮克斯动画工作室于2009年推出的一部具有里程碑意义的动画电影，由彼特·道格特执导。影片以其细腻的情感叙事、成熟的主题表达与独特的视觉风格，在动画电影史上占据重要地位，不仅获得奥斯卡最佳动画长片奖，也被广泛认为是皮克斯从家庭娱乐迈向艺术表达的标志性作品之一。故事围绕年迈的卡尔·弗雷德里克森展开。他曾与妻子艾丽共同梦想前往南美洲的仙境瀑布，但这一愿望随着艾丽的离世而被搁置。面对城市拆迁的压力卡尔决定用数千个气球将自己的房子带向天空，以完成他与艾丽未竟的冒险，在飞行过程中他意外发现一个热情的童子军罗素也搭上了这趟旅程。</p>
+                <p>在《飞屋环游记》中，空间符号常常承担缝合点的功能。主体将自身的欲望与身份投射到特定空间之上，使该空间成为意义的锚点。当这一空间符号发生变化或其意义被打破时，主体原有的象征框架也会随之动摇，从而为实在界的介入创造条件。老房子作为承载记忆与情感的空间，成为某种想象界幻象的物质化呈现。飞屋作为核心空间符号，承担了缝合点的功能，使卡尔在艾丽离世后仍能维持意义感与身份认同。仙境瀑布的视觉落差与手册真相的揭示，则构成实在界的闯入，使卡尔不得不面对欲望的幻象性。最终飞屋的放弃与新的日常空间的出现，象征着象征界的重构与主体的成熟。</p>
+                <p>拉康后期进一步强调"缝合点"（point de capiton）在象征界中的核心作用，认为缝合点是将碎片化的符号、意义固定下来，形成统一意义体系的关键符号或概念。象征界本身是松散、矛盾的符号链条，缝合点如同"纽扣"一般，将这些碎片化的符号缝合起来，构建出看似完整、连贯的意义框架，为主体提供稳定的身份认同。但缝合点的意义固定并非永恒稳固，它始终面临实在界创伤的冲击，当实在界闯入时，缝合点的意义可能会崩塌，进而推动象征界的重构。动画的奇幻特质使抽象的心理过程能够通过具体的空间形象呈现，例如飞屋的升空象征欲望的起飞与对现实的逃离，而飞屋的坠落与最终停留则象征主体对缺失的接受与意义的重新定位。</p>
+                <h4>第三章 幻象依赖：老房子到飞屋空间的欲望递进</h4>
+                <h4>第一节 老房子的空间：想象界幻象的具象载体</h4>
+                <p>拉康的欲望永恒性理论认为，欲望处于永恒不满状态，非指向特定目标，而是持续扩展、变化且永不满足。结合拉康后期理论来看，卡尔在影片前期的主体建构，处于依赖想象界幻象、通过缝合点固定象征界意义的阶段。影片开篇通过一系列细节镜头，完成了对老房子的想象界幻象编码。镜头多次特写老房子墙上卡尔与艾丽的合影、小院里两人共同种植的花树、房间里承载共同记忆的旧家具，这些都是卡尔将对艾丽的思念、对完美过往的向往投射到空间中的结果，使老房子成为承载"与艾丽永远在一起"这一完美幻象的具象载体。在拉康看来，想象界的核心是"误认"，主体通过将自我幻象投射到外部对象上，构建出完整的自我感知。卡尔正是通过老房子这一外部空间符号，构建了封闭的、依赖幻象的自我认知。不过在拉康这里，爱欲只能是提供想象的虚幻泡沫，它在介入现实前就业已破碎。</p>
+                <p>影片中老房子被高楼包围的孤岛画面，更强化了这种想象界的封闭性。高楼的冷色调、规整质感与老房子的暖色调、温馨质感形成鲜明对比，这种视觉对立象征着卡尔的想象界幻象与外部现实的隔离。卡尔坚守老房子，本质上是坚守自己构建的想象界幻象，拒绝外部现实对这一幻象的冲击。他试图通过维持老房子的原样，将自己封闭在"与艾丽共处"的完美幻象中，避免面对艾丽已经离世的现实缺失，这正是拉康所描述的想象界主体对幻象的依赖状态。从拉康后期对想象界的深化解读来看，卡尔对老房子的坚守，也体现了想象界对主体的束缚。想象界的完美幻象虽然能为主体提供暂时的安全感，但本质上是对真实缺失的逃避。卡尔将老房子视为"与艾丽的联结纽带"，却忽视了这一纽带的幻象性。老房子本身无法真正填补艾丽离世带来的缺失，只是卡尔的自我误认。这种对幻象空间的过度依赖，使得卡尔的主体处于封闭状态，无法与外部现实建立有效的联结。</p>
+                <h4>第二节 飞屋的空间：象征界缝合点的意义固定</h4>
+                <p>拉康认为，象征界的意义需要通过缝合点来固定，主体的身份认同也依赖于缝合点的稳定。当老房子的坚守受到外部现实的强烈冲击，比如地产商的强制拆迁时，卡尔将欲望幻象转移到飞屋之上，完成了飞屋作为象征界缝合点的空间编码。飞屋承载的核心意义是"完成仙境瀑布冒险"，这一意义源于卡尔对《冒险手册》的误读。他将《冒险手册》中空白的最后一页解读为需要完成仙境瀑布冒险才能填补的意义缺口，并将这一缺口的填补与飞屋的空间移动绑定，使飞屋成为固定"完成冒险=实现与艾丽约定"这一意义的缝合点。</p>
+                <p>从拉康后期理论来看，卡尔对飞屋这一缝合点的依赖，本质上是通过固定的空间符号意义逃避实在界的缺失。艾丽的离世是卡尔无法回避的实在界创伤，这一创伤使得原有的象征界意义框架出现裂缝。卡尔将仙境瀑布冒险设定为飞屋的核心意义，试图用这一空间符号意义填补裂缝，维持象征界的稳定。他拒绝接受与艾丽的冒险已经随着艾丽的离世而完成的现实，而是将未完成的仙境瀑布冒险视为自我意义的核心，这种对缝合点的过度依赖，进一步强化了他的封闭主体状态。飞屋升空的镜头中，卡尔通过飞屋的升空将自己与外部现实彻底隔离，试图将想象界幻象转移到新的空间中，继续逃避实在界的缺失。此时的飞屋，既是卡尔对抗外部现实的工具，也是其封闭主体状态的空间外化。他试图通过控制飞屋的空间移动，掌控意义框架的稳定，避免面对实在界的创伤。</p>
+                <h4>第四章 真实介入：实在界介入与空间符号的幻象破灭</h4>
+                <h4>第一节 仙境瀑布：小他者的虚无暴露</h4>
+                <p>拉康后期强调，实在界虽然无法被符号化，但会不断通过象征界的裂缝闯入，打破主体的幻象。在《飞屋环游记》中，实在界的介入通过"仙境瀑布的空间幻象破灭"与"《冒险手册》最后一页的呈现"两个关键节点展开，最终导致老房子与飞屋的空间符号意义崩塌，推动卡尔原有依赖幻象的主体状态瓦解。</p>
+                <p>仙境瀑布在卡尔的想象中是完美冒险的终点，是他投射自我幻象的小他者，与飞屋这一缝合点形成意义绑定。但当卡尔历经艰险，终于将飞屋停靠在仙境瀑布旁时，却发现现实中的仙境瀑布与想象中的完美形象相去甚远，它没有金色的光斑，森林荒芜，水流平淡。这一空间景象的落差，是实在界闯入想象界的第一步，暴露了小他者的虚无本质。从拉康的三界学说和欲望辩证法来看，仙境瀑布的空间幻象破灭，让卡尔初步意识到自己对小他者的依赖是一种误认。他一直将抵达仙境瀑布视为填补缺失的方式，但现实空间的景象却告诉他，这一目标本身无法带来真正的意义满足。这种幻象的破灭，使得卡尔原有的象征界缝合点开始松动，他的身份认同出现危机。此时卡尔的主体仍未完全瓦解，他仍试图维持原有的缝合点意义，将飞屋固定在仙境瀑布旁，试图通过形式上的空间停靠来巩固原有意义，但这种努力显然是徒劳的。查尔斯·穆兹的出现进一步强化了这种意义危机，穆兹的形象如同卡尔的镜像，让卡尔看到了自己过度依赖空间幻象的潜在危险。</p>
+                <h4>第二节 《冒险手册》：实在界创伤的彻底闯入</h4>
+                <p>如果说仙境瀑布的空间幻象破灭是实在界的初步介入，那么《冒险手册》最后一页的真相呈现，则是实在界创伤的彻底闯入，直接导致卡尔原有主体状态的瓦解。拉康认为，实在界的创伤是符号无法覆盖的内核，它会通过象征界的裂缝彻底打破主体的幻象。《冒险手册》作为卡尔原有象征界的核心缝合点飞屋的意义来源，其最后一页的内容，正是实在界创伤闯入的关键符号，也彻底颠覆了飞屋与仙境瀑布的空间符号意义。卡尔一直将《冒险手册》的最后一页视为需要完成仙境瀑布冒险才能填补的空白，这一空白是他构建飞屋空间意义的核心。但当他在仙境瀑布旁翻开最后一页时，却发现里面并没有等待填补的空白，而是贴满了他与艾丽共同生活的照片，最后一张照片下方写着："谢谢你陪我冒险，现在去开始你自己的冒险吧。"</p>
+                <p>这种实在界创伤彻底打破了卡尔对飞屋与仙境瀑布空间意义的误读，艾丽的冒险从来都不是前往仙境瀑布的空间旅行，而是与卡尔共同生活的日常空间；卡尔一直坚守的完成仙境瀑布冒险的欲望，本质上是对艾丽真实欲望的误解。从拉康后期理论来看，这一真相是艾丽的"他者欲望"对卡尔原有欲望的修正，也是实在界创伤的彻底暴露。卡尔原有的缝合点飞屋的意义彻底崩塌，他陷入了欲望的真空状态。这种主体的瓦解，虽然痛苦，但却是拉康欲望辩证法中不可或缺的阶段，只有经历欲望的崩塌，主体才能摆脱幻象的依赖，直面实在界的缺失，为后续的主体重构奠定基础。</p>
+                <h4>第五章 主体重构：放弃飞屋与新的冒险</h4>
+                <p>拉康认为主体的成熟并非逃离幻象，而是在直面实在界创伤的基础上，通过与他者的联结重构象征界的意义框架。在《飞屋环游记》中，卡尔的主体重构通过空间符号的意义重构得以完成：他放弃了飞屋作为幻象载体的旧有意义；同时，通过与罗素、道格在新的空间中的互动，构建了以主体间情感联结为核心的新的象征界意义框架。这一过程，是拉康欲望辩证法中重构象征界阶段的具象呈现，也标志着卡尔从封闭的幻象主体转变为开放的成熟主体。</p>
+                <p>影片结尾处房子的坠毁代表着感情的枷锁被打破了，卡尔走出了那个回忆的牢笼，他永远都不会忘记妻子，但也不再沉湎于回忆之中，因为他要去陪一个小男孩数路上的汽车。卡尔放弃飞屋拯救罗素的行动，是旧有空间符号意义终结的标志，也是他接受实在界缺失的核心体现。拉康认为，欲望的辩证法是从对小他者的追求到接受实在界的缺失的过程，主体只有放弃对小他者的幻象依赖，接受实在界的创伤与缺失，才能实现欲望的真正满足。飞屋的最终停靠，是为了与过去的幻象告别，它象征着幻象与真实的和解，飞屋作为过去的象征，最终实现了落在仙境瀑布这一形式化目标，但卡尔已经不再需要这一目标来确认自我；他的欲望已经从依赖幻象空间转变为接受实在界的情感联结。</p>
+                <p>影片结尾处卡尔与罗素、道格一起生活的日常空间，呈现了新的意义框架的核心。卡尔为罗素颁发了最高荣誉徽章，并加入了罗素的冒险小队，这一空间互动象征着卡尔彻底融入新的主体间关系中。公园长椅上的场景更是对开篇场景的呼应与重构：开篇是卡尔与艾丽在长椅上的封闭互动，代表着依赖过往的幻象空间；结尾是卡尔、罗素、道格在长椅上的开放互动，代表着以主体间联结为核心的新的空间意义。这一空间场景的对比，呈现了卡尔主体状态的转变——从封闭的"二人空间"走向开放的"主体间空间"。</p>
+                <p>从空间符号解读的视角来看，卡尔的新家、公园等日常空间，取代了老房子、飞屋成为新的意义载体。这些空间不再承载完美幻象，而是承载真实的情感联结。它们是开放的、流动的，允许不同主体的介入与互动，这也正是新的象征界意义框架的核心特质：意义不再通过固定的空间符号缝合，而是通过主体间的互动动态生成。从动画文本与理论的互动来看，卡尔的空间符号意义重构与主体成长，也柔化了拉康后期理论的冷峻性。拉康理论强调实在界的创伤性与象征界的缺失性，而影片通过卡尔的主体间空间互动，呈现了实在界的创伤在推动主体构建出更开放、更具温度的意义框架。</p>
+                <h4>第六章 结论与反思</h4>
+                <p>欲望是人的本质，是精神分析的核心关切，更是电影的永恒母题。本文以拉康后期理论为核心框架，通过对《飞屋环游记》核心空间符号的文本细读，梳理了卡尔主体成长的完整心理路径。影片通过老房子、飞屋、仙境瀑布等核心空间符号的演变，具象化呈现了拉康的想象界幻象建构，实在界创伤介入与象征界意义重构的主体成长路径。老房子与飞屋的初始空间对应想象界的幻象依赖与象征界的缝合点固定；仙境瀑布的幻象破灭与《冒险手册》的真相呈现对应实在界的创伤介入；飞屋的放弃与新的主体间空间互动对应象征界的意义重构。</p>
+                <p>但本文仍存在不足之处，本文研究对象仅聚焦于《飞屋环游记》一部动画电影，结论的普适性仍需更多不同风格、不同文化背景的动画文本进行验证；本文对动画技术与空间符号心理内涵的关联探讨不足，未能充分揭示技术如何强化空间符号的心理表达。未来的研究可结合动画技术分析，探讨3D动画如何强化空间符号的幻象性与真实感，丰富理论与技术结合的研究维度；亦可引入实证研究方法，通过问卷调查、深度访谈等方式，收集观众的观影体验数据，分析不同年龄、性别、文化背景的观众对影片空间符号与主体成长逻辑的解读差异，为动画创作与文化传播提供更精准的参考。</p>
+            </div></div>
+        </div>
+
+        <!-- Paper 7: 进城随迁务农老年人的微短剧观影习惯调查 -->
+        <div class="thesis-card fade-in">
+            <div class="thesis-header" onclick="toggleThesis(this)">
+                <div class="thesis-header-left">
+                    <div class="thesis-badge" style="background:#059669;">媒介受众研究</div>
+                    <h3 class="thesis-title">进城随迁务农老年人的微短剧观影习惯调查——以亲属与邻里社交圈为对象</h3>
+                    <div class="thesis-meta">罗萨 · 哈贝马斯 · 2025</div>
+                </div>
+                <span class="thesis-toggle">▾</span>
+            </div>
+            <div class="thesis-body"><div class="thesis-body-inner">
+                <hr class="thesis-divider">
+                <h4>摘要</h4>
+                <p>本文聚焦随子女迁入城市的老年务农长辈，通过对其亲属与邻里圈层的访谈与观察，旨在理解该群体为何普遍偏好观看网络微短剧，而非传统电影。该群体因常年劳作，普遍患有慢性疼痛，难以长时间专注或久坐，传统电影的观影要求与之形成直接冲突。微短剧每集时长短暂，且播放模式简单流畅，恰好适应了其碎片化的生活节奏与受限的身体状态。同时，进城随迁务农老年人群体学历较低，微短剧平台极简的操作设计，如打开即自动播放，大幅降低了他们的使用门槛。微短剧不仅是一种娱乐消遣，更在他们的社会生活中扮演着复杂角色。剧中熟悉的乡土题材与方言对白，唤起了他们的情感共鸣，成为一种精神慰藉。在陌生的城市环境中，共同观看和讨论剧情，也成为他们与同辈邻里建立联系、缓解孤独感的重要社交方式。对这一现象的调查与理解，或许会有助于我们更全面地认识数字时代老年群体的真实处境与内在需求。</p>
+                <h4>关键词</h4>
+                <div class="thesis-keywords">
+                    <span class="thesis-keyword">微短剧</span><span class="thesis-keyword">随迁老年人</span>
+                    <span class="thesis-keyword">媒介适配</span><span class="thesis-keyword">数字鸿沟</span>
+                    <span class="thesis-keyword">情动社交</span><span class="thesis-keyword">下沉市场</span>
+                </div>
+                <h4>第一章 绪论</h4>
+                <h4>第一节 研究背景与意义</h4>
+                <p>艾瑞咨询2024年调研数据显示，微短剧用户中40—59岁占比37.3%，60岁及以上占比12.1%，短剧中老年用户占比近半，可见其具有助推老年频道产业的新质生产力。但网络微短剧在为老年人带来数字幸福的同时也暗藏隐患。《2024老年群体网络防沉迷调查报告》表明，54.05%的老年人每天花1—2小时看短剧，15.68%常忍不住一次性看完所有集数，47.57%有时会如此。随着智能手机在城乡结合部普及，老年人成为微短剧消费主力群体，且该群体均为日常可接触的祖父辈、村口邻里。当前，我国数字化与人口老龄化并存，新的传播业态和各类视听形态相继涌现，微短剧脱颖而出，成为下一个风口。</p>
+                <p>微短剧进军影视圈，凭借短平快的突出特点赢得众多群体青睐，其中不乏老年群体。随着城镇化推进，大量老年务农长辈随子女进城定居，该群体均为大家日常可接触的随迁亲属、社区邻里。这类长辈面临双重困境：一是生活断层：务农生涯结束后，进城后社交圈狭窄，多数仅认识子女家人及少数同乡邻里，低学历导致融入城市困难；二是健康困扰：近七成受访者因常年务农积劳患上高血压、关节炎等慢性病，久坐、久视易引发不适，难以集中精力观看长时长内容。电影因时长、剧情门槛被排斥，而微短剧的轻量化特征恰好适配其需求。本研究即试图阐明微短剧如何成为该群体缓解病痛无聊、填补社交空虚的关键媒介。</p>
+                <h4>第二节 研究思路与方法</h4>
+                <p>本研究采用亲属与社区邻里相结合的方式，最终确定11名有效调研对象，样本结构覆盖进城随迁务农老年人的核心群体特征，具体选取逻辑如下：其一，群体属性聚焦，所有样本均为务农出身随子女进城的老年群体，定居城市时间1—8年，涵盖刚进城适应期与长期定居期两个关键阶段；其二，人口特征适配，年龄分布为60—75岁，符合老年群体的界定标准，学历结构以小学及以下为主（9人，占比81%），初中学历2人（占比19%）；其三，健康状况适配，76%的样本患有高血压、关节炎等劳作积累型慢性病，需长期服药或理疗。</p>
+                <p>结合进城随迁务农老年人的生活场景与生理特征，研究采用多方法协同的场景化调研策略。首先是场景化深度访谈法，调查根据老人的生活轨迹嵌入家庭、生产相关两类核心场景：家庭场景访谈聚焦长辈家中沙发、阳台等舒适空间，考虑到其慢性病导致的久坐受限问题，每次访谈时长控制为30分钟。其中对2名核心亲属样本实施3轮追踪访谈，动态捕捉观影行为的稳定性与变化性。其次是参与式观察法。调查随迁务农老人日常观影场景观察，记录商铺守店、服药间隙、睡觉之前、买菜路上等碎片化时段的观影行为；其二为健康关联行为观察，专门调查老年人是否有因疼痛暂停观影、调整坐姿等健康相关行为，探究健康状况与观影习惯是否有数据关联。</p>
+                <h4>第二章 进城随迁务农老年人微短剧观影行为分析</h4>
+                <p>"进城随迁务农老年人"指因子女在城镇定居而离开原籍乡村，随子女迁入城市生活，且自身具有长期务农经历的老年群体。其核心特征表现生命历程由乡村转向城市，社会身份从生产者转变为随迁家属；以及认知结构与生活习惯仍带有浓厚的乡土烙印，与城市文化及现代媒介环境存在一定距离；还有普遍面临因城乡迁移产生的社交断层与因长期劳作积累的身体健康问题。"微短剧"则是依托移动互联网与短视频平台，以竖屏为主要形式、单集时长通常在数秒至数分钟、具备连续剧情结构的视听内容形态。</p>
+                <p>基于对随迁亲属及社区邻里的问卷调查（有效样本量N=11）与半结构化深度访谈（典型案例2个），本研究预备从观影频率与时长、媒介选择与操作、观影场景与社交三个核心维度，梳理进城随迁务农老年人的影视接受行为特征，其差异化选择逻辑与群体特质呈现高度适配性。进城随迁务农老年人的观影行为呈现鲜明的微短剧主导特征，且时长分配与群体生理条件、生活节奏深度绑定。调研数据显示，76%-85%的受访者每日观看微短剧，核心时长集中于1-2小时，且呈现显著的碎片化特征。与之形成强烈对比的是电影接受度的严重不足，仅2位受访者有偶尔观影行为，且观影过程均经常存在中断现象，观看时长普遍不超过30分钟。这种差异本质是行为与生理、经验的适配性差异。老年务农群体普遍存在关节炎、腰肌劳损等劳作积累的慢性病，久坐能力受限，如受访者王先生就表示"短片子刚好能歇会儿，电影看到一半就疼得坐不住"，微短剧的短时性与可中断性，恰好规避了这一生理局限。</p>
+                <p>进城随迁务农老年人的媒介选择呈现硬件低成本化、操作极简主义的鲜明特征，智能手机成为绝对主导载体。调研显示，92%-96%的受访者以智能手机为主要观影设备，其中绝大多数为子女淘汰的千元内机型或比较便宜的国产智能手机，硬件配置的经济性与实用性形成核心选择逻辑。操作层面，"低门槛"也成为微短剧与这一老年群体的关键适配点：本次调查的全部11位受访者都高度依赖西瓜视频、红果短剧等app的"自动播放"功能，打开微短剧APP后仅需初始操作即可实现内容持续流转，本次调查一半以上的受访者都处于完全文盲的状态，平时对智能手机的操作也非常局限，这些短剧app不用搜索，打开直接播放的模式，和传统的爱奇艺、优酷、腾讯等视频平台先给一个推荐页面再自己选择点击哪个电影观看的模式完全不同，微短剧app巧妙规避了搜索、点播等复杂操作对数字素养的要求，这正是以往的智能手机app最困扰进城随迁务农老年人这类低学历群体的问题。</p>
+                <p>更进一步调查后可以发现，这种简单的点开就能看的app操作也方便了进城随迁务农老年人的特殊健康状况。如糖尿病患者张阿姨需要在看短剧的同时频繁起身倒水，红果短剧和西瓜视频app的自动播放功能使其可随时暂停、回归后无缝续看，张阿姨在访谈中表示"现在这种短剧就是不用费劲找之前看到哪了，中途去做点什么事情，回来就能看，连暂停都不用按，直接把手机锁屏自动暂停了"，这一短剧的新兴属性也精准体现微短剧的媒介功能与进城随迁务农老年人的生理甚至病理需求的适配性。相比之下，电影播放无论是智能电视端还是手机端，均需涉及选片、调整进度等多步操作，且缺乏自动续播的设计，进一步加剧了老年群体的接受壁垒。</p>
+                <h4>第三章 微短剧主导的下沉市场观影逻辑</h4>
+                <h4>第一节 受众俘获：内容形态与进城随迁务农老人群体的适配</h4>
+                <p>微短剧近年异军突起，日益风靡各大短视频平台，虽然剧情大多荒诞不经、脱离现实，甚至拍摄制作粗制滥造，但其自带的"爽感"特质，却迎合了不少人的心理需求，受众群体从少男少女逐渐扩展至老年群体。随之而来的是平台依靠这波热度和流量，迅速开启"收割"模式，不少老年人稀里糊涂掉进付费陷阱，甚至有老年人连续半年保持每个月6000元的微短剧付费频率，累计充值金额高达4万元。而微短剧受青睐本质便是内容形态与进城随迁务农老人群体的适配：内容上，乡村题材、直白剧情贴合生活认知，方言版解决语言障碍；形式上，5分钟时长适配碎片时间，避免电影的时间限制；操作上，微短剧app的自动播放绕开搜索点播的门槛。本次调查的进城随迁务农老年人群体很多都不识字，只能通过智能手机的语音输入进行搜索，搜索门槛较高。在下沉市场的观影行为中，从认知适配看，微短剧极其丰富的进城题材、方言对白与进城随迁务农老年人低学历、刚进城的认知背景相匹配，比如川渝地区方言的短剧《家里家外》，湖南方言短剧《弄潮》，粤语短剧《一见钟情》，东北方言短剧《东北爱情往事》等等。这些微短剧作品不仅通过方言拉近了与进城随迁务农老年人的距离，而且在故事的题材上都刻意选取与生活较为接近的现实主义故事，使得老年人群体更加易于接受，避免了一些电影情节复杂、语境陌生的障碍。</p>
+                <h4>第二节 场景价值：从个人解乏到集体社交</h4>
+                <p>在老年群体中，网络微短剧成为一种虚拟社交货币，造成短剧社交虚假繁荣和深度数字化孤独。随迁老人进城后面临的核心困境之一是原有的、基于地缘与亲缘的强关系社交网络解体，新的城市社区关系难以建立，形成社交断层。微短剧在此扮演了独特的社交货币和仪式性焦点的角色。在社区商铺、公园角落等半公共空间，共同观看或讨论某一热门微短剧（如《家里家外》），成为他们与同辈邻里、甚至与店主等半熟人之间建立联系的便捷话题。这种围绕剧情的交流——无论是感慨剧中媳妇该不该孝顺，还是议论进城老爹的遭遇——形成了一种剧情社交。它不同于基于深厚情感或利益交换的强连接，而是一种以共同的文化消费体验为基础的弱连接。然而正是这种弱连接，通过日复一日的观看与讨论，被赋予了仪式性。</p>
+                <p>《闪婚老伴是豪门》《闪婚五十岁》《五十岁保姆嫁豪门》……最近，"霸总爱上我"的老年版微短剧不断登上热度榜单，这一现象必须引起重视，因为其反映的是子女对老年人情感需求的忽视。共同追更、同步议论剧情走向，成为进城随迁务农老人一种规律性的日常仪式，有效地对抗了社交孤立感，在陌生的城市环境中构建起一个以共同趣味和认知为边界的、临时的情感共同体。微短剧对于进城随迁务农老人而言，在空间层面它再造了适配其身体节奏的观看时空，赋予其场景主权；在社会层面它创造了基于剧情社交的弱连接仪式，缓解了社交断层；在文化层面它提供了可共鸣的符号文本，协助其进行心理代偿与文化调适。中老年群体短剧成瘾作为数字时代新型行为症候，表现为对短剧内容的高频、持续、非自主性使用，常伴随现实社交退缩与情绪调节依赖。微短剧的场景价值既是他们应对现实困境的避风港，也是他们尝试与新媒体时代及城市生活进行协商、寻找自身位置的演练场。</p>
+                <h4>结论</h4>
+                <p>总体而言，进城随迁务农老年人的微短剧观影行为是城镇化进程、数字媒介发展与群体生命周期特征交织作用的产物，其背后蕴含着复杂的社会适应、情感需求与技术实践逻辑。本研究仅为该领域的初步探索，未来需持续深化研究设计，拓展研究视野，为理解数字时代老年群体的媒介实践与生活质量提升提供更全面、深入的学术参照，助力适老化社会建设与数字包容目标的实现。新型媒介应是帮助进城随迁务农老年人融入城市、乐享晚年的桥梁，而非割裂其现实联结、加剧身心负担的枷锁。这需要政府、社区、家庭、平台多方协同发力，让这一群体在数智时代既能通过微短剧获得情感慰藉，也能在现实中重建归属感，真正实现城市生活的身心适配。</p>
+                <p>本研究虽聚焦进城随迁务农老年人的微短剧观影实践，通过质性研究方法揭示了群体观影行为的核心特征与适配逻辑，但在研究设计与实施过程中仍存在明显局限，需在后续研究中加以完善。首先是样本选取的局限性：本次调研对象集中于赣州这一单一城市的城乡结合部社区，且核心访谈对象多为研究者本人亲属及其熟人社交圈中的邻里群体，样本来源具有较强的亲缘关联性与地域集中性，难以覆盖不同规模城市、不同迁移时长、不同乡村原籍地域的进城老年务农群体，导致研究结论的普适性与外部效度受限。其次是研究方法的局限性：本研究以半结构化访谈与参与式观察为主，缺乏量化数据的支撑，难以精准呈现各类影响因素的作用权重；同时因调研对象多为亲属及熟人，可能存在访谈回应的迎合性偏差，影响研究结论的客观性。</p>
+                <p>随着观剧市场适老化，老年人沉迷网络微短剧成为社会新风气。根据CNNIC第54次《中国互联网络发展状况统计报告》所示，截至2024年6月，我国新增网民742万人，50～59岁、60岁及以上群体分别占新增网民的15.2%和20.8%，老年群体正在成为新增网民的重要来源。同时，《中国互联网络发展状况统计报告》还显示截至2024年6月，微短剧用户规模持续繁荣，占网民整体的52.4%，其中46岁以上的中老年群体用户占比就达到了37.3%，其快手日人均观剧时长更是达到了2.04个小时，这些数据充分彰显了老年用户在网络微短剧市场的强大潜力及黏性。随着城镇化浪潮与数字技术的双重推进，随子女进城的老年务农长辈被迫脱离熟悉的乡村熟人社会，在前半生以农事劳作、邻里互助为核心的生活轨迹被打破后，不得不加速适配城市的媒介生存场景。他们将微短剧视为情感寄托与社交纽带，以乡村伦理、家庭温情类内容为核心，构建起一个同频共鸣、情感充盈的线上精神共同体。在这里剧中熟悉的乡土叙事与人际关系，恰好填补了进城后亲缘互动弱化、地缘联结断裂、社缘交往匮乏所造成的情感需求。但也有可能这种看似有效的情感补偿暗藏隐忧——一种自欺式的情感投射亦会逐渐加剧进城随迁务农老年人对现实社交的疏离，使其在无意识中陷入技术裹挟与情感依赖的双重困境。</p>
+            </div></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-section">
+    <div class="section-header fade-in">
+        <span class="section-tag">Contact</span>
+        <h2 class="section-title">联系<span>我</span></h2>
+        <div class="section-line"></div>
+    </div>
+    <div class="contact-info fade-in">
+        <div class="contact-item"><div class="label">电话</div><div class="value">13755808098</div></div>
+        <div class="contact-item"><div class="label">邮箱</div><div class="value"><a href="mailto:lovisa1874@163.com">lovisa1874@163.com</a></div></div>
+        <div class="contact-item"><div class="label">QQ</div><div class="value">604723357</div></div>
+        <div class="contact-item"><div class="label">所在地</div><div class="value">上海</div></div>
+    </div>
+</section>
+
+<footer><p>© 2026 廖万如 Lovisa ｜ All Rights Reserved</p></footer>
+
+<div class="video-modal" id="videoModal">
+    <div class="video-modal-inner">
+        <div class="video-modal-title" id="modalTitle"></div>
+        <button class="video-modal-close" onclick="closeVideoModal()">×</button>
+        <video id="modalVideo" controls></video>
+    </div>
+</div>
+
+<div class="video-modal" id="imageModal">
+    <div class="video-modal-inner" style="max-width:900px;">
+        <div class="video-modal-title" id="imageModalTitle"></div>
+        <button class="video-modal-close" onclick="closeImageModal()">×</button>
+        <img id="imageModalImg" src="" alt="" style="max-width:100%;border-radius:12px;">
+    </div>
+</div>
+
+<script>
+    // Theme toggle
+    function toggleTheme() {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme');
+        const next = current === 'light' ? 'dark' : 'light';
+        if (next === 'dark') {
+            html.removeAttribute('data-theme');
+        } else {
+            html.setAttribute('data-theme', 'light');
+        }
+        localStorage.setItem('portfolio-theme', next);
+    }
+    (function() {
+        const saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    })();
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    const sections = document.querySelectorAll('section, .hero');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+        navLinks.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === '#' + current); });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Work cards staggered entrance animation
+    const workObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                const cards = document.querySelectorAll('.work-card');
+                cards.forEach((card, i) => {
+                    setTimeout(() => card.classList.add('visible'), i * 80);
+                });
+                workObserver.disconnect();
+            }
+        });
+    }, { threshold: 0.05 });
+    const worksGrid = document.getElementById('worksGrid');
+    if (worksGrid) workObserver.observe(worksGrid);
+
+    // Filter with animation
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('.work-card');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const f = btn.dataset.filter;
+            workCards.forEach((card, i) => {
+                const cat = card.dataset.category;
+                const show = f === 'all' || cat.split(' ').includes(f);
+                if (show) {
+                    card.style.display = '';
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateX(-20px)';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateX(0)';
+                    }, i * 60);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateX(20px)';
+                    setTimeout(() => { card.style.display = 'none'; }, 300);
+                }
+            });
+        });
+    });
+
+    function toggleThesis(header) {
+        const card = header.parentElement;
+        card.classList.toggle('open');
+    }
+
+    function openVideoModal(src, title) {
+        const modal = document.getElementById('videoModal');
+        const video = document.getElementById('modalVideo');
+        document.getElementById('modalTitle').textContent = title;
+        video.src = src;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        video.play();
+    }
+    function closeVideoModal() {
+        const video = document.getElementById('modalVideo');
+        video.pause(); video.src = '';
+        document.getElementById('videoModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    document.getElementById('videoModal').addEventListener('click', e => { if (e.target.id === 'videoModal') closeVideoModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeVideoModal(); closeImageModal(); } });
+
+    function openImageModal(src, title) {
+        const modal = document.getElementById('imageModal');
+        document.getElementById('imageModalTitle').textContent = title;
+        document.getElementById('imageModalImg').src = src;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeImageModal() {
+        const modal = document.getElementById('imageModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    document.getElementById('imageModal').addEventListener('click', e => { if (e.target.id === 'imageModal') closeImageModal(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导航 · 廖万如</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-card: rgba(18, 18, 42, 0.85);
+            --text-primary: #e8e8f0;
+            --text-secondary: #b0b0c8;
+            --text-muted: #6a6a8a;
+            --accent: #8b5cf6;
+            --accent-light: #a78bfa;
+            --accent-soft: rgba(139, 92, 246, 0.12);
+            --accent-border: rgba(139, 92, 246, 0.25);
+            --gradient-3: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            --border: rgba(139, 92, 246, 0.1);
+            --orb-opacity: 0.15;
+        }
+        [data-theme="light"] {
+            --bg-primary: #f7f7f8;
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a6a;
+            --text-muted: #8888a8;
+            --accent: #7c3aed;
+            --accent-light: #8b5cf6;
+            --accent-soft: rgba(124, 58, 237, 0.08);
+            --accent-border: rgba(124, 58, 237, 0.15);
+            --gradient-3: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+            --border: rgba(124, 58, 237, 0.08);
+            --orb-opacity: 0.08;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+        body::before, body::after {
+            content: ''; position: fixed; border-radius: 50%; pointer-events: none;
+            filter: blur(120px); opacity: var(--orb-opacity); z-index: 0;
+            transition: opacity 0.4s ease;
+        }
+        body::before {
+            width: 600px; height: 600px; top: -200px; left: -100px;
+            background: radial-gradient(circle, #8b5cf6, transparent 70%);
+        }
+        body::after {
+            width: 500px; height: 500px; bottom: -150px; right: -100px;
+            background: radial-gradient(circle, #ec4899, transparent 70%);
+        }
+
+        .nav-page {
+            position: relative; z-index: 1; text-align: center;
+            padding: 2rem; max-width: 700px; width: 100%;
+        }
+        .nav-page-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700; letter-spacing: 6px;
+            background: var(--gradient-3);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .nav-page-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem; font-style: italic;
+            color: var(--text-muted); margin-bottom: 3rem;
+            letter-spacing: 2px;
+        }
+        .nav-page-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem; margin-bottom: 2rem;
+        }
+        .nav-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            transition: all 0.35s ease;
+            display: flex; flex-direction: column; align-items: center;
+            position: relative; overflow: hidden;
+        }
+        .nav-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: var(--gradient-3); opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .nav-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-border);
+            box-shadow: 0 8px 32px rgba(139,92,246,0.15);
+        }
+        .nav-card:hover::before { opacity: 1; }
+        .nav-card-icon {
+            font-size: 2rem; margin-bottom: 0.8rem;
+            width: 56px; height: 56px; border-radius: 14px;
+            background: var(--accent-soft); display: flex;
+            align-items: center; justify-content: center;
+        }
+        .nav-card-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.15rem; font-weight: 600;
+            color: var(--text-primary); margin-bottom: 0.4rem;
+        }
+        .nav-card-desc {
+            font-size: 0.78rem; color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .nav-page-footer {
+            margin-top: 2.5rem;
+            display: flex; justify-content: center; align-items: center; gap: 1.5rem;
+        }
+        .theme-toggle {
+            background: none; border: 1px solid var(--border); cursor: pointer;
+            width: 40px; height: 40px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; padding: 0;
+            transition: all 0.3s; color: var(--text-muted); font-size: 1.1rem;
+        }
+        .theme-toggle:hover { border-color: var(--accent); color: var(--accent-light); background: var(--accent-soft); }
+        [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+        [data-theme="light"] .theme-toggle .icon-sun { display: inline; }
+        :root .theme-toggle .icon-sun { display: none; }
+        :root .theme-toggle .icon-moon { display: inline; }
+
+        .back-link {
+            color: var(--text-muted); text-decoration: none; font-size: 0.82rem;
+            letter-spacing: 1px; transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--accent-light); }
+
+        @media (max-width: 600px) {
+            .nav-page-grid { grid-template-columns: 1fr; }
+            .nav-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-page">
+        <div class="nav-page-logo">LOVISA</div>
+        <div class="nav-page-subtitle">Film · Design · Digital Narrative</div>
+
+        <div class="nav-page-grid">
+            <a href="index.html#hero" class="nav-card">
+                <div class="nav-card-icon">✦</div>
+                <div class="nav-card-title">首页</div>
+                <div class="nav-card-desc">个人简介与核心数据</div>
+            </a>
+            <a href="index.html#resume" class="nav-card">
+                <div class="nav-card-icon">📋</div>
+                <div class="nav-card-title">简历</div>
+                <div class="nav-card-desc">教育背景 · 工作经历 · 技能 · 荣誉</div>
+            </a>
+            <a href="index.html#works" class="nav-card">
+                <div class="nav-card-icon">🎬</div>
+                <div class="nav-card-title">影像作品</div>
+                <div class="nav-card-desc">导演 · 制片 · 广告</div>
+            </a>
+            <a href="index.html#thesis" class="nav-card">
+                <div class="nav-card-icon">📝</div>
+                <div class="nav-card-title">学术论文</div>
+                <div class="nav-card-desc">7篇论文全文 · 可展开阅读</div>
+            </a>
+            <a href="index.html#contact" class="nav-card">
+                <div class="nav-card-icon">✉️</div>
+                <div class="nav-card-title">联系方式</div>
+                <div class="nav-card-desc">电话 · 邮箱 · QQ</div>
+            </a>
+        </div>
+
+        <div class="nav-page-footer">
+            <a href="index.html" class="back-link">← 进入作品集</a>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+                <span class="icon-moon">🌙</span>
+                <span class="icon-sun">☀️</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            if (next === 'dark') {
+                html.removeAttribute('data-theme');
+            } else {
+                html.setAttribute('data-theme', 'light');
+            }
+            localStorage.setItem('portfolio-theme', next);
+        }
+        (function() {
+            const saved = localStorage.getItem('portfolio-theme');
+            if (saved === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+</body>
+</html>
