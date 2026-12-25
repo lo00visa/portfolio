@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovisa Liao — Film & AI Video</title>
+<meta name="description" content="廖万如，AI 视频内容与多模态数据。Sand.ai、美团 LongCat、阶跃星辰、Plaud.AI。">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root {
+    --bg: #0b0b0c; --bg-2: #121213; --ink: #ece8e1; --ink-2: #a9a49b; --ink-3: #6d6a65;
+    --line: rgba(236,232,225,.1); --gold: #c9a36a;
+    --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+    --latin: "Didot", "Bodoni 72", "Playfair Display", "Times New Roman", serif;
+    --mono: "SF Mono", "Menlo", monospace;
+    --ease: cubic-bezier(.22,.61,.24,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px;
+    line-height: 1.8; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  ::selection { background: var(--gold); color: var(--bg); }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  /* film grain + vignette */
+  .grain { position: fixed; inset: -50%; z-index: 100; pointer-events: none; opacity: .09;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1.2s steps(6) infinite; }
+  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)}
+    60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+
+  /* nav */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .8s var(--ease), border-color .8s; border-bottom: 1px solid transparent; }
+  nav.scrolled { background: rgba(11,11,12,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+  .brand { font-family: var(--latin); font-size: 19px; letter-spacing: .04em; font-style: italic; }
+  nav ul { list-style: none; display: flex; gap: 40px; font-size: 13px; letter-spacing: .12em; color: var(--ink-2); }
+  nav ul a { position: relative; transition: color .5s; }
+  nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--ink);
+    transform: scaleX(0); transform-origin: right; transition: transform .7s var(--ease); }
+  nav ul a:hover { color: var(--ink); }
+  nav ul a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* hero: one real still */
+  .hero { position: relative; height: 100vh; min-height: 600px; overflow: hidden; display: flex; align-items: flex-end; }
+  .still { position: absolute; inset: 0; }
+  .still img { height: 100%; object-fit: cover; object-position: 60% 50%; filter: brightness(.72) contrast(1.05);
+    transform: scale(1.08); animation: push 14s var(--ease) forwards; }
+  @keyframes push { to { transform: scale(1); } }
+  .hero::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,11,12,.35) 0%, transparent 25%, transparent 55%, var(--bg) 100%); }
+  .hero .wrap { position: relative; z-index: 2; width: 100%; padding-bottom: 9vh; }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 9vw, 132px); line-height: 1; letter-spacing: .12em; }
+  .hero .sub { margin-top: 28px; font-family: var(--latin); font-style: italic; font-size: 18px; color: var(--ink-2); }
+  .hero .sub span { font-family: var(--sans); font-style: normal; font-size: 13px; letter-spacing: .14em; color: var(--ink-3); margin-left: 28px; }
+  .js .hero .in { opacity: 0; transform: translateY(14px); }
+  .ready .hero .in { opacity: 1; transform: none; transition: opacity 2.2s var(--ease), transform 2.2s var(--ease); }
+  .ready .hero .d2 { transition-delay: .6s; }
+
+  /* scroll reveal */
+  .js .rv { opacity: 0; transform: translateY(36px); transition: opacity 1.6s var(--ease), transform 1.6s var(--ease); }
+  .js .rv.seen { opacity: 1; transform: none; }
+
+  section { padding: 160px 0 120px; }
+  .sec-head { margin-bottom: 64px; }
+  .num { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; color: var(--ink-3); text-transform: uppercase; padding-top: 14px; }
+  .num b { color: var(--gold); font-weight: 400; margin-right: 12px; }
+  .sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.4; max-width: 16em; }
+
+  /* works */
+  .feature { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; margin-bottom: 120px; align-items: end; }
+  .card { display: block; }
+  .card .img { position: relative; overflow: hidden; aspect-ratio: 16/9; background: var(--bg-2); }
+  .card img { height: 100%; object-fit: cover; transform: scale(1.02); filter: grayscale(.4) brightness(.78);
+    transition: transform 2.4s var(--ease), filter 1.4s var(--ease); }
+  .card:hover img { transform: scale(1.09); filter: grayscale(0) brightness(.95); }
+  .card .img::after { content: "PLAY"; position: absolute; left: 20px; bottom: 16px; font-family: var(--mono); font-size: 10px;
+    letter-spacing: .3em; color: var(--ink); opacity: 0; transform: translateY(6px); transition: all 1s var(--ease); }
+  .card:hover .img::after { opacity: .9; transform: none; }
+  .card .t { margin-top: 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .card h4 { font-family: var(--serif); font-weight: 400; font-size: 22px; letter-spacing: .03em; }
+  .card .r { font-size: 12px; letter-spacing: .08em; color: var(--ink-3); white-space: nowrap; }
+  .card .d { font-size: 14px; color: var(--ink-2); margin-top: 12px; }
+  .card .aw { font-size: 13px; color: var(--gold); margin-top: 12px; letter-spacing: .02em; }
+  .feature .card h4 { font-size: 30px; }
+  .feature .card:last-child { margin-bottom: 64px; }
+
+  .filters { display: flex; gap: 36px; margin-bottom: 56px; font-size: 13px; letter-spacing: .12em; }
+  .filters button { font: inherit; letter-spacing: inherit; background: none; border: 0; color: var(--ink-3); cursor: pointer;
+    padding: 4px 0; position: relative; transition: color .6s; }
+  .filters button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: var(--gold);
+    transform: scaleX(0); transition: transform .8s var(--ease); }
+  .filters button:hover { color: var(--ink-2); }
+  .filters button.on { color: var(--ink); }
+  .filters button.on::after { transform: scaleX(1); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 72px 36px; }
+  .grid .card { transition: opacity .9s var(--ease); }
+  .grid .card.fade { opacity: 0; }
+  .grid .card.hide { display: none; }
+
+  /* experience */
+  .xp { display: grid; grid-template-columns: 240px 1fr; gap: 40px; padding: 40px 0; border-top: 1px solid var(--line); }
+  .xp .when { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--ink-3); padding-top: 8px; }
+  .xp h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: .02em; }
+  .xp h3 span { font-family: var(--sans); font-size: 14px; color: var(--ink-3); margin-left: 16px; letter-spacing: .06em; }
+  .xp ul { list-style: none; margin-top: 14px; color: var(--ink-2); max-width: 44em; }
+  .xp li { padding-left: 22px; position: relative; margin-top: 8px; }
+  .xp li::before { content: ""; position: absolute; left: 0; top: .9em; width: 10px; height: 1px; background: var(--ink-3); }
+  .xp .more { margin-top: 20px; font-size: 13px; color: var(--ink-3); }
+
+  /* writing */
+  .paper { display: grid; grid-template-columns: 240px 1fr; gap: 40px; padding: 40px 0; border-top: 1px solid var(--line); }
+  .paper .when { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--ink-3); padding-top: 8px; }
+  .paper h3 { font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.55; max-width: 24em; }
+  .paper .src { font-size: 13px; color: var(--gold); margin-top: 8px; letter-spacing: .04em; }
+  .paper details { margin-top: 16px; color: var(--ink-2); font-size: 15px; }
+  .paper summary { cursor: pointer; font-size: 12px; letter-spacing: .2em; color: var(--ink-3); list-style: none; transition: color .5s; }
+  .paper summary:hover { color: var(--ink); }
+  .paper summary::-webkit-details-marker { display: none; }
+  .paper summary::after { content: "  +"; } .paper details[open] summary::after { content: "  −"; }
+  .paper details p { margin-top: 12px; max-width: 40em; animation: fadein 1.2s var(--ease); }
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } }
+
+  /* contact */
+  .contact { padding: 200px 0 120px; text-align: center; }
+  .contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5.2vw, 76px); line-height: 1.3; margin: 32px auto 56px; max-width: 12em; }
+  .contact .mail { font-family: var(--latin); font-style: italic; font-size: clamp(22px, 2.4vw, 32px); position: relative; }
+  .contact .mail::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--gold);
+    transform: scaleX(.3); transition: transform 1.2s var(--ease); }
+  .contact .mail:hover::after { transform: scaleX(1); }
+  footer { padding: 40px 0 56px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--ink-3);
+    display: flex; justify-content: space-between; border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 22px; }
+    nav ul { gap: 20px; letter-spacing: .06em; }
+    .scroll-cue { display: none; }
+    .sec-head, .xp, .paper, .feature { grid-template-columns: 1fr; gap: 12px; }
+    .sec-head { margin-bottom: 56px; }
+    .feature { gap: 56px; margin-bottom: 80px; } .feature .card:last-child { margin-bottom: 0; }
+    .grid { grid-template-columns: 1fr; gap: 56px; }
+    .filters { gap: 22px; flex-wrap: wrap; }
+    section { padding: 110px 0 72px; }
+    .hero .meta { flex-direction: column; gap: 4px; }
+  }
+  @media (min-width: 861px) and (max-width: 1080px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .rv, .js .hero .in, .js .hero h1 .line span { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top">Lovisa Liao</a>
+  <ul>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="index.html">中文</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="still"><img src="thumbnails/鱼刺杀青花絮.jpg" alt=""></div>
+  <div class="wrap">
+    <h1 class="in d1" style="font-family:var(--latin);letter-spacing:.02em">Lovisa Liao</h1>
+    <div class="sub in d2">廖万如<span>FILM · AI VIDEO</span></div>
+  </div>
+</header>
+
+<section id="experience"><div class="wrap">
+  <div class="sec-head rv">
+    <div class="num"><b>01</b>Experience</div>
+  </div>
+
+  <div class="xp rv">
+    <div class="when">2026.04 — 2026.09</div>
+    <div>
+      <h3>Sand.ai<span>AIGC Growth & Model Data</span></h3>
+      <ul><li>Ran paid-feed creative and a matrix of AI-video accounts; built aesthetic evaluation data for the video generation model; closed a video partnership with a women’s hackathon and ran its social accounts as a volunteer.</li></ul>
+    </div>
+  </div>
+  <div class="xp rv">
+    <div class="when">Meituan</div>
+    <div>
+      <h3>LongCat<span>LLM Team</span></h3>
+      <ul><li>Data construction, evaluation and failure analysis for the LongCat models.</li></ul>
+    </div>
+  </div>
+  <div class="xp rv">
+    <div class="when">2026.01 — 2026.03</div>
+    <div>
+      <h3>StepFun<span>Video Model Data</span></h3>
+      <ul><li>Sourced and graded training footage; labeled camera movement, shot size and color.</li></ul>
+    </div>
+  </div>
+  <div class="xp rv">
+    <div class="when">2025.06 — 2025.09</div>
+    <div>
+      <h3>Plaud.AI<span>Creative Team</span></h3>
+      <ul><li>Landing pages, Amazon listings and brand visuals for Plaud Note / NotePin; key visual for Note Pro and App 3.0.</li></ul>
+    </div>
+  </div>
+  <div class="xp rv">
+    <div class="when">2025.03 — 2025.06</div>
+    <div>
+      <h3>TAL Education<span>Social Media Marketing</span></h3>
+      <ul><li>Ran three channels solo: 6,661 leads (159% of target), 543 new enrollments.</li></ul>
+    </div>
+  </div>
+  <div class="xp rv">
+    <div class="when">2023.04 — 2023.09</div>
+    <div>
+      <h3>Avatr<span>Social Media</span></h3>
+      <ul><li>43 product videos and 28 livestreams, averaging 58K views each.</li></ul>
+    </div>
+  </div>
+  <div class="xp rv">
+    <div class="when">Education</div>
+    <div>
+      <h3>Chongqing University<span>MA, Film & Theatre Studies · 2025—2028</span></h3>
+      <h3 style="margin-top:10px">Universidad Complutense de Madrid<span>Exchange, Faculty of Philosophy · 2026.09—2027.02</span></h3>
+      <h3 style="margin-top:10px">Guangxi Arts University<span>BFA, Cinematography · 2021—2025</span></h3>
+    </div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sec-head rv">
+    <div class="num"><b>02</b>Selected Work</div>
+  </div>
+
+  <div class="feature">
+    <a class="card rv" href="https://www.bilibili.com/video/BV1mv9BBHEjf/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/深海.jpg" alt="The Deep" loading="lazy"></div>
+      <div class="t"><h4>The Deep</h4><span class="r">Director · Fully AI-generated</span></div>
+    </a>
+    <a class="card rv" style="transition-delay:.25s" href="https://www.bilibili.com/video/BV14Y9BBXEq6/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/plaud_coffee.jpg" alt="Plaud Coffee" loading="lazy"></div>
+      <div class="t"><h4>Plaud Coffee</h4><span class="r">Director / DP / Editor</span></div>
+    </a>
+  </div>
+
+  <div class="filters rv" role="tablist">
+    <button class="on" data-f="all">All</button>
+    <button data-f="director">Directing</button>
+    <button data-f="production">Production</button>
+    <button data-f="brand">Brand & Design</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <a class="card rv" data-c="director">
+      <div class="img" style="display:flex;align-items:center;justify-content:center;background:#18171a"><span style="font-family:var(--latin);font-style:italic;font-size:28px;color:var(--ink-2)">Around the Corner</span></div>
+      <div class="t"><h4>Around the Corner</h4><span class="r">Assistant Director</span></div>
+      <div class="aw">Nominee, LA International Art Film Fest 2026</div>
+    </a>
+    <a class="card rv" data-c="director" href="https://www.bilibili.com/video/BV1QK9zBFEse/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/今夜还吹着风.jpg" alt="" loading="lazy"></div>
+      <div class="t"><h4>The Wind Still Blows Tonight</h4><span class="r">Director</span></div>
+      <div class="aw">Selected, Pingyao International Photography Festival 2024</div>
+    </a>
+    <a class="card rv" data-c="production" href="https://www.bilibili.com/video/BV1XP9zBhE8o/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/鱼刺杀青花絮.jpg" alt="" loading="lazy"></div>
+      <div class="t"><h4>Fish Bone</h4><span class="r">Production Asst. · Feature</span></div>
+      <div class="aw">Nominee, Asian New Talent Award, Shanghai IFF · FIRST Film Festival</div>
+    </a>
+    <a class="card rv" data-c="director" href="https://www.bilibili.com/video/BV1mS8Xz9EuR/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/故事开始以前_bilibili.jpg" alt="" loading="lazy"></div>
+      <div class="t"><h4>Before the Story</h4><span class="r">Director · Thesis Film</span></div>
+    </a>
+    <a class="card rv" data-c="production" href="https://www.bilibili.com/video/BV1TY9BBXE6a/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/曼婷.jpg" alt="" loading="lazy"></div>
+      <div class="t"><h4>Manting</h4><span class="r">Production Asst.</span></div>
+      <div class="aw">Selected, Palm Springs ShortFest & HollyShorts 2024</div>
+    </a>
+    <a class="card rv" data-c="director" href="https://www.bilibili.com/video/BV1GZ421q7ij/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/失能.jpg" alt="" loading="lazy"></div>
+      <div class="t"><h4>Disability</h4><span class="r">Assistant Director</span></div>
+      <div class="aw">Quarter-finalist, Vancouver International Film Festival 2023</div>
+    </a>
+    <a class="card rv" data-c="director" href="https://www.bilibili.com/video/BV1b39zBoE1f/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/笑在生长.jpg" alt="" loading="lazy"></div>
+      <div class="t"><h4>Growing Laughter</h4><span class="r">Director · Documentary</span></div>
+    </a>
+    <a class="card rv" data-c="production" href="https://www.bilibili.com/video/BV1mY9BBXEvK/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/红联映粤.jpg" alt="" loading="lazy"></div>
+      <div class="t"><h4>Red Couplets</h4><span class="r">Producer · Documentary</span></div>
+      <div class="aw">Selected, Silk Road Youth International Photography Exhibition 2024</div>
+    </a>
+    <a class="card rv" data-c="brand" href="https://www.bilibili.com/video/BV1MY9BB9EVk/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/德芙广告.jpg" alt="" loading="lazy"></div>
+      <div class="t"><h4>Dove “Her Academy”</h4><span class="r">Location Manager · Commercial</span></div>
+    </a>
+    <a class="card rv" data-c="brand" href="https://lo00visa.github.io/dreamtale/" target="_blank" rel="noopener">
+      <div class="img"><img src="thumbnails/design-portfolio-dark.png" alt="" loading="lazy"></div>
+      <div class="t"><h4>Dream Archive</h4><span class="r">Design & Front-end</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section id="writing"><div class="wrap">
+  <div class="sec-head rv">
+    <div class="num"><b>03</b>Writing</div>
+  </div>
+  <div class="paper rv">
+    <div class="when">MA Thesis · ongoing</div>
+    <div>
+      <h3>Immersion, Entrapment and Summoning: The Perception of “Fūdo” in Southeast Asian Folk Horror Cinema, 2013–2024</h3>
+      <div class="src">Chongqing University · proposal Dec 2026</div>
+      <details><summary>ABSTRACT</summary><p>Codes 426 sequences across eleven Thai and Indonesian folk horror films to show how water, fog, wells and electric light shape the viewer’s bodily perception.</p></details>
+    </div>
+  </div>
+  <div class="paper rv">
+    <div class="when">2026 · AI & Image</div>
+    <div>
+      <h3>The Absent Past, the Generated Present: Evidence and Narrative in AI-Reconstructed Documentary Sequences</h3>
+      <div class="src">Selected, Sichuan Art Communication Society Annual Conference 2026</div>
+      <details><summary>ABSTRACT</summary><p>Separates evidenced fact, inference and expressive fill-in in AI-reconstructed history documentaries, and asks how a generated image’s truth claim should match its sources.</p></details>
+    </div>
+  </div>
+  <div class="paper rv">
+    <div class="when">2026 · AI & Image</div>
+    <div>
+      <h3>Generating Historical Images and Exercising Aesthetic Judgment in Human–AI Collaboration: The AI Short Film Deep Sea</h3>
+      <div class="src">Presented, 2nd Digital-Intelligent Film Creation Forum, Chongqing University</div>
+      <details><summary>ABSTRACT</summary><p>A practitioner’s close reading of my own AI short: where generated footage gains narrative function, and where the creator’s judgment actually happens.</p></details>
+    </div>
+  </div>
+  <div class="paper rv">
+    <div class="when">2026 · AI & Image</div>
+    <div>
+      <h3>From Visual Evidence to Historical Claims: Interpretation and Form in AI-Reconstructed Documentaries</h3>
+      <div class="src">Forum submission</div>
+      <details><summary>ABSTRACT</summary><p>Drawing on Bazin, Gunning and Heidegger: a generated image can be more specific than the evidence behind it.</p></details>
+    </div>
+  </div>
+  <div class="paper rv">
+    <div class="when">2026 · AI & Image</div>
+    <div>
+      <h3>Why Escape Fails: Space, Expectation and Aesthetic Disagreement in AI Horror Shorts</h3>
+      <div class="src">Working paper</div>
+      <details><summary>ABSTRACT</summary><p>Using Lights Out, The Backrooms and Another, separates spatial anomaly, production source and viewer interpretation: strangeness alone is not fear.</p></details>
+    </div>
+  </div>
+  <div class="paper rv">
+    <div class="when">2026 · Games</div>
+    <div>
+      <h3>The Eye in the Flesh Wall: Interfacing the Gaze in Little Nightmares</h3>
+      <div class="src">Working paper</div>
+      <details><summary>ABSTRACT</summary><p>Proposes “the interfaced gaze”: how a horror game uses HUD, camera and space to make players feel their viewpoint is not their own.</p></details>
+    </div>
+  </div>
+  <div class="paper rv">
+    <div class="when">2025 · First author</div>
+    <div>
+      <h3>How Digital Technology Reshapes Film Reception: An Affect-Theory Reading</h3>
+      <div class="src">First Prize, 4th Guangxi Higher Education Reform Forum</div>
+      <details><summary>ABSTRACT</summary><p>Argues that AI generation, algorithmic feeds and immersive viewing shift spectatorship from decoding meaning to bodily affect.</p></details>
+    </div>
+  </div>
+  <div class="paper rv">
+    <div class="when">2025</div>
+    <div>
+      <h3>The Unknown Caller’s Gaze: Žižek and Thai Horror Cinema</h3>
+      <div class="src">Psychoanalytic film theory</div>
+      <details><summary>ABSTRACT</summary><p>Reads the phone call in Thai horror through Žižek: the ring summons, and the unseen caller becomes a gaze that cannot be located.</p></details>
+    </div>
+  </div>
+  <div class="paper rv">
+    <div class="when">2025</div>
+    <div>
+      <h3>From “Model” to Yūgen: Hamaguchi Ryūsuke’s Method of Reading-Through</h3>
+      <div class="src">Performance aesthetics</div>
+      <details><summary>ABSTRACT</summary><p>Traces Hamaguchi’s rehearsal method in Happy Hour back to Bresson’s “models” and the aesthetics of yūgen.</p></details>
+    </div>
+  </div>
+  <div class="paper rv">
+    <div class="when">2025</div>
+    <div>
+      <h3>Fantasy, the Real and the Subject: Lacan and the Spaces of Up</h3>
+      <div class="src">Psychoanalytic film theory</div>
+      <details><summary>ABSTRACT</summary><p>Maps the old house, the flying house and Paradise Falls onto Lacan’s three registers to trace Carl’s path from fantasy to a rebuilt self.</p></details>
+    </div>
+  </div>
+  <div class="paper rv">
+    <div class="when">2025 · Co-author</div>
+    <div>
+      <h3>Affective Economy and Fan Remix: How Chinese Film IP Works with Fan Creators — The Legend of Hei</h3>
+      <div class="src">Research design · team of three</div>
+      <details><summary>ABSTRACT</summary><p>Surveys, interviews and content coding on how studios and fan creators move from participation to collaboration around an IP.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="num rv" style="padding:0"><b>04</b>Contact</div>
+  <h2 class="rv" style="font-family:var(--latin);font-style:italic">Say hello.</h2>
+  <a class="mail rv" href="mailto:lovisa1874@163.com">lovisa1874@163.com</a>
+  <p class="rv" style="margin-top:40px;font-size:13px;letter-spacing:.12em;color:var(--ink-3)">AVAILABLE FROM FEB 2027</p>
+</div></section>
+
+<div class="wrap"><footer><span>© 2026 LIAO WANRU</span><a href="#top">BACK TO TOP ↑</a></footer></div>
+
+<script>
+  // intro
+  requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('ready'), 120));
+
+  // nav state
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+  // scroll reveal, staggered per batch
+  const io = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      if (!e.target.style.transitionDelay) e.target.style.transitionDelay = (i * 0.14) + 's';
+      e.target.classList.add('seen'); io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // filters: fade out, swap, fade in
+  const cards = [...document.querySelectorAll('#grid .card')];
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    cards.forEach(c => c.classList.add('fade'));
+    setTimeout(() => {
+      cards.forEach(c => { c.classList.toggle('hide', f !== 'all' && c.dataset.c !== f); c.style.transitionDelay = '0s'; });
+      requestAnimationFrame(() => cards.forEach(c => c.classList.remove('fade')));
+    }, 600);
+  }));
+</script>
+</body>
+</html>
