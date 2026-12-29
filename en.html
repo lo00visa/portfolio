@@ -61,6 +61,12 @@ section{padding-top:180px}
 .work p{color:var(--ink2)}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;border-top:1px solid var(--rule);padding-top:14px}
 .nums b{display:block;font-weight:400;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.nums span{font-size:12px;color:var(--ink2)}
+.gm .img{aspect-ratio:16/9}
+.gl{row-gap:56px}.gl a,.gl>div{grid-column:span 4;display:block}
+.gl .img{aspect-ratio:16/9;overflow:hidden;background:#ddd8cf}.gl img{height:100%;object-fit:cover;transition:transform 1.2s var(--e)}.gl a:hover img{transform:scale(1.02)}
+.gl h3{font-weight:500;font-size:17px;line-height:1.45;margin:14px 0 6px}.gl p{font-size:14px;color:var(--ink2);line-height:1.65}
+.gl .more{margin-top:14px}
+.gn{margin-top:56px}.gn p{grid-column:4/13;font-size:13px;color:var(--ink2)}
 .more{display:inline-block;margin-top:24px;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:2px}
 
 .aw{row-gap:56px}
@@ -100,7 +106,7 @@ nav ul{gap:16px}nav ul li:not(:nth-child(2)):not(:last-child){display:none}
 .still{margin-top:64px}.still .img{aspect-ratio:4/3}
 section{padding-top:110px}.sh{margin-bottom:36px}
 .cloud{height:440px}.row p{margin-top:8px}.row .o{margin-top:4px}
-.edu ul{grid-template-columns:1fr}.aw figure{grid-column:span 6}.work{margin-bottom:72px}
+.edu ul{grid-template-columns:1fr}.aw figure{grid-column:span 6}.gl a{grid-column:1/13}.gl{row-gap:40px}.gn p{grid-column:1/13}.work{margin-bottom:72px}
 .pp .x{display:none}.pp .tt{margin-top:2px}
 footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;text-align:left}
 }
@@ -108,7 +114,7 @@ footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;te
 </style>
 </head>
 <body>
-<nav><div class="w g"><a class="b" href="#top">Lovisa Liao</a><ul><li><a href="#experience">Experience</a></li><li><a href="#ai">AI Work</a></li><li><a href="#awards">Awards</a></li><li><a href="#writing">Writing</a></li><li><a href="Lovisa-Liao-Resume.pdf" download>Résumé ↓</a></li><li><a href="#contact">Contact</a> &nbsp;/&nbsp; <a href="index.html">中文</a></li></ul></div></nav>
+<nav><div class="w g"><a class="b" href="#top">Lovisa Liao</a><ul><li><a href="#experience">Experience</a></li><li><a href="#games">AI Games</a></li><li><a href="#ai">AI Video</a></li><li><a href="#awards">Awards</a></li><li><a href="#writing">Writing</a></li><li><a href="Lovisa-Liao-Resume.pdf" download>Résumé ↓</a></li><li><a href="#contact">Contact</a> &nbsp;/&nbsp; <a href="index.html">中文</a></li></ul></div></nav>
 
 <header class="w hero" id="top">
   <div class="g"><h1 class="fx">Lovisa Liao<br><span style="color:var(--ink3)">廖万如</span></h1>
@@ -116,7 +122,7 @@ footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;te
 </header>
 
 <section id="index" class="w"><div class="g sh fx"><div class="lab n">01</div><h2>Index</h2></div>
-<div class="g"><div class="cloud fx" id="cloud" data-words='[["AI video", 5], ["multimodal data", 4], ["aesthetic evaluation", 4], ["video generation", 3], ["human–AI collaboration", 3], ["paid feed", 3], ["TikTok growth", 3], ["directing", 3], ["fūdo", 3], ["Sand.ai", 3], ["camera movement", 2], ["composition", 2], ["light", 2], ["editing", 2], ["the gaze", 2], ["affect", 2], ["media archaeology", 2], ["horror cinema", 2], ["documentary", 2], ["Southeast Asian film", 2], ["prompting", 2], ["data labeling", 2], ["brand visuals", 2], ["LongCat", 2], ["StepFun", 2], ["cinematography", 2], ["phenomenology", 1], ["Lacan", 1], ["Žižek", 1], ["Hamaguchi", 1], ["failure analysis", 1], ["SOP", 1], ["Herstory", 1], ["Plaud.AI", 1], ["curation", 1], ["Madrid", 1], ["hackathon", 1], ["games", 1]]'></div></div>
+<div class="g"><div class="cloud fx" id="cloud" data-words='[["AI video", 5], ["multimodal data", 4], ["aesthetic evaluation", 4], ["video generation", 3], ["human–AI collaboration", 3], ["paid feed", 3], ["TikTok growth", 3], ["directing", 3], ["fūdo", 3], ["Sand.ai", 3], ["camera movement", 2], ["composition", 2], ["light", 2], ["editing", 2], ["the gaze", 2], ["affect", 2], ["media archaeology", 2], ["horror cinema", 2], ["documentary", 2], ["Southeast Asian film", 2], ["prompting", 2], ["data labeling", 2], ["brand visuals", 2], ["LongCat", 2], ["AI games", 4], ["interactive story", 2], ["Claude Code", 2], ["StepFun", 2], ["cinematography", 2], ["phenomenology", 1], ["Lacan", 1], ["Žižek", 1], ["Hamaguchi", 1], ["failure analysis", 1], ["SOP", 1], ["Herstory", 1], ["Plaud.AI", 1], ["curation", 1], ["Madrid", 1], ["hackathon", 1]]'></div></div>
 </section>
 
 <section id="experience" class="w"><div class="g sh fx"><div class="lab n">02</div><h2>Experience</h2></div>
@@ -128,14 +134,21 @@ footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;te
 <div class="g edu fx"><div class="t lab">Education</div><ul><li><b>Chongqing University</b><span>MA, Film & Theatre Studies · 2025—2028</span></li><li><b>Universidad Complutense de Madrid</b><span>Exchange, Faculty of Philosophy · 2026.09—2027.02</span></li><li><b>Guangxi Arts University</b><span>BFA, Cinematography · 2021—2025</span></li></ul></div>
 </section>
 
-<section id="ai" class="w"><div class="g sh fx"><div class="lab n">03</div><h2>AI Work</h2></div>
+<section id="games" class="w"><div class="g sh fx"><div class="lab n">03</div><h2>AI Games</h2></div>
+<div class="g work gm fx"><div class="img"><img src="thumbnails/game_dingnan.jpg" alt="No Sea in Dingnan"></div>
+<div class="tx"><div class="lab">Dec 2026 · Script, art design, direction · Ink-wash story game</div><h3>No Sea in Dingnan</h3><p>Xiaoman, 23, goes to pick her little brother up from school and falls into the map he drew of the way home. It is a one-minute walk; he has drawn it long and winding. About twenty minutes, revised over fifty-plus versions of playing and changing.</p><p class="lab" style="margin-top:16px">In Chinese. Not public yet; message me on WeChat to try it.</p></div></div>
+<div class="g gl"><a class="fx" href="games/eat/index.html" target="_blank" rel="noopener"><div class="img"><img src="thumbnails/game_eat.jpg" alt="You in the Back, Stop Eating"></div><h3>You in the Back, Stop Eating</h3><p>You are an extra on a film set. The star cries up front; you sneak bites of lunch until the camera turns.</p><span class="more">Play (in Chinese)</span></a><a class="fx" href="games/horror/index.html" target="_blank" rel="noopener"><div class="img"><img src="thumbnails/game_horror.jpg" alt="How Long Would You Last in a Horror Film?"></div><h3>How Long Would You Last in a Horror Film?</h3><p>You play a minor character. The film’s title is the rule; break it and you are out.</p><span class="more">Play (in Chinese)</span></a><a class="fx" href="games/giant/index.html" target="_blank" rel="noopener"><div class="img"><img src="thumbnails/game_giant.jpg" alt="Your Order Is on the Giant’s Head"></div><h3>Your Order Is on the Giant’s Head</h3><p>A rice cake’s milk tea was delivered to a sleeping giant’s nose. It has to climb up and get it.</p><span class="more">Play (in Chinese)</span></a></div>
+<div class="g gn fx"><p>All four were made with Claude Code: I set the direction and look, AI wrote the code and generated part of the art.</p></div>
+</section>
+
+<section id="ai" class="w"><div class="g sh fx"><div class="lab n">04</div><h2>AI Video</h2></div>
 <div class="g work fx"><a class="img" href="https://www.tiktok.com/@kitchenchefmeow" target="_blank" rel="noopener"><img src="thumbnails/kitchenchefmeow.jpg" alt="KitchenChefMeow"></a>
 <div class="tx"><div class="lab">Apr – Sep 2026 · Sand.ai · TikTok account</div><h3>KitchenChefMeow</h3><p>An overseas AI-video account I built from zero, run on a repeatable topic → generate → edit → publish pipeline.</p><div class="nums"><div><b>418K</b><span>top video views</span></div><div><b>201K</b><span>total likes</span></div><div><b>11K</b><span>followers</span></div></div><a class="more" href="https://www.tiktok.com/@kitchenchefmeow" target="_blank" rel="noopener">View account</a></div></div>
 <div class="g work alt fx"><a class="img" href="https://www.bilibili.com/video/BV1mv9BBHEjf/" target="_blank" rel="noopener"><img src="thumbnails/深海.jpg" alt="The Deep"></a>
 <div class="tx"><div class="lab">Nov 2025 · Director · Fully AI-generated short</div><h3>The Deep</h3><p>A historical short made end to end with generative models, and the case study for my paper on aesthetic judgment in human–AI collaboration.</p><p class="lab" style="margin-top:16px">Digital-Intelligent Film Creation Forum</p><a class="more" href="https://www.bilibili.com/video/BV1mv9BBHEjf/" target="_blank" rel="noopener">Watch film</a></div></div>
 </section>
 
-<section id="awards" class="w"><div class="g sh fx"><div class="lab n">04</div><h2>Awards</h2></div>
+<section id="awards" class="w"><div class="g sh fx"><div class="lab n">05</div><h2>Awards</h2></div>
 <div class="g row fx"><div class="t">2026 · Assistant Director</div><div class="o"><b>Around the Corner</b></div><p>Nominee, LA International Art Film Fest</p></div>
 <div class="g row fx"><div class="t">2024 · Production Asst.</div><div class="o"><b>Fish Bone (feature)</b></div><p>Nominee, Asian New Talent Award, Shanghai IFF; Selected, FIRST Film Festival</p></div>
 <div class="g row fx"><div class="t">2024 · Director</div><div class="o"><b>The Wind Still Blows Tonight</b></div><p>Selected, Pingyao International Photography Festival</p></div>
@@ -147,7 +160,7 @@ footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;te
 
 </section>
 
-<section id="writing" class="w"><div class="g sh fx"><div class="lab n">05</div><h2>Writing</h2></div>
+<section id="writing" class="w"><div class="g sh fx"><div class="lab n">06</div><h2>Writing</h2></div>
 <div><details class="pp fx"><summary class="g"><span class="t">MA Thesis · ongoing</span><span class="tt">Immersion, Entrapment and Summoning: The Perception of “Fūdo” in Southeast Asian Folk Horror Cinema, 2013–2024</span><span class="v">Chongqing University · proposal Dec 2026</span><span class="x">+</span></summary><p class="g"><span>Codes 426 sequences across eleven Thai and Indonesian folk horror films to show how water, fog, wells and electric light shape the viewer’s bodily perception.</span></p></details>
 <details class="pp fx"><summary class="g"><span class="t">2026 · AI & Image</span><span class="tt">Generating Historical Images and Exercising Aesthetic Judgment in Human–AI Collaboration: The AI Short Film Deep Sea</span><span class="v">Presented, 2nd Digital-Intelligent Film Creation Forum, Chongqing University</span><span class="x">+</span></summary><p class="g"><span>A practitioner’s close reading of my own AI short: where generated footage gains narrative function, and where the creator’s judgment actually happens.</span></p></details>
 <details class="pp fx"><summary class="g"><span class="t">2026 · AI & Image</span><span class="tt">From Visual Evidence to Historical Claims: Interpretation and Form in AI-Reconstructed Documentaries</span><span class="v">Presented, Sichuan Art Communication Society Conference 2026; Guangdong Graduate Academic Forum (Film &amp; Theatre)</span><span class="x">+</span></summary><p class="g"><span>Drawing on Bazin, Gunning and Heidegger: a generated image can be more specific than the evidence behind it. Separates evidenced fact, inference and expressive fill-in, with Lost History and A Century of Cheng School as cases.</span></p></details>
@@ -161,7 +174,7 @@ footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;te
 </div>
 </section>
 
-<section id="contact" class="w ct"><div class="g sh fx"><div class="lab n">06</div><h2>Contact</h2></div>
+<section id="contact" class="w ct"><div class="g sh fx"><div class="lab n">07</div><h2>Contact</h2></div>
 <div class="g"><a class="mail fx" href="mailto:lovisa1874@163.com">lovisa1874@163.com</a><p class="wx fx">WeChat&nbsp;&nbsp;lovisa1874<br>Phone&nbsp;&nbsp;<a href="tel:+8613755808098">+86 137 5580 8098</a></p><p class="lab r">Available from February 2027</p><a class="cv fx" href="Lovisa-Liao-Resume.pdf" download>Download résumé (PDF) ↓</a></div>
 <footer class="g"><span class="lab">© 2027 Lovisa Liao</span><a class="lab" href="index.html">中文</a><a class="lab" href="#top">Back to top ↑</a></footer>
 </section>

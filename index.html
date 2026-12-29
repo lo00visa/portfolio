@@ -61,6 +61,12 @@ section{padding-top:180px}
 .work p{color:var(--ink2)}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;border-top:1px solid var(--rule);padding-top:14px}
 .nums b{display:block;font-weight:400;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.nums span{font-size:12px;color:var(--ink2)}
+.gm .img{aspect-ratio:16/9}
+.gl{row-gap:56px}.gl a,.gl>div{grid-column:span 4;display:block}
+.gl .img{aspect-ratio:16/9;overflow:hidden;background:#ddd8cf}.gl img{height:100%;object-fit:cover;transition:transform 1.2s var(--e)}.gl a:hover img{transform:scale(1.02)}
+.gl h3{font-weight:500;font-size:17px;line-height:1.45;margin:14px 0 6px}.gl p{font-size:14px;color:var(--ink2);line-height:1.65}
+.gl .more{margin-top:14px}
+.gn{margin-top:56px}.gn p{grid-column:4/13;font-size:13px;color:var(--ink2)}
 .more{display:inline-block;margin-top:24px;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:2px}
 
 .aw{row-gap:56px}
@@ -100,7 +106,7 @@ nav ul{gap:16px}nav ul li:not(:nth-child(2)):not(:last-child){display:none}
 .still{margin-top:64px}.still .img{aspect-ratio:4/3}
 section{padding-top:110px}.sh{margin-bottom:36px}
 .cloud{height:440px}.row p{margin-top:8px}.row .o{margin-top:4px}
-.edu ul{grid-template-columns:1fr}.aw figure{grid-column:span 6}.work{margin-bottom:72px}
+.edu ul{grid-template-columns:1fr}.aw figure{grid-column:span 6}.gl a{grid-column:1/13}.gl{row-gap:40px}.gn p{grid-column:1/13}.work{margin-bottom:72px}
 .pp .x{display:none}.pp .tt{margin-top:2px}
 footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;text-align:left}
 }
@@ -108,7 +114,7 @@ footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;te
 </style>
 </head>
 <body>
-<nav><div class="w g"><a class="b" href="#top">廖万如</a><ul><li><a href="#experience">经历</a></li><li><a href="#ai">AI 作品</a></li><li><a href="#awards">奖项</a></li><li><a href="#writing">研究</a></li><li><a href="廖万如-简历.pdf" download>简历 ↓</a></li><li><a href="#contact">联系</a> &nbsp;/&nbsp; <a href="en.html">EN</a></li></ul></div></nav>
+<nav><div class="w g"><a class="b" href="#top">廖万如</a><ul><li><a href="#experience">经历</a></li><li><a href="#games">AI 游戏</a></li><li><a href="#ai">AI 视频</a></li><li><a href="#awards">奖项</a></li><li><a href="#writing">研究</a></li><li><a href="廖万如-简历.pdf" download>简历 ↓</a></li><li><a href="#contact">联系</a> &nbsp;/&nbsp; <a href="en.html">EN</a></li></ul></div></nav>
 
 <header class="w hero" id="top">
   <div class="g"><h1 class="fx">廖万如<br><span style="color:var(--ink3)">Lovisa Liao</span></h1>
@@ -116,7 +122,7 @@ footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;te
 </header>
 
 <section id="index" class="w"><div class="g sh fx"><div class="lab n">01</div><h2>关键词</h2></div>
-<div class="g"><div class="cloud fx" id="cloud" data-words='[["AI 视频", 5], ["多模态数据", 4], ["审美评测", 4], ["视频生成", 3], ["人机协同", 3], ["信息流投放", 3], ["海外矩阵号", 3], ["导演", 3], ["风土", 3], ["Sand.ai", 3], ["运镜", 2], ["构图", 2], ["光影", 2], ["剪辑", 2], ["凝视", 2], ["情动", 2], ["媒介考古", 2], ["恐怖电影", 2], ["历史纪录片", 2], ["东南亚电影", 2], ["TikTok", 2], ["Prompt", 2], ["数据标注", 2], ["品牌视觉", 2], ["LongCat", 2], ["StepFun", 2], ["摄影", 2], ["现象学", 1], ["拉康", 1], ["齐泽克", 1], ["滨口龙介", 1], ["badcase", 1], ["SOP", 1], ["Herstory", 1], ["Plaud.AI", 1], ["影展策展", 1], ["马德里", 1], ["黑客松", 1], ["游戏凝视", 1]]'></div></div>
+<div class="g"><div class="cloud fx" id="cloud" data-words='[["AI 视频", 5], ["多模态数据", 4], ["审美评测", 4], ["视频生成", 3], ["人机协同", 3], ["信息流投放", 3], ["海外矩阵号", 3], ["导演", 3], ["风土", 3], ["Sand.ai", 3], ["运镜", 2], ["构图", 2], ["光影", 2], ["剪辑", 2], ["凝视", 2], ["情动", 2], ["媒介考古", 2], ["恐怖电影", 2], ["历史纪录片", 2], ["东南亚电影", 2], ["TikTok", 2], ["Prompt", 2], ["数据标注", 2], ["品牌视觉", 2], ["LongCat", 2], ["AI 游戏", 4], ["互动叙事", 2], ["Claude Code", 2], ["StepFun", 2], ["摄影", 2], ["现象学", 1], ["拉康", 1], ["齐泽克", 1], ["滨口龙介", 1], ["badcase", 1], ["SOP", 1], ["Herstory", 1], ["Plaud.AI", 1], ["影展策展", 1], ["马德里", 1], ["黑客松", 1], ["游戏凝视", 1]]'></div></div>
 </section>
 
 <section id="experience" class="w"><div class="g sh fx"><div class="lab n">02</div><h2>经历</h2></div>
@@ -128,14 +134,21 @@ footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;te
 <div class="g edu fx"><div class="t lab">教育</div><ul><li><b>重庆大学</b><span>戏剧与影视学 硕士 · 2025—2028</span></li><li><b>马德里康普顿斯大学</b><span>哲学院 交换生 · 2026.09—2027.02</span></li><li><b>广西艺术学院</b><span>影视摄影与制作 本科 · 2021—2025</span></li></ul></div>
 </section>
 
-<section id="ai" class="w"><div class="g sh fx"><div class="lab n">03</div><h2>AI 作品</h2></div>
+<section id="games" class="w"><div class="g sh fx"><div class="lab n">03</div><h2>AI 游戏</h2></div>
+<div class="g work gm fx"><div class="img"><img src="thumbnails/game_dingnan.jpg" alt="定南没有海"></div>
+<div class="tx"><div class="lab">2026.12 · 剧本、美术设定、方向 · 水墨互动短篇</div><h3>定南没有海</h3><p>二十三岁的小满去接弟弟放学，掉进了他画的回家路线图。走路一分钟的路，弟弟画得弯弯曲曲。她敲门、折纸、剥橘子、推小船，一路收着声音去找他。全程约二十分钟，边试玩边改了五十多版。</p><p class="lab" style="margin-top:16px">还没有公开上线，想试玩可以加我微信。</p></div></div>
+<div class="g gl"><a class="fx" href="games/eat/index.html" target="_blank" rel="noopener"><div class="img"><img src="thumbnails/game_eat.jpg" alt="后面那个，别吃了"></div><h3>后面那个，别吃了</h3><p>你是片场的群众演员。主角在前面哭，你在后面偷吃盒饭，镜头扫过来就停住。</p><span class="more">在线玩</span></a><a class="fx" href="games/horror/index.html" target="_blank" rel="noopener"><div class="img"><img src="thumbnails/game_horror.jpg" alt="恐怖片里你能活到第几分钟"></div><h3>恐怖片里你能活到第几分钟</h3><p>你在恐怖片里演配角。片名就是规矩，坏了规矩就领便当。</p><span class="more">在线玩</span></a><a class="fx" href="games/giant/index.html" target="_blank" rel="noopener"><div class="img"><img src="thumbnails/game_giant.jpg" alt="外卖放巨人头上了"></div><h3>外卖放巨人头上了</h3><p>年糕点的奶茶送到了一个睡着的巨人鼻子上，它得自己爬上去拿。</p><span class="more">在线玩</span></a></div>
+<div class="g gn fx"><p>四款游戏都用 Claude Code 制作：我定方向和审美，代码由 AI 编写，部分画面由 AI 生成。</p></div>
+</section>
+
+<section id="ai" class="w"><div class="g sh fx"><div class="lab n">04</div><h2>AI 视频</h2></div>
 <div class="g work fx"><a class="img" href="https://www.tiktok.com/@kitchenchefmeow" target="_blank" rel="noopener"><img src="thumbnails/kitchenchefmeow.jpg" alt="KitchenChefMeow"></a>
 <div class="tx"><div class="lab">2026.04 – 2026.09 · Sand.ai · TikTok 账号</div><h3>KitchenChefMeow</h3><p>从 0 搭建并运营的海外 AI 视频账号，沉淀"选题—生成—精剪—发布"的生产流程。</p><div class="nums"><div><b>41.8万</b><span>单条最高播放</span></div><div><b>20.1万</b><span>累计点赞</span></div><div><b>1.1万</b><span>粉丝</span></div></div><a class="more" href="https://www.tiktok.com/@kitchenchefmeow" target="_blank" rel="noopener">查看账号</a></div></div>
 <div class="g work alt fx"><a class="img" href="https://www.bilibili.com/video/BV1mv9BBHEjf/" target="_blank" rel="noopener"><img src="thumbnails/深海.jpg" alt="深海"></a>
 <div class="tx"><div class="lab">2025.11 · 导演 · 全流程 AI 生成短片</div><h3>深海</h3><p>从剧本、分镜到成片均由生成模型完成的历史题材短片，也是论文《人机协同中历史影像的生成与审美判断》的研究个案。</p><p class="lab" style="margin-top:16px">第二届数智影视创研论坛</p><a class="more" href="https://www.bilibili.com/video/BV1mv9BBHEjf/" target="_blank" rel="noopener">观看影片</a></div></div>
 </section>
 
-<section id="awards" class="w"><div class="g sh fx"><div class="lab n">04</div><h2>奖项</h2></div>
+<section id="awards" class="w"><div class="g sh fx"><div class="lab n">05</div><h2>奖项</h2></div>
 <div class="g row fx"><div class="t">2026 · 副导演</div><div class="o"><b>Around the Corner</b></div><p>洛杉矶国际艺术电影节 提名</p></div>
 <div class="g row fx"><div class="t">2024 · 制片助理</div><div class="o"><b>《鱼刺》长片</b></div><p>上海国际电影节金爵奖亚洲新人奖 提名；FIRST 青年电影展 入围</p></div>
 <div class="g row fx"><div class="t">2024 · 导演</div><div class="o"><b>《今夜还吹着风》</b></div><p>平遥国际摄影展 入围</p></div>
@@ -147,7 +160,7 @@ footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;te
 
 </section>
 
-<section id="writing" class="w"><div class="g sh fx"><div class="lab n">05</div><h2>研究</h2></div>
+<section id="writing" class="w"><div class="g sh fx"><div class="lab n">06</div><h2>研究</h2></div>
 <div><details class="pp fx"><summary class="g"><span class="t">硕士学位论文 · 在研</span><span class="tt">浸润、围困与召唤：媒介现象学视域下东南亚民俗恐怖电影的"风土"感知研究（2013—2024）</span><span class="v">重庆大学 · 2026 年 12 月开题</span><span class="x">+</span></summary><p class="g"><span>以泰国、印尼十一部民俗恐怖片为对象，结合和辻哲郎风土论与媒介现象学，编码 426 个段落，分析影片如何用水、雾、井、蚊帐与电光设备组织观者的身体感知。</span></p></details>
 <details class="pp fx"><summary class="g"><span class="t">2026 · AI 影像</span><span class="tt">人机协同中历史影像的生成与审美判断——以人工智能短片《深海》为例</span><span class="v">参加第二届数智影视创研论坛（重庆大学）</span><span class="x">+</span></summary><p class="g"><span>以自己全流程 AI 创作的短片《深海》为个案，细读电讯器物、老少同框、圆形遮罩与黑白彩色转换，说明生成素材如何获得叙事功能，以及创作者的判断发生在哪里。</span></p></details>
 <details class="pp fx"><summary class="g"><span class="t">2026 · AI 影像</span><span class="tt">从影像证据到历史陈述：历史纪录片 AI 重构的解释过程与形式选择</span><span class="v">参加四川省艺术传播学会 2026 年会、广东省研究生学术论坛（戏剧与影视学分论坛）</span><span class="x">+</span></summary><p class="g"><span>借巴赞、冈宁的索引性讨论与海德格尔的解释前结构，分析摄影式外观与事件记录的不同证据条件：生成结果的具体程度，可能超过史料本身的确定程度。文章把重构内容分为史料支持的事实、基于材料的推断与表现性补充三类，以《历史探谜》《百年程派》为例展开分析。</span></p></details>
@@ -161,7 +174,7 @@ footer .lab,footer .lab:first-child,footer .lab:last-child{grid-column:span 4;te
 </div>
 </section>
 
-<section id="contact" class="w ct"><div class="g sh fx"><div class="lab n">06</div><h2>联系</h2></div>
+<section id="contact" class="w ct"><div class="g sh fx"><div class="lab n">07</div><h2>联系</h2></div>
 <div class="g"><a class="mail fx" href="mailto:lovisa1874@163.com">lovisa1874@163.com</a><p class="wx fx">微信&nbsp;&nbsp;lovisa1874<br>电话&nbsp;&nbsp;<a href="tel:+8613755808098">137 5580 8098</a></p><p class="lab r">2027 年 2 月起可到岗</p><a class="cv fx" href="廖万如-简历.pdf" download>下载简历 PDF ↓</a></div>
 <footer class="g"><span class="lab">© 2027 廖万如</span><a class="lab" href="en.html">EN</a><a class="lab" href="#top">回到顶部 ↑</a></footer>
 </section>
