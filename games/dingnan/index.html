@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="一分钟的回家路，弟弟画得很长。水墨互动短篇，网页打开就能玩。">
-<meta property="og:title" content="定南没有海 · 接小满回家"><meta property="og:description" content="一分钟的回家路，弟弟画得很长。"><meta property="og:image" content="https://lo00visa.github.io/portfolio/games/dingnan/cover.jpg">
+<meta property="og:title" content="骑白马 过莲塘　接小满回家"><meta property="og:description" content="一分钟的回家路，弟弟画得很长。"><meta property="og:image" content="https://lo00visa.github.io/portfolio/games/dingnan/cover.jpg">
 <meta name="theme-color" content="#e9e2da"><link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>定南没有海 · 接小满回家</title>
+<title>骑白马 过莲塘　接小满回家</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -60,7 +60,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #title .bt{display:flex;gap:16px;margin-top:4.4vh}
 #title button,#menu button{font:18px "Noto Serif SC","Songti SC",serif;letter-spacing:.2em;background:rgba(var(--pp),.7);color:inherit;border:1px solid rgba(60,48,38,.45);border-radius:3px;padding:12px 22px;min-height:44px;cursor:pointer}
 #title button:hover,#title button:focus-visible,#menu button:hover{border-color:#a03325;color:#a03325;outline:none}
-#title .big span{display:inline-block;cursor:pointer;touch-action:none;transform-origin:50% 90%}#title .big span:last-child{transition:color 1.2s}#title .big .tz{animation:tz .95s cubic-bezier(.3,.6,.4,1)}#title .big .tz:last-child{color:#3f6a78}@keyframes tz{0%{transform:none}14%{transform:translateY(-.07em) skewX(-5deg)}30%{transform:translateY(.035em) skewX(4deg)}48%{transform:translateY(-.02em) skewX(-2.5deg)}68%{transform:skewX(1.2deg)}100%{transform:none}}
+#title .big i{display:inline-block;width:.38em}#title .big span{display:inline-block;cursor:pointer;touch-action:none;transform-origin:50% 90%}#title .big span:last-child{transition:color 1.2s}#title .big .tz{animation:tz .95s cubic-bezier(.3,.6,.4,1)}#title .big .tz:last-child{color:#3f6a78}@keyframes tz{0%{transform:none}14%{transform:translateY(-.07em) skewX(-5deg)}30%{transform:translateY(.035em) skewX(4deg)}48%{transform:translateY(-.02em) skewX(-2.5deg)}68%{transform:skewX(1.2deg)}100%{transform:none}}
 #title .bt .m1{background:rgba(43,37,33,.9);color:#f4eeec;border-color:rgba(43,37,33,.9)}#title .bt .m1:hover,#title .bt .m1:focus-visible{background:#a03325;border-color:#a03325;color:#fff}#title .b2{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin-top:1.8vh}#title .b2 button{background:none;border:0;border-bottom:1px solid rgba(60,48,38,.32);border-radius:0;padding:7px 2px 5px;min-height:0;font-size:clamp(14px,2.2vh,16px)}
 #title .ear{margin-top:2.4vh;font-size:14px;letter-spacing:.2em;color:#6d6057}#title .yq{display:none;position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);width:max-content;max-width:92vw;padding:14px 22px;background:rgba(236,239,243,.95);border:1px solid rgba(60,72,88,.28);font-size:14px;line-height:1.75;color:#37424e}#title.yqon .yq{display:block}
 #title .cr{margin-top:3vh;font-size:16px;line-height:2.1;letter-spacing:.12em;color:#5c5047}
@@ -167,7 +167,7 @@ window.__soft=1})();
 <div id="card"></div>
 <div id="menu"></div>
 
-<div id="ld9" style="position:fixed;inset:0;z-index:99;background:#e9e4de;color:#3a332d;display:grid;place-content:center;text-align:center;font:clamp(26px,5vw,44px)/1.8 'Songti SC','Noto Serif SC',STSong,SimSun,serif;letter-spacing:.3em;transition:opacity .9s">定南没有海<small id="ld8" style="font-size:16px;letter-spacing:.2em;opacity:.7">正在铺纸</small></div>
+<div id="ld9" style="position:fixed;inset:0;z-index:99;background:#e9e4de;color:#3a332d;display:grid;place-content:center;text-align:center;font:clamp(26px,5vw,44px)/1.8 'Songti SC','Noto Serif SC',STSong,SimSun,serif;letter-spacing:.3em;transition:opacity .9s">骑白马 过莲塘<small id="ld8" style="font-size:16px;letter-spacing:.2em;opacity:.7">正在铺纸</small></div>
 <script>const LD8=t=>{const e=document.getElementById('ld8');if(e&&!window.LDX)e.textContent=t};
 window.LDE=()=>{LD8('网断了一下，点这里再来一次');window.LDX=1;document.getElementById('ld9').onclick=()=>location.reload()};
 window.PKLD=(n,k=0)=>new Promise(r=>{const s=document.createElement('script');s.src='img/'+n+'.js';s.onload=()=>{s.remove();r(PACK[n])};s.onerror=()=>{s.remove();k<2?setTimeout(()=>r(PKLD(n,k+1)),1500):r(0)};document.head.append(s)});
@@ -2477,7 +2477,7 @@ async function qReplay(T9,o={}){const id=R.id,live=()=>id===R.id&&(!o.live||o.li
 CUES.play=()=>{};YUN.play=[6,3];
 async function goQin(){reset();killSpots();tray(false);const id=R.id;try{await dissolve(1200);if(id!==R.id)return;clearSay();clearInk();stopCam();setDark(false);cam.img=null;fade.a=0;dye('sea');IK.to=.5;toys=[];QN.dr=[];QN.keep=true;QN.rec={p:[],n:[],len:0};ambience(null);music('play');let sign=0,busy=false;
   const WS=['sea','moon','wall','shelter','home'];let wi=0;
-  sceneDraw=c=>{paperFill(c,1);if(sign){c.save();c.fillStyle='rgba(52,50,52,.82)';c.font=`${Math.round(17*qU())}px "Noto Serif SC","Songti SC",serif`;c.textAlign='right';c.fillText('定南没有海　弹一张画',W-34*qU(),H-30*qU());c.restore()}};
+  sceneDraw=c=>{paperFill(c,1);if(sign){c.save();c.fillStyle='rgba(52,50,52,.82)';c.font=`${Math.round(17*qU())}px "Noto Serif SC","Songti SC",serif`;c.textAlign='right';c.fillText('骑白马 过莲塘　弹一张画',W-34*qU(),H-30*qU());c.restore()}};
   const tip9=()=>hint({at:()=>[W*.5,H*.5],kind:'text',text:'按住，在纸上随便画。高处响，低处沉，慢一点更好听'});tip9();
   const flush=()=>{if(QN.phr){const p=QN.phr;QN.phr=null;qPhrase(p)}};
   while(true){const k=await choose(['从头听一遍','换一张纸','存成图','回去']);if(id!==R.id)return;flush();
@@ -3547,7 +3547,7 @@ async function chapter(no,title,goal,ms=3900){
   if(A){qin(deg(6,-2),0,{gain:.35});zheng(deg(6),.5,{gain:.16});zheng(deg(3),.9,{gain:.14});}
   const t0=performance.now();await until(()=>s.k>=.995&&performance.now()-t0>1100);hint(null);sceneInput=null;if(A)S.ring(.2,.6);await sleep(260);el.classList.remove('on');if(id!==R.id)throw 'stale';await sleep(240)}
 
-/* 【第六十四版】片名能弹：五个字是五根弦；点“海”，海从底下漫上来，小满骑在浪上，蚂蚁划橘皮船过去，潮又退干净。定南没有海 */
+/* 【第六十四版】片名能弹，一个字一根弦。【第一百版】改名《骑白马 过莲塘》，中间空一格，不加标点：点“塘”，水从底下漫上来，小满骑过去，蚂蚁划橘皮船跟着，水又退干净；点“马”，自行车蹦一下 */
 const TTL={sea:-1e9,hop:-1e9,pot:-1e9,amb:0};
 const tide9=t=>{const q=(t-TTL.sea)/1000,e=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};return e(q/1.7)*(1-e((q-6.2)/2))};
 function titleDraw(c,t){const k=tide9(t),hq=(t-TTL.hop)/520,hop=hq<1?Math.sin(Math.max(0,hq)*Math.PI)*H*.05:0,v=W<H,[wx,wy]=P(.3+rider.dx,.9+rider.dx*SLOPE),top=H*1.06*(1-k)+(wy-H*(v?.05:.1))*k;
@@ -3562,12 +3562,12 @@ async function sceneTitle(){dye('title');
   fade.a=1;fade.c='#efe8e7';tween(fade,{a:0},1600);follow=true;bg(ride(0,6200));
   const box=document.createElement('div');box.id='title';const sv=Number(localStorage.getItem('dn_ch')||0);
   TTL.sea=TTL.hop=TTL.pot=-1e9;TTL.amb=0;
-  box.innerHTML='<div class="big" aria-label="定南没有海">'+[...'定南没有海'].map((z,i)=>`<span data-i="${i}">${z}</span>`).join('')+'</div><div class="sm">接小满回家</div><div class="bt">'+(sv>0?'<button class="m1" data-k="go">接着玩</button><button data-k="new">开始</button>':'<button class="m1" data-k="new">开始</button>')+'<button data-k="show">先玩四分钟</button></div><div class="b2">'+(MEM.ends||MEM.visits?'<button data-k="back">回定南</button>':'')+'<button data-k="qin">弹一张画</button><button data-k="ch">章节</button><button data-k="yq">配乐</button></div><div class="ear">全程约二十分钟　宜戴耳机　片名能弹</div>'+YQ9;
-  {const SP=[...box.querySelectorAll('.big span')],on=()=>{if(!A)audioInit();if(A.resume)A.resume()},ring9=(i,g=1,quiet)=>{const e=SP[i];e.classList.remove('tz');void e.offsetWidth;e.classList.add('tz');if(quiet)return;const x=(e.getBoundingClientRect().left/W*2-1)*.7;zheng(pent([5,6,8,9,3][i]),0,{gain:.2*g,wet:.5,pan:x});if(i===4&&g===1&&performance.now()-TTL.sea>8200){TTL.sea=performance.now();TTL.amb=1;qin(deg(6,-2),.05,{gain:.34,wet:.6});ambience('sea')}};
+  box.innerHTML='<div class="big" aria-label="骑白马 过莲塘">'+[...'骑白马过莲塘'].map((z,i)=>(i===3?'<i></i>':'')+`<span data-i="${i}">${z}</span>`).join('')+'</div><div class="sm">接小满回家</div><div class="bt">'+(sv>0?'<button class="m1" data-k="go">接着玩</button><button data-k="new">开始</button>':'<button class="m1" data-k="new">开始</button>')+'<button data-k="show">先玩四分钟</button></div><div class="b2">'+(MEM.ends||MEM.visits?'<button data-k="back">回定南</button>':'')+'<button data-k="qin">弹一张画</button><button data-k="ch">章节</button><button data-k="yq">配乐</button></div><div class="ear">全程约二十分钟　宜戴耳机　片名能弹</div>'+YQ9;
+  {const SP=[...box.querySelectorAll('.big span')],on=()=>{if(!A)audioInit();if(A.resume)A.resume()},ring9=(i,g=1,quiet)=>{const e=SP[i];e.classList.remove('tz');void e.offsetWidth;e.classList.add('tz');if(quiet)return;const x=(e.getBoundingClientRect().left/W*2-1)*.7;zheng(pent([5,6,8,6,9,3][i]),0,{gain:.2*g,wet:.5,pan:x});if(i===2&&g===1){TTL.hop=performance.now();S.ring(0,.5)}if(i===5&&g===1&&performance.now()-TTL.sea>8200){TTL.sea=performance.now();TTL.amb=1;qin(deg(6,-2),.05,{gain:.34,wet:.6});ambience('sea')}};
   let lt=-1,dn=0;const at=e=>{const o=document.elementFromPoint(e.clientX,e.clientY);return o&&o.dataset&&o.dataset.i!==undefined&&o.closest('.big')?+o.dataset.i:-1};
   box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;on();dn=1;const i=at(e);lt=i;if(i>=0){ring9(i);return}const [rx,ry]=P(.3+rider.dx,.7+rider.dx*SLOPE),[mx,my]=P(.075,.7);if(Math.hypot(e.clientX-rx,e.clientY-ry)<H*.24){TTL.hop=performance.now();S.ring(0,.9)}else if(Math.hypot(e.clientX-mx,e.clientY-my)<H*.22){TTL.pot=performance.now();S.settle(-.6)}});
   box.addEventListener('pointermove',e=>{if(!dn&&(e.pointerType!=='mouse'||!A||A.state!=='running'))return;const i=at(e);if(i!==lt){lt=i;if(i>=0)ring9(i,dn?1:.55)}});for(const n of ['pointerup','pointercancel'])box.addEventListener(n,()=>{dn=0;lt=-1});
-  let n9=0;const tw=every(()=>{if(!box.isConnected){clearInterval(tw);return}ring9([4,0,4,2,4,1,4,3][n9++%8],1,1)},3800)}
+  let n9=0;const tw=every(()=>{if(!box.isConnected){clearInterval(tw);return}ring9([5,0,5,2,5,1,5,4,5,3][n9++%10],1,1)},3800)}
   document.body.appendChild(box);requestAnimationFrame(()=>box.classList.add('on'));
   const k=await new Promise(res=>box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!A)audioInit();if(A.resume)A.resume();if(b.dataset.k==='ch'){openMenu();return}if(b.dataset.k==='yq'){box.classList.toggle('yqon');return}if(b.dataset.k==='back'){goBack('both');return}if(b.dataset.k==='qin'){goQin();return}res(b.dataset.k)}));
   box.classList.remove('on');setTimeout(()=>box.remove(),900);return k==='go'?sv:k==='show'?'show':0}
