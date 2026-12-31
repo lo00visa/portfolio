@@ -5,6 +5,7 @@
 <meta name="description" content="一分钟的回家路，弟弟画得很长。水墨互动短篇，网页打开就能玩。">
 <meta property="og:title" content="骑白马 过莲塘　接小满回家"><meta property="og:description" content="一分钟的回家路，弟弟画得很长。"><meta property="og:image" content="https://lo00visa.github.io/portfolio/games/dingnan/cover.jpg">
 <meta name="theme-color" content="#e9e2da"><link rel="icon" href="icon.png">
+<script>try{localStorage.getItem("dn_ch")}catch(e){const m={};Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},clear:()=>{for(const k in m)delete m[k]}}})}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>骑白马 过莲塘　接小满回家</title>
 <style>
@@ -364,13 +365,13 @@ function drawHint(c){if(!HINT)return;const n=performance.now(),idle=n-lastIn,sin
 let sceneDraw=null,deskDraw=null,fade={a:0,c:'#000'},reveal=null;
 /* 叠画：上一幅画慢慢化开，中间隔一层宣纸和墨晕，下一幅浮上来 */
 const prevC=document.createElement('canvas');let dis=null;
-function snap(){prevC.width=buf.width;prevC.height=buf.height;prevC.getContext('2d').drawImage(buf,0,0)}
+function snap(){prevC.width=buf.width||1;prevC.height=buf.height||1;if(buf.width&&buf.height)prevC.getContext('2d').drawImage(buf,0,0)}
 function dissolve(ms=2200){snap();qClear(Math.min(1100,ms));dis={k:0};return tween(dis,{k:1},ms,t=>t*t*(3-2*t)).then(()=>{dis=null})}
 function drawDissolve(c){if(!dis)return;const k=dis.k;
   const wash=Math.sin(k*Math.PI);c.fillStyle=`rgba(238,228,212,${.55*wash})`;c.fillRect(0,0,W,H);
   c.save();c.globalAlpha=Math.max(0,1-k*1.15);c.filter=`blur(${(k*7).toFixed(1)}px)`;const sc=1+k*.04;c.translate(W/2,H/2);c.scale(sc,sc);c.translate(-W/2,-H/2);c.drawImage(prevC,0,0,W,H);c.restore();
   for(let i=0;i<5;i++){const x=W*(.2+.15*i),y=H*(.45+.12*Math.sin(i*2.1)),r=Math.max(W,H)*(.12+k*.25);const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(60,52,45,${.07*wash})`);g.addColorStop(1,'rgba(60,52,45,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}}
-function frame(t){requestAnimationFrame(frame);fpsTick(t);if(bx.isContextLost&&(bx.isContextLost()||cx.isContextLost())){frame.lost=1;return}if(frame.lost){frame.lost=0;resize();dropCaches.t=-1e9;dropCaches()}bx.setTransform(DPR,0,0,DPR,0,0);cx.setTransform(DPR,0,0,DPR,0,0);try{draw1(t);warmTick();sweepL()}catch(e){bx.setTransform(DPR,0,0,DPR,0,0);cx.setTransform(DPR,0,0,DPR,0,0);if(!frame.e){frame.e=1;console.error(e)}}}
+function frame(t){requestAnimationFrame(frame);if(!innerWidth||!innerHeight)return;if(W!==innerWidth||H!==innerHeight)dispatchEvent(new Event("resize"));fpsTick(t);if(bx.isContextLost&&(bx.isContextLost()||cx.isContextLost())){frame.lost=1;return}if(frame.lost){frame.lost=0;resize();dropCaches.t=-1e9;dropCaches()}bx.setTransform(DPR,0,0,DPR,0,0);cx.setTransform(DPR,0,0,DPR,0,0);try{draw1(t);warmTick();sweepL()}catch(e){bx.setTransform(DPR,0,0,DPR,0,0);cx.setTransform(DPR,0,0,DPR,0,0);if(!frame.e){frame.e=1;console.error(e)}}}
 function draw1(t){
   T=t;par.x+=(par.tx-par.x)*.04;par.y+=(par.ty-par.y)*.04;
   for(let i=tw.length-1;i>=0;i--){const w=tw[i],k=Math.min(1,(t-w.t0)/w.ms),e=w.ease(k);for(const key in w.to)w.o[key]=w.from[key]+(w.to[key]-w.from[key])*e;if(k>=1){tw.splice(i,1);w.res()}}
@@ -490,7 +491,7 @@ function arpBar(root,at,b,o={}){const i=DEG[root]+(o.oct??-1)*5;const pat=o.pat|
 function themeFull(at,bpm,o={}){const b=60/bpm;let t=at;
   const lead=o.lead||'zheng';playJP(lead,THEME_A,t,bpm,{gain:lead==='dizi'?.06:lead==='qin'?.5:.22,oct:lead==='dizi'?1:lead==='qin'?-1:0,slides:true});ROOTS_A.forEach((r,j)=>{qin(deg(r,-2),t+j*4*b,{gain:.3});arpBar(r,t+j*4*b,b,o)});t+=16*b;
   playJP(o.lead2||lead,THEME_B,t,bpm,{gain:(o.lead2||lead)==='dizi'?.05:(o.lead2||lead)==='qin'?.5:.22,oct:(o.lead2||lead)==='dizi'?1:0,slides:true});ROOTS_B.forEach((r,j)=>{qin(deg(r,-2),t+j*4*b,{gain:.3});arpBar(r,t+j*4*b,b,o)});t+=16*b;return t-at}
-function music(name){if(!A)return;const old=MB;if(old){old.gain.setTargetAtTime(0,now(),1.6);setTimeout(()=>{try{old.disconnect()}catch(e){}},9000)}MB=null;
+function music(name,fo){if(!A)return;const old=MB;if(old){old.gain.setTargetAtTime(0,now(),fo||1.6);setTimeout(()=>{try{old.disconnect()}catch(e){}},9000)}MB=null;
   const id=++cueId;for(const k in MUS)delete MUS[k];if(!name)return;
   MB=A.createGain();MB.gain.value=.0001;MB.connect(M);MB.gain.setTargetAtTime(musicOn?MVOL:0,now(),name==='finale'?3.6:1.6);yun(name,id);
   const live=()=>id===cueId;const C=CUES[name];if(C)C(live)}
@@ -750,7 +751,7 @@ function playEvent(e){const n=performance.now();if(e.type==='down')playEvent.bus
 function drawPlay(c,t){const can=!!SAY&&!sceneInput&&!HINT&&performance.now()-SAY.t0>600;if(can!==drawPlay.can){drawPlay.can=can;subEl.classList.toggle('can',can)}const col=dark?'232,218,194':'44,38,34';
   if(!HINT)toys.forEach((q,i)=>{if(q.quiet)return;let a;try{a=q.at()}catch(_){return}const k=((t+i*1300)%3900)/1700;if(k>1||t-q.t<4000)return;c.strokeStyle=`rgba(${dark?'236,196,130':'150,62,46'},${.42*Math.sin(k*3.14)})`;c.lineWidth=1.8;c.beginPath();c.arc(a[0],a[1],12+20*k,0,7);c.stroke()});
   qDraw(c,t);
-  blots=blots.filter(p=>t-p.t<1900);for(const p of blots){const k=(t-p.t)/1900,r=(10+30*Math.sqrt(k))*p.s;const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,`rgba(${col},${.3*(1-k)})`);g.addColorStop(.72,`rgba(${col},${.16*(1-k)})`);g.addColorStop(.9,`rgba(${col},${.24*(1-k)})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(p.x-r,p.y-r,2*r,2*r)}}
+  blots=blots.filter(p=>t-p.t<1900);for(const p of blots){const k=Math.max(0,(t-p.t)/1900),r=(10+30*Math.sqrt(k))*p.s;const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,`rgba(${col},${.3*(1-k)})`);g.addColorStop(.72,`rgba(${col},${.16*(1-k)})`);g.addColorStop(.9,`rgba(${col},${.24*(1-k)})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(p.x-r,p.y-r,2*r,2*r)}}
 const wob=(q,t,ms=1100)=>{const k=(t-q.t)/ms;return k<0||k>1?0:Math.sin(k*22)*(1-k)};
 
 const RB={H:[548,694],C:[636,930],r:60,L1:203,L2:166,c:null};
@@ -2444,7 +2445,7 @@ function qUp(){const L=QN.L;if(!L)return;QN.L=null;if(L.len<4)return;const v=Mat
   const pp=QN.phr?QN.phr.p:[];let b0=0;pp.forEach((q,i)=>{if(q[3])b0=i});const E9={c,x,y,w,h,age:0,dk:L.dk,keep:QN.keep,len:L.len,pts:pp.slice(b0).map(q=>[q[0]*W,q[1]*H])};QN.dr.push(E9);if(DN.force&&L.len>24*qU()){DN.force=0;dunFrom(E9,{notes:QN.phr?QN.phr.n.map(m=>m[0]):[]})}const mx=QN.keep?60:16;while(QN.dr.length>mx)QN.dr.shift()}
 const qClear=(ms=1400)=>{for(const s of QN.dr){s.keep=false;s.out=performance.now();s.ms=ms}QN.eco=null;QN.phr=null;if(QN.L)qUp();dunClear()};
 const qIdx=y=>Math.max(0,Math.min(14,Math.round((1-y/H)*12)));
-function qNote(i,x,y,g=1,o={}){QN.st.push({x,y,t:performance.now(),g});if(QN.st.length>14)QN.st.shift();if(!A)return;const pan=(x/W-.5)*1.2;if(i<=4)qin(pent(i),0,{gain:(o.gain||.2)*g,pan,wet:.5});else zheng(pent(i),0,{gain:(o.gain||.15)*g,pan,wet:.5,len:3.4})}
+function qNote(i,x,y,g=1,o={}){QN.st.push({x,y,t:performance.now(),g});if(QN.st.length>14)QN.st.shift();if(!A)return;const pan=(x/W-.5)*1.2;if(i<=4)qin(pent(i),0,{gain:(o.gain||.2)*g,pan,wet:.5,own:1});else zheng(pent(i),0,{gain:(o.gain||.15)*g,pan,wet:.5,len:3.4,own:1})}
 function qPlay(e){const n=performance.now();if(!QN.L||n-QN.L.t>400&&QN.L.len===0)qDown(e.x-(e.dx||0),e.y-(e.dy||0));qMove(e.x,e.y);
   const q=QN,ph=q.phr&&n-q.phr.last<1700?q.phr:(q.phr={t0:n,last:n,p:[],n:[],b:1});ph.last=n;const lp=ph.p[ph.p.length-1];if(!lp||ph.b||Math.hypot(e.x-lp[0]*W,e.y-lp[1]*H)>13){ph.p.push([+(e.x/W).toFixed(4),+(e.y/H).toFixed(4),Math.round(n-ph.t0),ph.b?1:0]);ph.b=0}
   q.acc=(q.acc||0)+Math.hypot(e.dx,e.dy);const i=qIdx(e.y);if((q.acc>58||i!==q.li&&q.acc>24)&&n-(q.ln||0)>62){const gap=n-(q.ln||0),same=i===q.li;q.acc=0;q.ln=n;q.li=i;const g=Math.min(1,.5+gap/520)*(same&&gap<400?.6:1);qNote(i,e.x,e.y,g);ph.n.push([i,Math.round(n-ph.t0),+(e.x/W).toFixed(4),+(e.y/H).toFixed(4)])}
@@ -2527,7 +2528,7 @@ function yPlay(n,live){const E=QU9[n].e,N=E.length,L=E[N-1][0]/1000+E[N-1][3]/10
 const CUE0={...CUES};
 for(const n in QU9){if(n==='bike'){delete YUN.bike;CUES.bike=live=>{if(YIN.bad)return CUE0.bike(live);let k=0;const S9=QU9.bike.st;MUS.step=()=>{if(!live()||!YIN.ok)return;const t=now()+.01;for(const [i,m,v] of S9[k%S9.length]){const u=v/100*(.9+Math.random()*.2);yNote(i,m,t+Math.random()*.012,1,u,i==='z'?.12:i==='b'?-.1:-.3,YMX[i]*Math.pow(u,1.25),YWT[i])}k++}};continue}
   delete YUN[n];const c=CUE0[n];CUES[n]=live=>{if(YIN.bad)return c&&c(live);yPlay(n,live);if(n==='quilt')MUS.phrase=()=>playJP('zheng',"6/2 1'/2 2' 3'/2 2'/2 1'",0,60,{gain:.12})}}
-{const m0=music;music=n=>{yKey(n);m0(n)}}
+{const m0=music;music=(n,f)=>{ZQ.till=-1e9;yKey(n);m0(n,f)}}
 delete YUN.play;CUES.play=live=>{const C9=[[48,55,60,64],[53,60,65,69],[55,62,67,69],[48,60,64,67],[53,57,65,72]];let i=0;const f=()=>{if(!live())return;if(YIN.ok)C9[i++%5].forEach((m,j)=>yNote('z2',m,now()+.05+j*.11,6,.34,-.3+j*.1,.1,.35));setTimeout(f,5600+Math.random()*900)};f()};
 /* —— 手底下点出来的琴声，也用这一套 —— */
 const f2m=f=>69+12*Math.log2(f/440);
@@ -2539,23 +2540,37 @@ const f2m=f=>69+12*Math.log2(f/440);
   xun=(f,at,dur,o={})=>{if(!A)return;if(!YIN.ok)return x0(f,at,dur,o);let m=f2m(f);while(m<55)m+=12;yNote('x',m,at9(at),dur,.6,o.pan||-.1,Math.min(.3,(o.gain??.08)*1.9),.5)}}
 
 const GE={b:{},bad:{},w:{},p:{},use:[],keep:2,on:null,loop:{sy:[59.4739,118.5508],ne:[.032,85.3653],cn:[10.6767,70.4163]},key:{gz:54,te:54,cn:54,sy:62,ne:58},
-  m:{film:['cn',.6,{lp:5200,wet:.1,old:'dinner',nx:'gz'}],quilt:['gz',.8,{nx:'te'}],sea:['te',.66,{lp:1500,nx:'gz'}],dinner:['gz',.84,{nx:'te'}],gate:['cn',.56,{lp:5000,wet:.12,nx:'sy'}],bike:['sy',.86,{sw:1}],summer:['sy',.92,{nx:'ne'}],
-    rain:['ne',.6,{wet:.08,nx:'te'}],wall:['te',.72,{old:'rain',nx:'gz'}],river:['gz',.84,{nx:'ne'}],back:['ne',.5,{lp:4200,wet:.1,old:'gate',nx:'gz'}],walk:['sy',.7,{old:'river',nx:'gz'}],finale:['te',.96,{at:88,nx:'sy'}]}};
+  /* 留白：该听的地方没有曲子；有曲子的地方弹完一句就收，不循环 */
+  m:{film:['gz',0,{}],quilt:['gz',0,{}],sea:['gz',0,{}],dinner:['gz',0,{}],
+    draw:['gz',.58,{sg:[26.4,46.7],nat:1}],talk:['gz',.66,{sg:[26.4,46.7],nat:1}],
+    gate:['sy',0,{}],summer:['sy',0,{}],bike:['sy',.82,{sw:1}],rain:['gz',0,{}],street:['gz',0,{}],wall:['gz',0,{}],night:['gz',0,{}],
+    river:['gz',0,{}],palm:['gz',0,{}],back:['gz',0,{nx:'te'}],finale:['te',.86,{sg:[134,160.5],nat:1}],
+    walk:['te',0,{}],bowl:['te',0,{}],boats:['te',0,{}],pack:['te',0,{}],bye:['te',.7,{sg:[87.7,101.7],nat:1}]}};
+/* 琴声也留白：手底下点出来的筝，隔七秒才响一声；曲子正弹着就不响。随手拖墨是玩家自己在弹，一秒多一声。
+   “弹一张画”、画路、点星星、七章最后几步本来就是弹着玩的，不照七秒算。没响的时候，手指落处有一点纸的声音 */
+const ZQ={t:-1e9,tt:-1e9,till:-1e9},zFree=()=>!!(HINT&&/随便画|再画一笔|一笔画|把路画|往纸外头画|星星出来了|还剩几步/.test(HINT.text||''));
+function zGate(at,o){const n=performance.now();if(o.fr||QN.keep)return true;if(zFree()){if(at>.03||n-ZQ.t<420)return false;ZQ.t=n;return true}if(at<.03&&n>ZQ.till&&n-ZQ.t>=(o.own?1300:7000)){ZQ.t=n;return true}
+  if(at<.03&&n-lastIn<260&&n-ZQ.tt>200){ZQ.tt=n;noise(.035,{ft:'lowpass',f:760,gain:.045,att:.004,pan:o.pan||0})}return false}
 function geNeed(s){GE.use=[s,...GE.use.filter(x=>x!==s)];if(GE.b[s]||GE.bad[s])return Promise.resolve();if(GE.w[s])return GE.w[s];return GE.w[s]=(async()=>{try{const u=window.PACK&&PACK['ge_'+s]||window.PKLD&&await PKLD('ge_'+s);if(!u)throw 0;const b=atob(u.slice(u.indexOf(',')+1)),n=b.length,a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=b.charCodeAt(i);
   const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;let c;try{c=new OC(2,32000,32000)}catch(e){c=new OC(2,44100,44100)}
   GE.b[s]=await new Promise((r,j)=>{const p=c.decodeAudioData(a.buffer,r,j);if(p&&p.catch)p.catch(j)});for(const x of Object.keys(GE.b))if(x!==GE.on&&GE.use.indexOf(x)>=GE.keep)delete GE.b[x]}catch(e){GE.bad[s]=1}delete GE.w[s]})()}
 GE.all=()=>{GE.keep=9;return Promise.all(Object.keys(GE.key).map(geNeed))};
-geNeed('gz').then(()=>geNeed('cn'));
+geNeed('gz').then(()=>geNeed('sy'));
 const geAt=(s,x)=>{const [a,e]=GE.loop[s]||[0,GE.b[s].duration];return x<e?x:a+(x-a)%(e-a)};
-function gePlay(n,live,old){const [s,v,o]=GE.m[n],mb=MB;let T=0,x0=0,G=null;GE.on=s;
+function geOne(n,live,s,v,o,mb){const [a,b]=o.sg,t1=now()+(o.wait||0);const go=()=>{if(!live()||!A||GE.bad[s])return;const B=GE.b[s];if(!B){geNeed(s);return setTimeout(go,120)}const w=t1-now();if(w>.15)return setTimeout(go,Math.min(500,w*1000-60));
+    const t=now()+.03,l=Math.min(b,B.duration)-a,q=A.createBufferSource(),g=A.createGain();q.buffer=B;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.35);if(!o.wait&&musicOn)mb.gain.setTargetAtTime(MVOL,t,n==='finale'?1.1:.22);/*留白记号*/
+    if(o.nat)g.gain.setTargetAtTime(0,t+l-.25,.12);else{g.gain.setValueAtTime(v,t+l-4.5);g.gain.linearRampToValueAtTime(v*.3,t+l-1.6);g.gain.linearRampToValueAtTime(0,t+l)}
+    let z=q;if(o.lp){z=A.createBiquadFilter();z.type='lowpass';z.frequency.value=o.lp;z.Q.value=.5;q.connect(z)}z.connect(g);g.connect(mb);if(o.wet&&YIN.ok){const w9=A.createGain();w9.gain.value=o.wet;g.connect(w9);w9.connect(yOut().rv)}q.start(t,a,l+.6);ZQ.till=performance.now()+l*1000+2500};go()}
+function gePlay(n,live,old){const [s,v,o]=GE.m[n],mb=MB;let T=0,x0=0,G=null;GE.on=s;geNeed(s).then(()=>{if(o.nx&&live())geNeed(o.nx).then(()=>{GE.use=[s,o.nx,...GE.use.filter(x=>x!==s&&x!==o.nx)]})});if(!v)return;if(o.sg)return geOne(n,live,s,v,o,mb);
   const go=()=>{if(!live()||!A)return;if(GE.bad[s]){k9(o.old||n);return old&&old(live)}const B=GE.b[s];if(!B){geNeed(s);return setTimeout(go,120)}geNeed(s);
     const t=now(),p=GE.p[s],g=p?t-p.t:1e9,q=A.createBufferSource(),L=GE.loop[s];G=A.createGain();x0=g<1.2?geAt(s,p.x+g):g<240&&(!o.at||p.n===n)?p.x:o.at||0;T=t;
-    q.buffer=B;q.loop=true;if(L){q.loopStart=L[0];q.loopEnd=L[1]}G.gain.value=o.sw?v*.5:v;let z=q;if(o.lp){z=A.createBiquadFilter();z.type='lowpass';z.frequency.value=o.lp;z.Q.value=.5;q.connect(z)}z.connect(G);G.connect(mb);
-    if(o.wet&&YIN.ok){const w=A.createGain();w.gain.value=o.wet;G.connect(w);w.connect(yOut().rv)}q.start(t,x0);if(o.nx)setTimeout(()=>{if(live())geNeed(o.nx).then(()=>{GE.use=[s,o.nx,...GE.use.filter(x=>x!==s&&x!==o.nx)]})},6000);
+    q.buffer=B;q.loop=true;if(L){q.loopStart=L[0];q.loopEnd=L[1]}G.gain.value=o.sw?0:v;let z=q;if(o.lp){z=A.createBiquadFilter();z.type='lowpass';z.frequency.value=o.lp;z.Q.value=.5;q.connect(z)}z.connect(G);G.connect(mb);
+    if(o.wet&&YIN.ok){const w=A.createGain();w.gain.value=o.wet;G.connect(w);w.connect(yOut().rv)}q.start(t,x0);
     const tk=()=>{if(live()){GE.p[s]={x:x0+now()-T,t:now(),n};GE.p[s].x=L||GE.b[s]?geAt(s,GE.p[s].x):GE.p[s].x;setTimeout(tk,250)}else{try{q.stop(now()+8)}catch(e){}}};tk()};
-  if(o.sw)MUS.step=()=>{if(!G||!live())return;const t=now(),k=G.gain;k.cancelScheduledValues(t);k.setTargetAtTime(v,t,.2);k.setTargetAtTime(v*.42,t+1.1,1)};go()}
+  if(o.sw)MUS.step=()=>{if(!G||!live())return;const t=now(),k=G.gain;k.cancelScheduledValues(t);k.setTargetAtTime(v,t,.2);k.setTargetAtTime(0,t+1.4,.8);/*留白蹬车*/};go()}
 const k9=yKey;yKey=n=>{const g=GE.m[n];if(!g||GE.bad[g[0]])return k9(g&&g[2].old||n);KEY=440*Math.pow(2,(GE.key[g[0]]-69)/12);PENT=[0,2,4,7,9]};
-for(const n in GE.m){const c=CUES[GE.m[n][2].old||n];CUES[n]=live=>{gePlay(n,live,c);if(n==='quilt')MUS.phrase=()=>{for(let i=0;i<5;i++)zheng(pent(4+i),i*.16,{gain:.12,wet:.4})}}}
+for(const n in GE.m){delete YUN[n];const c=CUES[GE.m[n][2].old||n];CUES[n]=live=>{gePlay(n,live,c);if(n==='quilt')MUS.phrase=()=>{for(let i=0;i<5;i++)zheng(pent(4+i),i*.16,{gain:.12,wet:.4})}}}
+{const z=zheng,q=qin,d=dizi;zheng=(f,at=0,o={})=>{if(A&&zGate(at,o))z(f,at,o)};qin=(f,at=0,o={})=>{if(A&&zGate(at,o))q(f,at,o)};dizi=(f,at,dur,o={})=>{if(A&&zGate(at,o))d(f,at,dur,o)}}
 
 const RDD9='186,70,54',BLU9='72,102,142',ORG9='212,128,50',GRN9='98,128,88',PN9='58,52,48';
 const boil=()=>RM?0:Math.floor(performance.now()/190)%3;
@@ -2902,7 +2917,7 @@ async function sceneRoad2(){
 /* ---- 第二天：装箱子、一路去送、车窗、冷锅、夜里的两下 ---- */
 async function sceneSend(){
   const F={pk:{},lid:0,ing:[],pos:{},drag:null,ji:0,di:0,sh:0},hit=(k,ms=700)=>{const q=(performance.now()-(F.pk[k]||-1e9))/ms;return q<1?Math.sin(Math.PI*q):0},poke=k=>{F.pk[k]=performance.now()};
-  setDark(false);clearInk();stopCam();cam.img=null;toys=[];hint(null);music('dinner');ambience('day');POT.g=0;Object.assign(PGZ,{z:1,m:0});tblSet('day',F.ing);
+  setDark(false);clearInk();stopCam();cam.img=null;toys=[];hint(null);music('pack');ambience('day');POT.g=0;Object.assign(PGZ,{z:1,m:0});tblSet('day',F.ing);
   const ids=['ju','dan','bi','wan','shui','bei'].concat(MEM.moon?['yue']:[]),at0={ju:[13,17],dan:[29,11],bi:[44,11],yue:[57,10],wan:[71,13],shui:[87,17],bei:[90,41]},CX=50,CY=53;for(const k of ids)F.pos[k]=[...at0[k]];
   pgRun(F,(c,t,s)=>{di9(c,53);zi9(c,'带哪三样',7,6,3,{al:'left',a:cl9(s*2)});const sk=F.sh>performance.now()?Math.sin(t/24)*.7:0;
     xiang9(c,CX+sk,CY,34,F.lid,()=>{F.ing.forEach((k,i)=>{if(F.lid>.3)it9(c,k,CX-9+i*9,CY-15.5+Math.abs(i-1)*1.2,8,t)});if(F.ji>0)ji9(c,CX+13,CY-11.5-F.ji*3.4,5.4,t,{dir:-1});if(F.di>0)wa9(c,'di',CX,CY+3-F.di*8,21,t,{front:1,eye:hit('di')?'happy':'dot',mouth:'flat',look:Math.sin(t/800)*.6})});
@@ -2941,7 +2956,7 @@ async function sceneSend(){
     wa9(c,'di',sx(0),gy,13*z,t,{...W9,mouth:'big',eye:'happy',hop:hit('di'),arm:[[-.18,-.3],[.24,-.62-.06*Math.sin(t/130)]]});
     if(G.j.mo){const x=X0+(12+58*(1-J('mo')))*z;mt9(c,x,gy,11*z,t,{walk:mv||J('mo')<1,dir:J('mo')<1?-1:1,hop:hit('mo')})}
     if(G.p>.8){const x=wx(338);if(x<130){zhan9(c,x+6,gy,14,t,{eye:'dot'});che9(c,x-0+30,gy,34,t)}}};
-  music('finale');await pgTurn(F,walkD);
+  music('bye');await pgTurn(F,walkD);
   toy(()=>pxy([60+24*ez9(cl9((G.p-.1)/.55)),42]),()=>FPG().u*6,()=>{poke('di');zhengPluck(8);S.drop(.2,.05)});toy(()=>G.j.men?pxy([84-68*.8,34]):[-999,-999],()=>FPG().u*9,()=>{poke('men');S.knuckle()});
   {let ph=0,no=0;const T9=far?1:1.35;hint({at:()=>pxy([42,34]),kind:'drag',dir:[1,0],len:.42,text:'往右拖，带大家往车站走'});sceneInput=e=>{if(e.type==='drag'&&e.dx>0)G.v=Math.min(.085*T9,G.v+e.dx/FPG().w*.075);if(e.type==='push'||e.type==='enter')G.v=Math.min(.085*T9,G.v+.03)};
     const LN=[[.03,'小满','小时候放学，没有人来接我。',3000],[.2,'小满','连小鸡都有人接。',2600],[.4,'弟弟','北门，你慢点。蜗牛要掉了。',2600],[.56,'小满','别接。让它响。',2400],[.74,'小满','这一回，全家都来送。',3800]];let lt=performance.now();
@@ -3030,7 +3045,7 @@ async function sceneSend(){
     qin(deg(1,-1),0,{gain:.42,wet:.6});qin(deg(5,-1),.16,{gain:.3,wet:.6});const all=[];LOU.forEach(([x,w,h,n9,m9],i)=>{for(let a=0;a<n9;a++)for(let b=0;b<m9;b++){const [p,q]=lwin(i,a,b);all.push([Math.hypot(p-W/2,(q-PY())*.8)/Math.max(W,H),i+'_'+a+'_'+b,lit9(i,a,b)])}});all.sort((p,q)=>p[0]-q[0]);const t0=performance.now();all.forEach(([d,k,l],j)=>{if(!l)Z.L[k]={on:1,t:t0+200+d*4200}});for(let j=0;j<9;j++)setTimeout(()=>{if(A)zhengPluck([1,3,5,6,8,10,11,13,15][j])},240+j*190);tween(Z,{gl:1},2200);await sleep(2900)}
   sceneInput=null;fade.c='#000';await tween(fade,{a:1},1500);setDark(false)}
 
-const YQ9='<div class="yq"><b>配乐</b><br>Guzheng City、Shenyang<br>Kevin MacLeod（incompetech.com），CC BY 4.0，有删减<br>All The Tea In China<br>Shane Ivers（silvermansound.com），CC BY 4.0，有删减<br>Neon Night Market　Synth-thetic，CC0<br>Chipnese　Spring Spring，CC0</div>';
+const YQ9='<div class="yq"><b>配乐</b><br>Guzheng City、Shenyang<br>Kevin MacLeod（incompetech.com），CC BY 4.0，有删减<br>All The Tea In China<br>Shane Ivers（silvermansound.com），CC BY 4.0，有删减</div>';
 function showEnd(sh){
   const id=R.id,L=[],add=(t,ic,f)=>L.push({t,ic,f}),IC=(k,s=1)=>(c,x,y,r,t)=>{c.save();c.translate(x,y);c.scale(r/7,r/7);it9(c,k,0,0,8*s,t);c.restore()},D9=fn=>(c,x,y,r,t)=>{c.save();c.translate(x,y);c.scale(r/7,r/7);fn(c,t);c.restore()};
   if(sh)add('回家的路：本来一分钟，我画了好长',D9((c,t)=>jia9(c,0,4,8,t,{eye:1})),()=>[2,4,6].forEach((n,i)=>setTimeout(()=>zhengPluck(n),i*90)));
@@ -3185,7 +3200,7 @@ const wallEnd=()=>cached9('gpwe',70,640,g=>{g.fillStyle='#a9a4b0';g.fillRect(0,3
 const gapFoot=()=>cached9('gpft',900,56,g=>{srand(77);wash(g,rectPts(-8,24,916,18),'138,134,146',.85,{blur:1.4,jitter:4});inkLine(g,lineTo2(0,23,900,24),2.4,'52,48,56',.8,{dry:.12});inkLine(g,lineTo2(0,42,900,42),2.8,'44,40,48',.85,{dry:.08});for(let x=40;x<900;x+=60+50*rnd())inkLine(g,lineTo2(x,24,x+3*rnd(),42),1.4,'60,54,62',.5);for(let i=0;i<26;i++){const x=900*rnd(),h=9+16*rnd();for(let k=0;k<4;k++)inkLine(g,[[x+k*2,26],[x+k*2+(k-1.5)*2,26-h*.6],[x+k*2+(k-1.5)*5,26-h]],1.3,'82,104,96',.7)}});
 function rollTag(c,s,col,x,y,fs,a,t){if(a<=.01)return;c.save();c.globalAlpha=a;c.font=`600 ${fs}px ${HAND}`;c.textAlign='center';c.textBaseline='middle';const w=c.measureText(s).width+fs*1.3,h=fs*1.85,X=Math.max(w/2+10,Math.min(W-w/2-10,x)),l=fs*.62;c.strokeStyle='rgba(66,56,48,.7)';c.lineWidth=1.3;for(const e of [-1,1]){c.beginPath();c.moveTo(x+e*fs*.16,y);c.lineTo(X+e*fs*.7,y+l+2);c.stroke()}c.translate(X,y+l);c.rotate(Math.sin(t/620)*.018);c.shadowColor='rgba(60,44,40,.35)';c.shadowBlur=9;c.shadowOffsetY=3;c.fillStyle='#fbf5e8';c.beginPath();c.moveTo(-w/2,1);c.lineTo(w/2,-1);c.lineTo(w/2-2,h);c.lineTo(-w/2+2,h-2);c.closePath();c.fill();c.shadowColor='transparent';c.strokeStyle='rgba(66,56,48,.6)';c.lineWidth=1.3;c.stroke();c.fillStyle=`rgb(${col})`;c.fillText(s,0,h/2+1);c.restore()}
 async function walkHome(){
-  dissolve(2200);cam.img=null;piece('渔舟唱晚')||music('walk');ambience('dusk');
+  dissolve(2200);cam.img=null;piece('渔舟唱晚')||geNeed('sy')/* 不起新曲：六章那一段跟着走进街里，自己弹完，剩下的路只有脚步声 */;ambience('dusk');
   const pt=W<H,VZ=z=>pt?1+(z-1)*.55:z,mins=MP.mins,far=mins>=20,mid=mins>=8,NL=mid?3:2/* 【第七十五版】最远也走三段墙，原来横屏四段，空走太久 */,SZ=pt?.86:1,OFF=.25*SZ;
   const lw=()=>laneC().w/H,wd=()=>NL*lw(),end=()=>wd()-(pt?.36:.5),cl=(a,b,x)=>Math.max(a,Math.min(b,x));
   const C={x:0},A9={x:W/H*(pt?.34:.3),v:0,dir:1,f:1,ph:0},B9={dir:1,f:1,ph:0,free:1,st:'with',t:0,n:0,k:0,v:0};B9.x=A9.x+OFF;const x0=A9.x;
@@ -3257,7 +3272,7 @@ async function walkHome(){
   const step=()=>{const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;T+=dt;
     let want=0;const gx=TL.on?cl(W*.32,W*.68,vp([X(A9.x),0])[0]):vp([X(A9.x),0])[0];/* 镜头摇去看后头时她会出画，按右边还是往右走 */
     if(P9.on&&n-P9.t>150){const d=(P9.x-gx)/W;if(Math.abs(d)>.035)want=Math.sign(d)*(.2+(pt?.18:.36)*cl(0,1,(Math.abs(d)-.1)/.42))/* 竖屏屏幕窄，走多快手都牵着，弟弟不出画 */}else if(kb&&n-kb.t<650)want=kb.dir*.34;if(SN9.st)want=0;
-    A9.v+=(want-A9.v)*Math.min(1,dt*5);const px=A9.x;A9.x=cl(W/H*.1,end(),A9.x+A9.v*dt);const go=Math.abs(A9.x-px)/Math.max(dt,.001)>.02;moved+=Math.abs(A9.x-px);if(Math.abs(A9.v)>.03)A9.dir=Math.sign(A9.v);
+    if(!A9.mu&&A9.x-x0>(end()-x0)*.55){A9.mu=1;music('walk')}/* 走过半条街，曲子才起 */A9.v+=(want-A9.v)*Math.min(1,dt*5);const px=A9.x;A9.x=cl(W/H*.1,end(),A9.x+A9.v*dt);const go=Math.abs(A9.x-px)/Math.max(dt,.001)>.02;moved+=Math.abs(A9.x-px);if(Math.abs(A9.v)>.03)A9.dir=Math.sign(A9.v);
     A9.ph+=go?Math.abs(A9.x-px)*17.7:(Math.round(A9.ph/Math.PI)*Math.PI-A9.ph)*Math.min(1,dt*6);still=go?0:still+dt;
     {const k=Math.floor(A9.ph/Math.PI+.5);if(k!==sa){sa=k;if(go){S.step(k%2?.6:-.6);if(k%2)zhengPluck([0,2,3,5,4,3,2,1][(k>>1)%8])}}}
     /* 【第九十二版】竖屏一回头，弟弟缩到姐姐身后，两个人都留在画面里 */B9.tk=(B9.tk||0)+((pt&&TL.on&&TL.look&&TL.turn&&!said.d?1:0)-(B9.tk||0))*Math.min(1,dt*4);const OF9=OFF*(1-.36*B9.tk)+Math.max(0,B9.g)*(pt?.03:.15)+Math.max(0,A9.g)*.04,home=A9.x+OF9,gap=home-B9.x,lag=Math.abs(gap),fast=Math.abs(A9.v)>.4;let sp=0;
@@ -3563,7 +3578,7 @@ async function sceneTitle(){dye('title');
   const box=document.createElement('div');box.id='title';const sv=Number(localStorage.getItem('dn_ch')||0);
   TTL.sea=TTL.hop=TTL.pot=-1e9;TTL.amb=0;
   box.innerHTML='<div class="big" aria-label="骑白马 过莲塘">'+[...'骑白马过莲塘'].map((z,i)=>(i===3?'<i></i>':'')+`<span data-i="${i}">${z}</span>`).join('')+'</div><div class="sm">接小满回家</div><div class="bt">'+(sv>0?'<button class="m1" data-k="go">接着玩</button><button data-k="new">开始</button>':'<button class="m1" data-k="new">开始</button>')+'<button data-k="show">先玩四分钟</button></div><div class="b2">'+(MEM.ends||MEM.visits?'<button data-k="back">回定南</button>':'')+'<button data-k="qin">弹一张画</button><button data-k="ch">章节</button><button data-k="yq">配乐</button></div><div class="ear">全程约二十分钟　宜戴耳机　片名能弹</div>'+YQ9;
-  {const SP=[...box.querySelectorAll('.big span')],on=()=>{if(!A)audioInit();if(A.resume)A.resume()},ring9=(i,g=1,quiet)=>{const e=SP[i];e.classList.remove('tz');void e.offsetWidth;e.classList.add('tz');if(quiet)return;const x=(e.getBoundingClientRect().left/W*2-1)*.7;zheng(pent([5,6,8,6,9,3][i]),0,{gain:.2*g,wet:.5,pan:x});if(i===2&&g===1){TTL.hop=performance.now();S.ring(0,.5)}if(i===5&&g===1&&performance.now()-TTL.sea>8200){TTL.sea=performance.now();TTL.amb=1;qin(deg(6,-2),.05,{gain:.34,wet:.6});ambience('sea')}};
+  {const SP=[...box.querySelectorAll('.big span')],on=()=>{if(!A)audioInit();if(A.resume)A.resume()},ring9=(i,g=1,quiet)=>{const e=SP[i];e.classList.remove('tz');void e.offsetWidth;e.classList.add('tz');if(quiet)return;const x=(e.getBoundingClientRect().left/W*2-1)*.7;zheng(pent([5,6,8,6,9,3][i]),0,{gain:.2*g,wet:.5,pan:x,fr:1});if(i===2&&g===1){TTL.hop=performance.now();S.ring(0,.5)}if(i===5&&g===1&&performance.now()-TTL.sea>8200){TTL.sea=performance.now();TTL.amb=1;qin(deg(6,-2),.05,{gain:.34,wet:.6});ambience('sea')}};
   let lt=-1,dn=0;const at=e=>{const o=document.elementFromPoint(e.clientX,e.clientY);return o&&o.dataset&&o.dataset.i!==undefined&&o.closest('.big')?+o.dataset.i:-1};
   box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;on();dn=1;const i=at(e);lt=i;if(i>=0){ring9(i);return}const [rx,ry]=P(.3+rider.dx,.7+rider.dx*SLOPE),[mx,my]=P(.075,.7);if(Math.hypot(e.clientX-rx,e.clientY-ry)<H*.24){TTL.hop=performance.now();S.ring(0,.9)}else if(Math.hypot(e.clientX-mx,e.clientY-my)<H*.22){TTL.pot=performance.now();S.settle(-.6)}});
   box.addEventListener('pointermove',e=>{if(!dn&&(e.pointerType!=='mouse'||!A||A.state!=='running'))return;const i=at(e);if(i!==lt){lt=i;if(i>=0)ring9(i,dn?1:.55)}});for(const n of ['pointerup','pointercancel'])box.addEventListener(n,()=>{dn=0;lt=-1});
@@ -3742,11 +3757,11 @@ async function sceneDinner(){dye('dinner');
     if(e.type==='up'&&st.held){st.held=false;if(Math.hypot(st.hu-HOME_T[0],(st.hv-HOME_T[1])*L.ph/L.pw)<.16)tween(st,{hu:HOME_T[0],hv:HOME_T[1]},250).then(()=>{st.homeOn=true;S.pencil(0);zhengPluck(4)})}if(e.type==='enter'){tween(st,{hu:HOME_T[0],hv:HOME_T[1]},500).then(()=>{st.homeOn=true;S.pencil(0)})}};
   await until(()=>st.homeOn);hint(null);sceneInput=null;st.showT=false;if(SAY)SAY.done();await tk;
   bg(say('小满','下个小坡就到了。你这都画哪儿去了？',{hold:2300}));st.kw=.001;bg((async()=>{await mapV(.32,.6,1.7,700);await mapV(.66,.52,1.62,1700)})());for(let i=0;i<9;i++)setTimeout(()=>{if(A&&st.kw<1)S.step(-.3+i*.07)},200+i*230);await tween(st,{kw:1},2100,u=>u);zhengPluck(6);zhengPluck(8);st.kh=performance.now();
-  toy(()=>[L.px+L.pw*.7,L.py+L.ph*.47],()=>L.ph*.11,()=>{if(st.f>0)return;st.kh=performance.now();S.step(0);zhengPluck(7)});toyCam();bg(say('弟弟','你看背面，还有……',{hold:60000}));bg(mapV(.26,.78,1.42,1300));await sleep(700);
+  toy(()=>[L.px+L.pw*.7,L.py+L.ph*.47],()=>L.ph*.11,()=>{if(st.f>0)return;st.kh=performance.now();S.step(0);zhengPluck(7)});toyCam();music('draw')/* 弹到一半，等电话来断 */;bg(say('弟弟','你看背面，还有……',{hold:60000}));bg(mapV(.26,.78,1.42,1300));await sleep(700);
   {let on=false,dn=false;hint({at:()=>vp([L.px+16+L.ph*.31*st.cl,L.py+L.ph-16-L.ph*.31*st.cl]),kind:'drag',dir:[.707,-.707],len:()=>L.ph*.6*VW.z/Math.min(W,H),text:'弟弟叫你看背面。捏住左下角，往右上掀'});
     sceneInput=e=>{if(e.type==='down'){const q=iv(e);on=Math.hypot(q.x-L.px,q.y-L.py-L.ph)<Math.max(90,L.ph*.6)}if(e.type==='drag'&&on&&!dn){st.cl=Math.max(0,Math.min(1,st.cl+(e.dx-e.dy)/(L.ph*1.24*VW.z)));if(Math.random()<.15)S.swish(-.3)}if(e.type==='up'&&!dn){on=false;if(st.cl<.55)tween(st,{cl:0},260)}if((e.type==='enter'||e.type==='push')&&!dn){dn=true;tween(st,{cl:.62},600)}};
     await until(()=>st.cl>=.6);sceneInput=null;hint(null);S.pencil(-.2);await sleep(420)}
-  clearSay();st.ring=true;tween(st,{ph:1},500);S.phone();setTimeout(()=>{S.swish(-.4);tween(st,{cl:0},620)},420);let n9=0;const pti=every(()=>{if(st.ring&&++n9<4)S.phone(.85-n9*.18)},4200);bg(sleep(260).then(()=>phV(1.55,900)));
+  clearSay();music(null,.09);st.ring=true;tween(st,{ph:1},500);S.phone();setTimeout(()=>{S.swish(-.4);tween(st,{cl:0},620)},420);let n9=0;const pti=every(()=>{if(st.ring&&++n9<4)S.phone(.85-n9*.18)},4200);bg(sleep(260).then(()=>phV(1.55,900)));
   hint({at:()=>vp(phoneAt()),kind:'tap',text:'手机响了。点一下，接电话'});
   await wait(e=>e.type==='enter'||e.type==='tap'&&Math.hypot(iv(e).x-phoneAt()[0],iv(e).y-phoneAt()[1])<Math.min(W,H)*.2);
   st.ring=false;clearInterval(pti);hint(null);tween(st,{call:1},420);setMuffle(.8);bg(say('小满','等一下。',{hold:1900}));await sleep(500);bg(wide(1100));await lookUp(1100);await sleep(250);bg(vwTo(pt?.4:.4,.58,VZ(1.15),3600));
@@ -4003,7 +4018,7 @@ async function sceneShelter(sh){dye('shelter');
       if(st.bell>.12+said*.3&&said<3){bg(nar(L[said],{hold:2600}));said++;/* 【第七十二版】念到哪种路，地上就换成哪种 */if(said===2)tween(st,{sm:1},700);if(said===3){tween(st,{sm:0},900);tween(st,{street:.9},1500)}for(let i=0;i<6;i++)noise(.03+said*.02,{f:said===1?2600:said===2?900:500,q:2,gain:.05*said,at:i*(.32-.04*said),pan:-.8+i*.3})}return st.bell>=1});
   }finally{clearInterval(bt)}
   hint(null);sceneInput=null;st.held=false;tween(st,{sign:1,street:1},2200);tween(st,{ws:0},2600);stopCam();bg(tween(cam,{fx:W<H?.52:.56,fy:.5,z:W<H?1:1.06},2600));
-  /* 【新】第七十六版：站牌换了字，点一下指给阿婆看，她才应声 */{const at=()=>P(.4295,.25),t8=performance.now();bg(nar('站牌上换了字。下街是解放路的旧名，阿婆等到了。',{hold:600000}));await sleep(900);if(await opt({at,kind:'tap',text:'站牌换了字。点一下，指给阿婆看'},tapAt(at,()=>Math.max(90,U()*.09)),2600))zhengPluck(6);await sleep(Math.max(0,2300-(performance.now()-t8)));clearSay()}S.bowl();tween(st,{nod:1},500).then(()=>tween(st,{nod:0},600));if(st.mq){st.mq.go=1;st.mq.to=.52}await say('阿婆','哎。来了。',{hold:1000});
+  /* 【新】第七十六版：站牌换了字，点一下指给阿婆看，她才应声 */{const at=()=>P(.4295,.25),t8=performance.now();bg(nar('站牌上换了字。下街是解放路的旧名，阿婆等到了。',{hold:600000}));await sleep(900);if(await opt({at,kind:'tap',text:'站牌换了字。点一下，指给阿婆看'},tapAt(at,()=>Math.max(90,U()*.09)),2600))zhengPluck(6);await sleep(Math.max(0,2300-(performance.now()-t8)));clearSay()}music('street');S.bowl();tween(st,{nod:1},500).then(()=>tween(st,{nod:0},600));if(st.mq){st.mq.go=1;st.mq.to=.52}await say('阿婆','哎。来了。',{hold:1000});
   curtC();granSil();stopCam();bg(tween(cam,W<H?{fx:.565}:{fx:.565,fy:.5,z:1.24},1600));S.swish(-.1);bg(nar('她起身，头也不回，拐进了旧街。',{hold:600000}));await tween(st,{pull:0},760,u=>1-(1-u)**3);st.gran=0;st.sil=1;for(let i=0;i<5;i++)setTimeout(()=>{if(A)S.step(-.25-i*.09)},300+i*380);bg(tween(st,{sx:1},2300,u=>u));bg(sleep(1300).then(()=>tween(st,{sil:0},1100)));await sleep(700);
   {let v=0;hint({at:()=>P(.605-.1*st.pull,.5),kind:'drag',dir:[-1,0],len:W<H?.3:.24,text:'她拐到帘子后头去了。按住帘子往左拉，追过去'});sceneInput=e=>{if(e.type==='drag'){v=Math.min(1,v+Math.abs(e.dx)/(G.iw*.13));if(Math.random()<.1)S.swish(-.1)}if(e.type==='enter'||e.type==='push')v=Math.min(1,v+.5)};await until(()=>{st.pull+=(v-st.pull)*.12;return v>=1&&st.pull>.97});sceneInput=null;hint(null);S.lift();clearSay()}
   go(.565,.54,1.5,2600);bg(nar('帘子后面却只有一张长椅。网兜还在。',{hold:600000}));await sleep(1300);/* 【第七十二版】隔着雨，她在椅背后头应这一声，再一颠一颠走远。画早就有，点亮它的那一句丢了 */st.fw=0;bg(sleep(520).then(()=>tween(st,{far:1},700)));await say('小满','阿婆，你的橘子！',{hold:1500});st.fh=performance.now()+150;bg(sleep(1500).then(()=>tween(st,{fw:1},4200,u=>u)));bg(say('阿婆','帮我分掉。你一个人吃，酸。',{hold:600000}));await sleep(900);
@@ -4232,11 +4247,11 @@ async function sceneBridge(sh){dye('bridge');
   /* 【第五十版】挠他的手：划一下，指头乱扭；停手，又张开；挠够了，缩成一个拳头逃上去。六秒没人碰，照旧自己走开 */
   {const L=Math.min(W,H)*1.5,on9=e=>{const [hx,hy,w]=hg();return Math.abs(e.x-hx)<w*.62&&e.y<hy+w*.1};let d=0,sd=0,lt=performance.now(),said=0,go9=0;const t0=lt;MEM.tick=0;
     hint({at:()=>{const [x,y,w]=hg();return[x-w*.17,y-w*.78]},kind:'drag',dir:[1,0],len:.3,opt:1,text:'按住他的手背来回划，挠挠他'});HINT.demo=true;
-    const scr=q=>{d+=q;sd+=q;lt=performance.now();if(sd>L*.15){sd=0;S.hee(-.1);noise(.05,{f:2600,q:1.3,gain:.05,att:.01})}if(!said){said=1;clearSay();zhengPluck(8);bg(say('弟弟','别挠！痒！',{hold:600000}))}};
+    const scr=q=>{d+=q;sd+=q;lt=performance.now();if(sd>L*.15){sd=0;S.hee(-.1);noise(.05,{f:2600,q:1.3,gain:.05,att:.01})}if(!said){said=1;clearSay();zhengPluck(8);music('palm');bg(say('弟弟','别挠！痒！',{hold:600000}))}};
     sceneInput=e=>{if(go9)return;if(e.type==='drag'&&on9(e))scr(Math.hypot(e.dx,e.dy));if(e.type==='tap'&&on9(e))scr(L*.12);if(e.type==='enter')scr(L*.4)};
     await until(()=>{const n=performance.now(),a=n-lt<260&&d>0;X.tk=(X.tk||0)+((a?1:0)-(X.tk||0))*.25;X.fl=(X.fl||0)+((a?.35+.65*Math.min(1,d/L):0)-(X.fl||0))*.12;X.ps=a&&Math.floor(n/135)%2?'half':'flat';/* 【第七十六版】一张一合地躲，原来那只指头拧在一起 */return d>=L||n-t0>(d>0?15000:6200)&&n-lt>900});
     go9=1;sceneInput=null;hint(null);if(d>0){MEM.tick=1;saveMem();X.ps='fist';X.tk=.8;S.hee(0);sleep(260).then(()=>S.hee(.1)).catch(()=>{});bg(tween(X,{fl:0,tk:.25},420));bg(say('弟弟','哈哈哈哈！不许挠！',{hold:600000}));await sleep(1500);X.gq=1}X.tk=X.fl=0}
-  clearSay();S.lift();if(BT.on){BT.wob=1;toys=[];bg(tween(BT,{k:0},X.gq?700:900,u=>u*u).then(()=>{BT.on=0}))}await tween(X,{go:1},X.gq?460:900,u=>u*u);tween(X,{lk:0},700);X.hd=0;X.ps='flat';tween(paper,{curl:0,light:0},600);ambience('night');
+  clearSay();S.lift();if(BT.on){BT.wob=1;toys=[];bg(tween(BT,{k:0},X.gq?700:900,u=>u*u).then(()=>{BT.on=0}))}await tween(X,{go:1},X.gq?460:900,u=>u*u);tween(X,{lk:0},700);X.hd=0;X.ps='flat';tween(paper,{curl:0,light:0},600);music(null);ambience('night');
   deskR={x:W*.2,y:H*.2,w:W*.6,h:H*.6};let grip=-1e9;
   deskDraw=(c,t,r)=>{deskR=r;c.save();c.globalCompositeOperation='soft-light';const g=c.createRadialGradient(r.x+r.w*.85,r.y,0,r.x+r.w*.85,r.y,r.w);g.addColorStop(0,'rgba(255,210,140,.7)');g.addColorStop(1,'rgba(255,210,140,0)');c.fillStyle=g;c.fillRect(r.x,r.y,r.w,r.h);c.restore();
     c.save();c.translate(r.x+r.w-4,r.y+r.h*.2);c.rotate(.03+Math.sin(t/900)*.02);const rw=r.w*.13,rh=Math.min(r.h*.6,rw*2.9);c.fillStyle='rgba(250,247,240,.96)';c.fillRect(0,0,rw,rh);c.fillStyle='rgba(40,36,32,.7)';c.font=`${rw*.2}px "Noto Serif SC",serif`;c.fillText('大世界',rw*.12,rw*.32);for(let i=0;i<7;i++)c.fillRect(rw*.12,rw*.5+i*rh*.07,rw*(.3+((i*37)%50)/100),1);c.restore();
@@ -4406,7 +4421,7 @@ async function sceneBack(){dye('back');BKD.a=0;BSX.v=0;
   B.dn=Math.min(B.dn,1);tween(B,{dn:0},500);B.lt=()=>{const T=tailG(),q=backGeo(geo(),B.y4,B.fs),X=B.wk>0?T.x+T.hd+T.len*Math.min(1,B.wk):T.x+T.hd+T.len*B.sl;return[Math.max(-1.15,Math.min(1.15,(X-q.x)/(W*.26))),1]};const tailV=(k,z,ms)=>{const T=tailG();return vwTo((T.x+T.hd+T.len*k)/W,(T.y-H*(pt?.2:.24))/H,VZ(pt?z:z-.08),ms)};bg(tailV(.32,1.16,1500));B.sl=0;tween(B,{sa:1},700);S.swish(.2);/* 【第八十六版】他低头攥着纸卷往右拽，拽得越远，身子越往那边歪 */B.tm='dn';B.tf=1;B.ts=1;sleep(B.tn>0?560:60).then(()=>tween(B,{td:1},440)).catch(()=>{});tween(B,{gh:1},620);/* 【第九十一版】原话拆成两句放，不再折成两行压着纸卷 */bg(say('弟弟','我还给你多接了一截。',{hold:600000}));let s2=0;const two9=()=>{if(s2)return;s2=1;clearSay();bg(say('弟弟','你讲得慢，万一十六分钟不够呢。',{hold:600000}))};sleep(2700).then(two9).catch(()=>{});await sleep(750);
   {let n=0,v=0,lt=performance.now();hint({at:()=>{const T=tailG();return vp([T.x+T.hd+T.len*B.sl+T.cw*.6,T.y])},kind:'drag',opt:1,dir:[1,0],len:()=>tailG().len*.5/Math.min(W,H),text:'一格是一分钟。帮他把纸卷往右拉'});sceneInput=e=>{if(e.type==='drag'&&e.dx>0)v=Math.min(1,v+e.dx/tailG().len*1.15);if(e.type==='enter'||e.type==='push')v=Math.min(1,v+.25)};
     await until(()=>{const q=performance.now(),dt=Math.min(.1,(q-lt)/1000);lt=q;v=Math.min(1,v+dt*.27);B.sl+=(v-B.sl)*.16;BSX.v=(pt?.035:.075)*B.sl;B.ln+=(Math.min(1,.25+(v-B.sl)*7)-B.ln)*.14;const k=Math.floor(B.sl*tailG().max+.02);if(k>n){n=k;S.pencil(-.4+.8*B.sl);zhengPluck(k%8)}return v>=1&&B.sl>.99});sceneInput=null;hint(null);B.sl=1;/* 拽到头了，他跟着一歪 */B.jk=performance.now();S.knuckle(.2);tween(B,{ln:0},500);{const l9=!s2;two9();await sleep(l9?1900:700)}clearSay();tween(BSX,{v:0},1500)}
-  music('back');bg(tailV(.12,1.24,1100).then(()=>tailV(.6,1.24,3000)).then(()=>faceV(1.42,1900)).then(()=>wide(2600)));bg(tween(B,{wk:1},7000,u=>u));await sleep(900);tween(B,{gh:0},700);sleep(1500).then(()=>{B.lt=()=>[0,-.1];B.wd=1;tween(B,{td:0},440);return sleep(900)}).then(()=>{B.lf=1;zhengPluck(9);setTimeout(()=>zhengPluck(11),140)}).catch(()=>{});let dn9=0;sleep(500).then(()=>{if(dn9)return;hint({at:()=>vp([B.wX||0,B.wY||0]),kind:'tap',opt:1,text:'两个小人上路了。点他们一下，蹦一下'/*【新】*/});let n9=0;sceneInput=e=>{const p=vp([B.wX||0,B.wY||0]);if(e.type==='enter'||e.type==='tap'&&Math.hypot(e.x-p[0],e.y-p[1])<Math.min(W,H)*.2){const n=performance.now();if(n-(B.hp||0)<430)return;B.hp=n;S.knuckle(-.2);zhengPluck([4,6,8,9,11][n9++%5]);setTimeout(()=>{if(A)S.thud(-.2)},430)}}}).catch(()=>{});await say('小满','我现在有空。你想从哪儿听？',{hold:3200});dn9=1;sceneInput=null;hint(null)}
+  music('talk')/* 晚饭时被电话打断的那一段，从头弹完 */;bg(tailV(.12,1.24,1100).then(()=>tailV(.6,1.24,3000)).then(()=>faceV(1.42,1900)).then(()=>wide(2600)));bg(tween(B,{wk:1},7000,u=>u));await sleep(900);tween(B,{gh:0},700);sleep(1500).then(()=>{B.lt=()=>[0,-.1];B.wd=1;tween(B,{td:0},440);return sleep(900)}).then(()=>{B.lf=1;zhengPluck(9);setTimeout(()=>zhengPluck(11),140)}).catch(()=>{});let dn9=0;sleep(500).then(()=>{if(dn9)return;hint({at:()=>vp([B.wX||0,B.wY||0]),kind:'tap',opt:1,text:'两个小人上路了。点他们一下，蹦一下'/*【新】*/});let n9=0;sceneInput=e=>{const p=vp([B.wX||0,B.wY||0]);if(e.type==='enter'||e.type==='tap'&&Math.hypot(e.x-p[0],e.y-p[1])<Math.min(W,H)*.2){const n=performance.now();if(n-(B.hp||0)<430)return;B.hp=n;S.knuckle(-.2);zhengPluck([4,6,8,9,11][n9++%5]);setTimeout(()=>{if(A)S.thud(-.2)},430)}}}).catch(()=>{});await say('小满','我现在有空。你想从哪儿听？',{hold:3200});dn9=1;sceneInput=null;hint(null)}
 
 const PALM={};
 function palmC(col){if(PALM[col])return PALM[col];const t=document.createElement('canvas');t.width=t.height=420;const g=t.getContext('2d');srand(23);g.fillStyle=`rgb(${col})`;g.strokeStyle=g.fillStyle;g.lineCap='round';g.lineJoin='round';
@@ -4458,7 +4473,7 @@ function drawTale(c,t,i,a,x,y,s,q,gone=0){const fl=y+s*.42,sm=v=>{v=Math.max(0,M
     const lk=i===3?Math.sin(t/900)*.035:0;c.save();c.translate(kx,ky);c.rotate(lk);c.drawImage(sp,-kw*150/320,-kh*412/430,kw,kh);c.restore();drawTale.g=gone}
   c.restore()}
 async function sceneNorth(sh){dye('north');
-  setDark(false);clearInk();dissolve(sh?1500:2600);stopCam();cam.img=IM.hands;cam.fx=W<H?.3215:.5;cam.fy=.5;cam.z=W<H?1.02:1;ambience('dusk');music('quilt');
+  setDark(false);clearInk();dissolve(sh?1500:2600);stopCam();cam.img=IM.hands;cam.fx=W<H?.3215:.5;cam.fy=.5;cam.z=W<H?1.02:1;ambience('dusk');geNeed('te')/* 不掐：五章那一段跟过来弹完 */;
   /* 【第九十三版】竖屏裁掉了原画右上角那根枝子，讲完门的故事以后，把它挂回来；点喜鹊，枝子抖一抖，落几片花瓣 */const BU={a:0,x:0,y:0};const D={sit:1,up:0,ink:0,open:0,kid:0,a:0,b:0,press:0,held:false,glow:0,peek:0,tp:0,ta:0,tq:0,go:0,near:0,st:-1e9,out:0,hr:0,ha:0,hd:0,arm:0,sad:0,look:0,fc:0,mt:0,sw:0,fb:{lk:[-1,.35],dn:0,wd:0,lf:0,sn:0,tck:0}};/* 【第六十三版】两幅画交叠着换，中间不空 */const show=async i=>{if(D.tp&&i){D.o={i:D.tp,q:D.tq,a:D.ta,k:drawTale.solo};tween(D.o,{a:0},820);D.ta=0}else await tween(D,{ta:0},D.tp?420:1);D.tp=i;D.tq=performance.now();if(i)tween(D,{ta:1},620)};bg(tween(cam,{z:W<H?1.1:1.06},40000,u=>u));
   const dg=()=>{const xm=P(.3215,0)[0],h=Math.min(H*.63,W*(W<H?.72:.46)/1.152),y1=W<H?H*.76:H*.815;return{xm,h,w:h*.576,y0:y1-h,y1}},palm0=()=>[W<H?W*.56:W*.77,(W<H?Math.min(H*.27,dg().y0-Math.min(W,H)*.17):H*.56)+H*(W<H?.035:.085)*D.fc],
     /* 【第七十版】小时候的小满，指尖在哪儿；她跨过门槛，弟弟的手印往她手边挪，挪到指尖正好落在掌心 */girlAt=()=>{const g=dg(),h=g.h,o9=D.out,kh=h*(.6+.26*D.near+.08*o9);return{x:g.xm+(W<H?0:g.w*1.42*Math.max(0,(o9-.22)/.78)),y:g.y1-kh-h*(.17-.135*D.near)+h*(W<H?.12*o9:.1*Math.min(1,o9/.3)),k:kh/867}},tip=()=>{const q=girlAt(),a=-(W<H?2.3:1.3)*D.arm,x=10*Math.cos(a)-193*Math.sin(a),y=10*Math.sin(a)+193*Math.cos(a);return[q.x+(88.5+x)*q.k,q.y+(307+y)*q.k]},
@@ -4643,7 +4658,7 @@ function pourWater(c,x,y,r,k,t){c.save();c.lineCap='round';const top=-20,n=16;fo
 function drawSew(c,t,E){const run=E.sg-E.st>.02;if(run)E.st=Math.min(E.sg,E.st+.42);const n=30,y0=H*(W<H?.7:.76),X=i=>W*(.17+.66*i/n),Y=i=>y0+Math.sin(i*.5)*H*.012,m=Math.min(W,H);c.save();c.globalAlpha=E.sa;c.lineCap='round';for(let i=0;i<Math.min(n,E.st);i++){const f=Math.min(1,E.st-i);c.strokeStyle='rgba(60,40,30,.25)';c.lineWidth=m*.008;c.beginPath();c.moveTo(X(i)+1,Y(i)+3);c.lineTo(X(i)+(X(1)-X(0))*.62*f+1,Y(i+.62)+3);c.stroke();c.strokeStyle='rgba(182,62,48,.92)';c.lineWidth=m*.006;c.beginPath();c.moveTo(X(i),Y(i));c.lineTo(X(i)+(X(1)-X(0))*.62*f,Y(i+.62));c.stroke()}
   const x=X(Math.min(n,E.st)),b=run?Math.abs(Math.sin(t/26))*m*.03:m*.012,y=Y(E.st)-b,L=m*.13;c.strokeStyle='rgba(58,56,58,.95)';c.lineWidth=m*.0062;c.beginPath();c.moveTo(x,y);c.lineTo(x+L*.12,y-L);c.stroke();c.strokeStyle='rgba(236,240,240,.8)';c.lineWidth=m*.002;c.beginPath();c.moveTo(x+L*.02,y-L*.2);c.lineTo(x+L*.1,y-L*.85);c.stroke();c.strokeStyle='rgba(182,62,48,.85)';c.lineWidth=m*.0035;c.beginPath();c.moveTo(x+L*.02,y-L*.16);c.bezierCurveTo(x+L*.5,y-L*.4,x+L*.2+Math.sin(t/200)*6,y-L*1.3,x+L*.7,y-L*1.9);c.stroke();c.restore()}
 async function sceneBowls(short){dye('sea');const sh=short==='show';/* 【第七十版】四分钟版也要听到海：水已经倒好，直接挪碗 */POT.g=.5;
-  setDark(false);clearInk();dissolve(2000);stopCam();cam.img=null;ambience('dinner');music('dinner');
+  setDark(false);clearInk();dissolve(2000);stopCam();cam.img=null;ambience('dinner');music('bowl');
   BPU.v=0;const E={x:0,v:0,e:0,sea:0,map:0,page:0,mk:0,gap:1,sw:0,fl:0,po:0,st:0,sg:0,sa:1,br:0,hd:0,hu:0,pp:-1e9,up:[],rf:{b:1,m:1,ma:0,wd:0,lf:0,lk:[.3,.2],pk:[-1e9,-1e9],G:{sh:0,arm:0,shut:0,puff:0,mo:'flat',lk:[.1,.2],hop:-1e9,pfu:-1e9,gt:0}}},RF=E.rf;
   /* 【新】第四十九版：弟弟把耳朵贴到碗边上听；挪碗、晃碗的时候，看得见小满的手 */
   const lbg=()=>{const m=Math.min(W,H),r=m*.2,v=W<H,w=v?W*.66:r*3.5;return{r,w,h:w*671/900,x:v?W*.6:W/2-r*2.02+E.x*m*.03,y:v?H*.46+r*2.25:H*.47}},lbh=()=>{const g=lbg();return[g.x-g.w*.33,g.y-g.h*.1]};
@@ -4683,7 +4698,7 @@ async function sceneBowls(short){dye('sea');const sh=short==='show';/* 【第七
   toy(lbh,()=>lbg().h*.34,()=>{E.pp=performance.now();MEM.rub=(MEM.rub||0)+1;saveMem();noise(.16,{f:2300,q:1.1,gain:.08,att:.03,pan:-.3});const p=lbh();E.up.push({t:E.pp,x:p[0]+(MEM.rub%3-1)*lbg().r*.3,y:p[1]-lbg().h*.36});zhengPluck(6)});toyCam();
   hint({at:()=>vp([W/2-Math.min(W,H)*.15,H*.46]),kind:'shake',text:'按住碗，左右轻轻晃'});let ld=0;ambience('sea');
   sceneInput=e=>{if(e.type==='drag'){E.v+=e.dx*.0011;const s=Math.sign(e.dx);if(s&&s!==ld){ld=s;E.e=Math.min(1,E.e+.075);if(Math.random()<.5)S.clink(s*.3,.5);if(A)noise(1.1,{ft:'lowpass',f:500+500*E.e,gain:.05+.1*E.e,att:.4,pan:s*.4,wet:.4})}}if(e.type==='push'||e.type==='enter'){E.v+=(e.dir||1)*.02;E.e=Math.min(1,E.e+.1);if(A)noise(1.1,{ft:'lowpass',f:700,gain:.1,att:.4,wet:.4})}};
-  await until(()=>{E.sea+=((E.e*.55)-E.sea)*.02;return E.e>=1});sceneInput=null;hint(null);toys=[];music('finale');setDark(false);SEAX=.08;FLT=[];SEAH=-1e9;{const o={x:.08};const h=every(()=>{SEAX=o.x;if(o.x>=1.12)clearInterval(h)},16);tween(o,{x:1.12},36000,u=>u)}bg(vwTo(.5,.5,1,2900));await tween(E,{sea:1},3200);
+  await until(()=>{E.sea+=((E.e*.55)-E.sea)*.02;return E.e>=1});sceneInput=null;hint(null);toys=[];music('boats');setDark(false);SEAX=.08;FLT=[];SEAH=-1e9;{const o={x:.08};const h=every(()=>{SEAX=o.x;if(o.x>=1.12)clearInterval(h)},16);tween(o,{x:1.12},36000,u=>u)}bg(vwTo(.5,.5,1,2900));await tween(E,{sea:1},3200);
   {let dir=0,acc=0,n=0;hint({at:()=>[W*.5,H*.62],kind:'shake',text:'左右慢慢晃，来一只船，来一句话'/*【新】*/});let la=0,ns=0,mx9=2;const ad=()=>{const q=performance.now();if(q-la<700||FLT.length>=mx9||!fltAdd())return;la=q;ns++;zhengPluck([4,6,5,8,7,9,8,11,9][ns-1]||6);noise(.3,{f:900,q:.8,gain:.05,att:.05,pan:-.5})};
     sceneInput=e=>{if(e.type==='drag'){acc+=e.dx;const s=Math.sign(e.dx);if(s&&s!==dir&&Math.abs(acc)>W*.02){dir=s;acc=0;n++;ad();SEAK=Math.min(1,SEAK+.3);if(A)noise(2.4,{ft:'lowpass',f:520,gain:.12,att:.8,pan:s*.5,wet:.5})}}if(e.type==='tap'){let b9=null,m9=1e9;for(const b of FLT){const p=vp([b.X,b.Y]),d=Math.hypot(e.x-p[0],e.y-p[1])/Math.max(44,b.w*VW.z*.62);if(d<m9){m9=d;b9=b}}const p=vp([W*SEAX,H*SEAY]),d=Math.hypot(e.x-p[0],e.y-p[1])/Math.max(44,Math.min(W,H)*.1*VW.z);if(d<1&&d<m9){SEAH=performance.now();zhengPluck(7);S.lift()}else if(m9<1){fltHop(b9);zhengPluck(5+FLT.indexOf(b9)%5);S.lift()}}if(e.type==='push'||e.type==='enter'){n++;ad();SEAK=Math.min(1,SEAK+.45);if(A)noise(2.4,{ft:'lowpass',f:520,gain:.12,att:.8,wet:.5})}};
     const LN=[['定南没有海。',2800],['小时候我一直觉得，这是一件很遗憾的事情。',3800],['后来我才知道，定南的水会经过很远的地方，最终流进大海。',4600],['在我还没有离开定南的时候，它们就已经出发了。',5000]];
